@@ -202,16 +202,17 @@ The single biggest risk in this market is name collision. Searching for this bra
 and `Buggy Rental Dxb`, all in Dubai, all different companies. **An inconsistent listing does
 not merely fail to help, it merges this business into that crowd.**
 
+**Updated 3 Dec 2026.** The address follows the Google Business Profile, which moved to Dubai Marina on 14 Oct 2026, and the hours changed to 7am to 11pm on 19 Sep 2026. The Al Awir riding base goes in listing descriptions, never in the address field. The live working copy for the team is the "Copy this" tab of the Buggy Rents UAE Citations sheet.
+
 ```
 Name     Buggy Rents
-Street   Dubai-Hatta Rd
-Area     Al Awir Second
+Street   Dubai Marina
 City     Dubai
 Country  United Arab Emirates
 Phone    +971 56 209 5713
 Site     https://buggyrents.com
-Coords   25.153303, 55.635006
-Hours    Open 24 hours, 7 days
+Coords   25.081, 55.14 (the Google Business Profile pin)
+Hours    7am to 11pm, every day
 ```
 
 Rules that matter more than they look:
@@ -260,7 +261,7 @@ One row per live link, checked in a browser rather than trusted from the publish
 
 | Date live | Site | URL | Anchor | Target | Follow | Checked |
 |---|---|---|---|---|---|---|
-| 17 Nov 2026 | uaeklicks.com | /buggy-rental-dubai-prices-guide/ | buggy rental Dubai | `/` | yes, `rel="noopener"` only; page `index, follow` | 17 Nov 2026 |
+| 17 Nov 2026 | uaeklicks.com | /buggy-rental-dubai-prices-guide/ | buggy rental Dubai | `/` | yes, `rel="noopener"` only; page `index, follow` | **1 Dec 2026: 404, article removed by the publisher. Team chasing.** |
 
 The anchor matches the homepage's target term (`KEYWORDS.md` §2, `buggy rental dubai`, which
 the homepage has owned since 4 Nov). Keep later anchors varied: brand, bare URL and

@@ -4,7 +4,7 @@
   "crumb": [],
   "short": "About us",
   "title": "About Buggy Rents | Desert Tours in Dubai Since 2020",
-  "description": "Buggy Rents has taken {guests} guests into the Dubai desert since 2020. {fleet} vehicles, {guides} guides, rated 4.9 on Google and a TripAdvisor Travellers' Choice winner.",
+  "description": "Buggy Rents has taken {guests} guests into the Dubai desert since 2020. {fleet} vehicles, {guides} guides, rated 4.9 on Google from {reviewCount} reviews.",
   "heroImage": "desert-adventure-dubai-hero-canam-maverick",
   "finalImage": "group-dune-buggy-tour-dubai-photo-stop",
   "heroSubject": "buggy",
@@ -15,7 +15,7 @@
   "chips": [
     "{guests} guests",
     "4.9 on Google",
-    "TripAdvisor Travellers' Choice",
+    "{reviewCount} Google reviews",
     "Since 2020"
   ],
   "ctaPrimary": {
@@ -48,9 +48,9 @@
       "note": "From real Google reviews."
     },
     {
-      "tag": "Award",
-      "value": "TripAdvisor",
-      "note": "Travellers' Choice winner."
+      "tag": "Reviews",
+      "value": "{reviewCount}",
+      "note": "On our Google Business Profile."
     },
     {
       "tag": "Fleet",
@@ -167,7 +167,7 @@
   ],
   "reviewsKicker": "What guests say",
   "reviewsH2": "Rated 4.9 by guests who actually rode.",
-  "reviewsLede": "Real Google reviews, alongside our TripAdvisor Travellers' Choice award.",
+  "reviewsLede": "Real reviews from our Google Business Profile.",
   "askKicker": "05 / Get in touch",
   "askH2": "Talk to the people running it",
   "askLede": "WhatsApp reaches the team that operates the base, not a call centre. Ask anything, including whether we are the right fit.",
@@ -197,7 +197,7 @@
   "faqs": [
     {
       "q": "How long have you been running?",
-      "a": "Since 2020. We have taken {guests} guests into the desert in that time, and we hold a TripAdvisor Travellers' Choice award and a 4.9 rating on Google."
+      "a": "Since 2020. We have taken {guests} guests into the desert in that time, and we hold a 4.9 rating from {reviewCount} reviews on Google."
     },
     {
       "q": "Are you the actual operator?",

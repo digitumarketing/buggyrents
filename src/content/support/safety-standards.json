@@ -16,7 +16,7 @@
   "kicker": "Safety standards",
   "h1Lead": "Guides, helmets and",
   "h1Em": "honest limits",
-  "lede": "{guests} guests since 2020, a 4.9 rating from real Google reviews and a TripAdvisor Travellers' Choice award. Here is the way we run a ride that gets those results.",
+  "lede": "{guests} guests since 2020, a 4.9 rating from {reviewCount} real Google reviews. Here is the way we run a ride that gets those results.",
   "chips": [
     "Helmet on every ride",
     "Guide on every route",
@@ -34,7 +34,7 @@
   "panel": {
     "kicker": "Why guests trust us",
     "title": "{guests} riders since 2020",
-    "sub": "Rated 4.9 on Google and a TripAdvisor Travellers' Choice winner. Beginners are the majority of our guests, not the exception.",
+    "sub": "Rated 4.9 on Google from {reviewCount} reviews. Beginners are the majority of our guests, not the exception.",
     "points": [
       "Helmets fitted and checked before every single ride",
       "{guides} guides, and nobody rides out alone",
@@ -53,9 +53,9 @@
       "note": "From real Google reviews, not stock quotes."
     },
     {
-      "tag": "Award",
-      "value": "TripAdvisor",
-      "note": "Travellers' Choice winner."
+      "tag": "Reviews",
+      "value": "{reviewCount}",
+      "note": "On our Google Business Profile."
     },
     {
       "tag": "Guides",

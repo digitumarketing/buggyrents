@@ -99,6 +99,18 @@
       "a": "Pickup and drop-off within Dubai and Sharjah is optional and costs AED 300. Most guests drive to the Al Awir base instead, which costs nothing and has parking. Free pickup applies to desert safari bookings only. Transfers from Ajman, Abu Dhabi and Ras Al Khaimah are quoted with the booking."
     },
     {
+      "q": "Do you pick up from Dubai Marina?",
+      "a": "Yes. Pickup and drop-off from any hotel, tower or villa in Dubai Marina, JBR or Palm Jumeirah is AED {pickupPrice}, and the drive to our Al Awir base takes 45 to 60 minutes. Driving yourself is free and there is parking at the base."
+    },
+    {
+      "q": "What is included in the price?",
+      "a": "The buggy for your chosen time, fuel, a helmet, the safety briefing, chilled water and a lead guide on the route. Hotel pickup is the one optional extra."
+    },
+    {
+      "q": "Is there a group price for six or more?",
+      "a": "Prices are per buggy, so a group mostly saves by sharing 4-seaters: six people fit in two 4-seat buggies, each at its own per-buggy price. For larger groups and corporate days, send the date and head count on WhatsApp and we reply with one total."
+    },
+    {
       "q": "How and when do I pay?",
       "a": "There is nothing to pay when you book. Settle up at the Al Awir base before you ride, by cash, card or bank transfer, whichever suits you."
     },

@@ -1,5 +1,9 @@
 ---
 import { hero } from '@/data/images';
+import { site } from '@/data/site';
+/* The badge shows only while Site settings holds an award. Cleared 3 Dec 2026: no
+   TripAdvisor listing exists yet, and ChatGPT was calling the claim "not verified". */
+const award = site.awards[0];
 /* Mirrors the competitor hero structure: media + scrim + sun glow,
    centred column, eyebrow → h1 → tagline (with accent em) → badge → scroll cue. */
 interface Props {
@@ -35,6 +39,7 @@ const {
       <h1 class="hero__h1">{heading}</h1>
       <p class="hero__tagline"><em>{taglineEm}</em>{tagline ? ` \u00b7 ${tagline}` : ''}</p>
 
+      {award && (
       <a class="hero__badge" href="#reviews">
         <img src="/assets/brand/tripadvisor-travellers-choice-white.png" alt="TripAdvisor Travellers' Choice award winner" width="72" height="72" decoding="async" />
         <span class="hero__badge-txt">
@@ -42,6 +47,7 @@ const {
           <em>TripAdvisor award winner</em>
         </span>
       </a>
+      )}
     </div>
   </div>
 

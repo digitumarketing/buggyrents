@@ -25,6 +25,19 @@ function vehicleTable(list: Vehicle[], base: string, title: string, note: string
   };
 }
 
+function pickupTable(list: Vehicle[], base: string, title: string, note: string): PriceTable {
+  const used = ['30 minutes', '1 hour'];
+  return {
+    title, note,
+    columns: used.map(d => `${shortDur(d)} + pickup`),
+    rows: list.map(v => ({
+      name: v.shortName, href: `${base}${v.slug}/`,
+      spec: `${v.seats} ${v.seats === 1 ? 'seat' : 'seats'}`,
+      cells: used.map(d => { const p = v.durations.find(x => x.label === d)?.price; return p == null ? null : p + transfers.vehiclePrice; })
+    }))
+  };
+}
+
 const includedBase = [
   'The vehicle for your chosen duration, checked and fuelled before departure.',
   'Helmet, safety briefing and harness check.',
@@ -77,7 +90,10 @@ export const buggyPrices: PriceGuideData = {
   heroImage: 'dune-buggy-dubai-hero-red-dunes',
   eyebrow: `${buggies.length} buggies · ${durCount(buggies)} durations · price per vehicle`,
   h1Lead: 'Dune Buggy Dubai', h1Em: 'Price', h1Tail: 'Guide',
-  lede: 'The full dune buggy Dubai price list, per buggy rather than per person. Polaris RZR through to Can-Am Maverick R, plus Bedouin BBQ combos. Helmet, briefing, fuel and a guide are in every price. Pickup and drop-off is optional at AED 300.',
+  /* Answer first, added 3 Dec 2026. ChatGPT quoted competitors at AED 399 to 600 for a
+     30-minute Polaris RZR 2-seater and never cited this page, whose number is lower.
+     An assistant lifts one plain sentence; the old lede opened on a description. */
+  lede: `Dune buggy rental in Dubai at Buggy Rents starts at AED ${fromPrice(buggies[0])} per buggy for 30 minutes in a ${buggies[0].shortName}, which carries two people. Every price below is per buggy, with helmet, briefing, fuel and a guide included. Pickup and drop-off is optional at AED ${transfers.vehiclePrice}.`,
   chips: [`From AED ${fromPrice(buggies[0])}`, '11 buggies', 'Optional pickup AED 300', 'No deposit'],
   panel: { kicker: 'Starts from', title: `AED ${fromPrice(buggies[0])}`,
     sub: 'Polaris RZR 1000 2-seater / 30 minutes',
@@ -91,6 +107,9 @@ export const buggyPrices: PriceGuideData = {
   ],
   tables: [
     vehicleTable(buggies, '/dune-buggy-dubai/', 'Dune buggy prices', 'Price is per buggy. A 2-seater at AED 300 covers two people, not one each.'),
+    /* Added 3 Dec 2026. "Where can I rent a buggy in Dubai with hotel pickup" went to
+       operators that print a with-pickup price. Derived from the same prices, never typed. */
+    pickupTable(buggies, '/dune-buggy-dubai/', 'Dune buggy prices with hotel pickup', `The same buggies with pickup and drop-off from your hotel in Dubai or Sharjah added (AED ${transfers.vehiclePrice}). Driving yourself to the Al Awir base costs nothing.`),
     { title: 'Dune buggy + Bedouin BBQ combos', note: 'The buggy session is 30 minutes on every combo, followed by a camp BBQ dinner.',
       columns: ['Package price'],
       rows: bbqCombos.map(c => ({ name: c.name, spec: `${c.capacity} · ${c.includes}`, cells: [c.price] })) }
@@ -132,15 +151,27 @@ export const buggyPrices: PriceGuideData = {
 };
 
 /* ─────────────── QUAD PRICES ─────────────── */
+const priceOf = (slug: string, label: string) => {
+  const v = quads.find(q => q.slug === slug);
+  const p = v?.durations.find(d => d.label === label)?.price;
+  if (p == null) throw new Error(`prices.ts: no ${label} price for quad ${slug}`);
+  return p;
+};
+const adultHour = priceOf('single-seat-boundary', '1 hour');
+const adultHalf = priceOf('single-seat-boundary', '30 minutes');
+const openHour = priceOf('single-seat-open-desert', '1 hour');
+
 export const quadPrices: PriceGuideData = {
   slug: '/quad-bike-dubai/price/',
   crumbParent: { label: 'Quad Bike Dubai', href: '/quad-bike-dubai/' },
-  title: pageTitle(`Quad Biking Dubai Price | From AED ${fromPrice(quads[0])}`),
+  /* 1-hour price in the title since 3 Dec 2026. "From AED 75" is the kids quad, so it
+     did not answer "quad biking Dubai price 1 hour", where ChatGPT cited us third. */
+  title: pageTitle(`Quad Biking Dubai Price | 1 Hour from AED ${adultHour}`),
   description: `Quad biking Dubai prices, and the cheapest quad biking in Dubai: six ATVs from AED ${fromPrice(quads[0])} for 30 minutes, per quad. Kids from 6 to the Raptor 700cc. No deposit.`,
   heroImage: 'quad-biking-dubai-hero-red-dunes',
   eyebrow: `${quads.length} quads · ${durCount(quads)} durations · price per quad`,
   h1Lead: 'Quad Biking Dubai', h1Em: 'Price', h1Tail: 'Guide',
-  lede: `The full quad biking Dubai price list, from AED ${fromPrice(quads[0])} for a 30-minute kids session to four hours on a Yamaha Raptor 700cc. Sorted by riding area rather than model, because that is what actually decides which quad you can take.`,
+  lede: `Quad biking in Dubai at Buggy Rents costs AED ${adultHour} for 1 hour on an adult single-seat quad (AED ${adultHalf} for 30 minutes), AED ${openHour} for 1 hour in the open desert, and AED ${fromPrice(quads[0])} for 30 minutes on the kids quad. Prices are per quad, sorted by riding area, because that is what decides which quad you can take.`,
   chips: [`From AED ${fromPrice(quads[0])}`, '6 quads', 'Age 6 and up', 'Optional pickup AED 300'],
   panel: { kicker: 'Starts from', title: `AED ${fromPrice(quads[0])}`,
     sub: 'Kids quad, fenced area / 30 minutes',

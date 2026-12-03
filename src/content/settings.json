@@ -45,15 +45,10 @@
       "url": "https://www.pinterest.com/buggyrents/"
     }
   ],
-  "awards": [
-    {
-      "name": "TripAdvisor Travellers' Choice",
-      "year": 2025
-    }
-  ],
+  "awards": [],
   "agencyName": "Digitum",
   "agencyUrl": "https://digitum.marketing/",
-  "totalReviews": 41,
+  "totalReviews": 463,
   "averageRating": 4.9,
   "gtmId": "GTM-PP58RGD2"
 }

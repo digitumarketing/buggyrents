@@ -1,9 +1,9 @@
 {
   "trustStats": [
     {
-      "value": "Travellers' Choice",
-      "label": "TripAdvisor",
-      "sub": "Award winner",
+      "value": "Free",
+      "label": "Cancellation",
+      "sub": "Up to 24 hours before",
       "verified": true
     },
     {
@@ -15,7 +15,7 @@
     {
       "value": "4.9 / 5",
       "label": "Google rating",
-      "sub": "From 41 reviews",
+      "sub": "From {reviewCount} reviews",
       "verified": true
     },
     {

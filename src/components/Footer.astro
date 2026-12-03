@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
         <li><a href={site.maps.link} target="_blank" rel="noopener">{site.address.full}</a></li>
         <li>Open daily {site.hours.opens}–{site.hours.closes}</li>
       </ul>
-      <p class="ftr__award">TripAdvisor Travellers' Choice</p>
+      {site.awards[0] && <p class="ftr__award">{site.awards[0].name}</p>}
 
       {site.social.length > 0 && (
         <ul role="list" class="ftr__social" aria-label="Buggy Rents on social media">

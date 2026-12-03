@@ -329,6 +329,10 @@ on-page passes are the right work and they are not the binding constraint. If th
 hit five organic enquiries a month, the authority work has to start in parallel, not in
 November, and the parts of it that do not need anything from the client should start first.
 
+### Rule: never target a company name, added 3 Dec 2026
+
+Before a keyword gets a page, an article or an anchor, check that it names a place or a product and not another business. "Big Red" is both a dune on the Dubai-Hatta road and the operator Big Red Adventure Tours, and ChatGPT reads it as the company: asked how to get to a Big Red buggy ride, it answered with that company's address and phone. The Big Red location page stays live because Search Console still shows place searches ("big red dune", "big red dubai location"), but no new content or anchor targets the phrase.
+
 ---
 
 ## 4. What is deliberately excluded

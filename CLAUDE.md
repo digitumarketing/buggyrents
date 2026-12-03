@@ -69,10 +69,10 @@ a symlink, the two drift apart within a week and nobody knows which one is true.
 | Pickup | Any hotel, tower or villa in Dubai and Sharjah, client confirmed 5 Nov 2026. The area list is Keystatic > Content > Pickup areas, shown on `/locations/`. **Do not build a page per area** — see the comment on `pickupAreas` in `keystatic.config.ts`. |
 | Social | **5 live accounts** — facebook/buggyrents · instagram/buggyrents · tiktok/@buggyrents · youtube channel UCxg840PdCcCJ0GCnG018EBg · pinterest/buggyrents. Recorded as "none" until 10 Aug 2026, which was wrong. In footer and in schema `sameAs`. |
 | Live chat | Deferred; leave room in the floating action bar |
-| Award | TripAdvisor Travellers' Choice (real, use it) |
+| Award | **None shown, removed 3 Dec 2026.** Client confirmed no TripAdvisor listing exists yet, and ChatGPT was labelling the Travellers' Choice claim "not verified". Re-add in Keystatic Site settings > awards only with the live listing URL. |
 | Founded | 2020 |
 | Guests served | 17K+ |
-| Google rating | 4.9 from 41 reviews |
+| Google rating | 4.9 from 463 reviews (client, 3 Dec 2026). Lives in Site settings and feeds `{reviewCount}`. |
 | GitHub | github.com/digitumarketing |
 | Cloudflare | buggyrents@gmail.com |
 | Competitor | desertbuggyrental.com |
@@ -251,6 +251,8 @@ prints every ladder from the same data.** Do not retype them into this file.
 Single seat open desert 250–350cc age 14+ 200/350/500/700/900 · Double seat open desert 350–450cc
 age 16+ 300/450/600/900/1100 · Yamaha Raptor 700cc age 14+ 500/700/1200/1700/2200
 
+**OPEN, 3 Dec 2026: the ages above may not match Dubai law.** Administrative Resolution No. 478 of 2018 (dlp.dubai.gov.ae), the bylaw on recreational motorcycles ("two- or more-wheeled", rough terrain), sets: over 5 to under 8 on 50cc or less; 8 to 16 on over 50cc and under 90cc; over 16 on 90cc and more. The site lets 12+ ride 150-250cc, 14+ ride up to the Raptor 700 and KTM 450, and 6+ ride the 70-90cc kids quad. Buggies (UTVs) are not named in the resolution. The client says the business follows the rule, so the site figures and the rule need reconciling before the law is quoted on any page. Do not publish the table next to ages that contradict it.
+
 **MINIMUM AGE CHANGED 12 Aug 2026 — client instruction.** Every vehicle that was 18+
 is now **14+**: all eleven dune buggies, the Yamaha Raptor 700cc and the KTM 450.
 The quad tiers that were already 6, 12, 14 and 16 are unchanged and must stay that way.
@@ -308,7 +310,7 @@ claim. Keep one line of it on Terms and Conditions — that page is what protect
 injured guest later claims they believed they were covered. Do not remove it from Terms.
 
 Marketing surfaces (hero panels, trust strips, cards) carry hooks instead: 17K+ guests since 2020,
-4.9 Google rating, TripAdvisor Travellers' Choice, no deposit, free 24-hour cancellation,
+4.9 Google rating, no deposit, free 24-hour cancellation,
 per-vehicle pricing, kids from age 6. **"Free Dubai pickup" was one of these hooks and is no
 longer usable outside safari surfaces.**
 

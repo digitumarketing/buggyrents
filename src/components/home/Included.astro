@@ -1,0 +1,60 @@
+---
+/* What each ride includes, added 10 Dec 2026. The buggy and quad lists are CMS copy
+   on the homepage singleton. The safari list is NOT repeated there: it is read from
+   the evening safari package itself, so the two can never disagree. */
+import { included as d } from '@/data/home';
+import { buggies, quads, fromPrice } from '@/data/vehicles';
+import { allSafaris } from '@/data/safari';
+
+const buggyFrom = Math.min(...buggies.map(fromPrice));
+const quadFrom = Math.min(...quads.map(fromPrice));
+const safari = allSafaris.find(s => s.slug === 'evening-desert-safari') ?? allSafaris[0];
+
+const cols = [
+  { kicker: `From AED ${buggyFrom} per buggy`, title: 'Every buggy ride', items: d.buggy, href: '/dune-buggy-dubai/', link: 'See the buggies' },
+  { kicker: `From AED ${quadFrom} per quad`, title: 'Every quad bike ride', items: d.quad, href: '/quad-bike-dubai/', link: 'See the quads' },
+  { kicker: `From AED ${safari.price} ${safari.priceLabel.toLowerCase()}`, title: safari.name, items: [...safari.includes, `${safari.duration} door to door`], href: '/desert-safari-dubai/', link: 'See the safaris' }
+];
+---
+<section class="section section--sand inc" id="included" aria-labelledby="inc-h">
+  <div class="shell">
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h2 id="inc-h">{d.heading}</h2>
+    <p class="lede">{d.lede}</p>
+    <div class="inc__grid">
+      {cols.map(c => (
+        <article class="inc__card">
+          <header class="inc__head">
+            <p class="inc__kicker">{c.kicker}</p>
+            <h3>{c.title}</h3>
+          </header>
+          <ul role="list" class="inc__list">
+            {c.items.map(item => (
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="inc__link" href={c.href}>{c.link}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .inc__grid { display: grid; gap: clamp(1rem, 2vw, 1.25rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    margin-top: 2rem; align-items: start; }
+  .inc__card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-tile); overflow: hidden; }
+  .inc__head { background: var(--c-navy); padding: 1.2rem 1.4rem; }
+  .inc__kicker { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs); letter-spacing: .1em;
+    text-transform: uppercase; color: var(--c-gold); }
+  .inc__head h3 { color: #fff; font-size: 1.2rem; margin-top: .2rem; }
+  .inc__list { display: grid; gap: .65rem; padding: 1.3rem 1.4rem 0; margin: 0; list-style: none; }
+  .inc__list li { display: flex; gap: .6rem; align-items: flex-start; font-size: var(--fs-sm); color: var(--c-ink); line-height: 1.5; }
+  .inc__list svg { flex: none; margin-top: .15rem; color: var(--c-success); }
+  .inc__link { margin: 1.2rem 1.4rem 1.4rem; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm);
+    color: var(--c-orange-text); }
+</style>

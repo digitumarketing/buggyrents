@@ -14,6 +14,11 @@ import LongFormReader from '@/components/LongFormReader.astro';
 import LinkClusters from '@/components/home/LinkClusters.astro';
 import Faq from '@/components/home/Faq.astro';
 import Reviews from '@/components/home/Reviews.astro';
+import HowToBook from '@/components/home/HowToBook.astro';
+import Included from '@/components/home/Included.astro';
+import GettingHere from '@/components/home/GettingHere.astro';
+import YourGroup from '@/components/home/YourGroup.astro';
+import BeforeYouRide from '@/components/home/BeforeYouRide.astro';
 import VehicleCard from '@/components/VehicleCard.astro';
 import { buggies, quads, fromPrice } from '@/data/vehicles';
 import { googleMeta } from '@/data/reviews';
@@ -64,6 +69,10 @@ const homeDescription = `Buggy rental and hire in Dubai from AED ${buggyFrom} pe
   <!-- 2 -->
   <TrustStrip />
 
+  <!-- Reviews moved here from the bottom of the page, 10 Dec 2026, client direction:
+       the Google rating and reviews are shown straight under the hero on every page. -->
+  <Reviews />
+
   <!-- 3 -->
   <section class="section" id="fleet-buggy">
     <div class="shell">
@@ -100,6 +109,10 @@ const homeDescription = `Buggy rental and hire in Dubai from AED ${buggyFrom} pe
   <!-- 8 -->
   <PricingGuide />
 
+  <!-- Added 10 Dec 2026 -->
+  <HowToBook />
+  <Included />
+
   <!-- 9 -->
   <TourVariety />
 
@@ -109,12 +122,16 @@ const homeDescription = `Buggy rental and hire in Dubai from AED ${buggyFrom} pe
   <!-- 11 -->
   <LinkClusters />
 
+  <!-- Added 10 Dec 2026. A separate section: the pickup routes above are unchanged. -->
+  <GettingHere />
+  <YourGroup />
+
   <!-- 12 -->
   <LongFormReader {...homeLongForm} />
 
+  <!-- Added 10 Dec 2026 -->
+  <BeforeYouRide />
+
   <!-- 13 -->
   <Faq />
-
-  <!-- 14 -->
-  <Reviews />
 </Base>

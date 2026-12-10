@@ -2,6 +2,7 @@
 /* dbr-location — 9 sections, structure per BuggyRents-Sharjah-Full-Rebrand.html
    1 hero · 2 stats · 3 area fit --light · 4 activities --sand · 5 pickup flow --light
    6 booking checks --dark · 7 FAQ --light#faq · 8 nearby --sand · 9 final CTA #book */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/location.css';
 import Base from '@/layouts/Base.astro';
 import LongFormReader from '@/components/LongFormReader.astro';
@@ -99,6 +100,9 @@ const areaSchema = { '@context':'https://schema.org','@type':'Service',
       {d.stats.map(s => <article><span>{s.label}</span><strong>{s.value}</strong><small>{s.sub}</small></article>)}
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <!-- 3 area fit -->
   <section class="lo__section lo__section--light">

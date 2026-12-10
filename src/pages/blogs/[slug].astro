@@ -11,6 +11,7 @@
    Frequently asked questions as h3 and paragraph pairs rather than accordions,
    and a closing line. The table of contents is generated from the rendered h2
    and h3 tags, which is how the reference builds it. */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/blog.css';
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
@@ -115,6 +116,9 @@ const faqSchema = p.faqs.length ? { '@context':'https://schema.org', '@type':'FA
     </div>
     <span class="ar__backdrop" aria-hidden="true">DESERT</span>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <!-- 2 article -->
   <div class="bl__shell ar__wrap">

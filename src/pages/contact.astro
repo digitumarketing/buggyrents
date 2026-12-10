@@ -7,6 +7,7 @@
    The form submits to BOTH, as decided 8 Aug 2026: it POSTs to /api/contact
    (Worker emails Buggyrents@gmail.com) and opens WhatsApp with the same body.
    WhatsApp opens whether or not the email call succeeds. */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/contact.css';
 import Base from '@/layouts/Base.astro';
 import { img, hero } from '@/data/images';
@@ -165,6 +166,9 @@ const mapSrc = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&hl
       </div>
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <!-- 2 channels and location -->
   <section class="ct__section ct__section--main" aria-labelledby="ct-main-h">

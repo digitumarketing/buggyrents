@@ -43,3 +43,34 @@ export const longForm = {
   heading: raw.longFormHeading,
   blocks: raw.longFormBlocks as { h: string; p: string }[]
 };
+
+/* Sections added 10 Dec 2026 after comparing the homepage against the competitor's:
+   how to book, what each ride includes, getting to the base, group types, and the
+   tabbed before-you-ride guide. Facts in them come from the policies and vehicle data
+   through tokens, so a policy edited in the CMS updates these sections too. */
+type Step = { title: string; body: string };
+type Pair = { t: string; d: string };
+
+export const howToBook = raw.howToBook as {
+  eyebrow: string; heading: string; lede: string; steps: Step[]; note: string;
+};
+
+export const included = raw.included as {
+  eyebrow: string; heading: string; lede: string; buggy: string[]; quad: string[];
+};
+
+export const gettingHere = raw.gettingHere as {
+  eyebrow: string; heading: string; lede: string;
+  facts: { label: string; value: string }[]; note: string;
+};
+
+export const yourGroup = raw.yourGroup as {
+  eyebrow: string; heading: string; lede: string;
+  cards: { title: string; body: string; href: string }[]; note: string;
+};
+
+export const beforeRide = raw.beforeRide as {
+  eyebrow: string; heading: string; lede: string;
+  journey: { when: string; title: string; body: string }[];
+  wear: Pair[]; safety: Pair[]; rules: Pair[];
+};

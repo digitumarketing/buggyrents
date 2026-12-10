@@ -1,0 +1,39 @@
+---
+/* How to book, added 10 Dec 2026. Sits straight after the price tables, because
+   that is the point a visitor has picked a ride and needs to know what happens next. */
+import { howToBook as d } from '@/data/home';
+import { site, waLink } from '@/data/site';
+---
+<section class="section hb" id="how-to-book" aria-labelledby="hb-h">
+  <div class="shell">
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h2 id="hb-h">{d.heading}</h2>
+    <p class="lede">{d.lede}</p>
+    <ol class="hb__steps" role="list">
+      {d.steps.map((s, i) => (
+        <li class="hb__step">
+          <span class="hb__n" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="hb__cta">
+      <a class="btn btn--primary btn--lg" href={waLink('Hi Buggy Rents! I would like to book a ride. Could you share availability?')}>Book on WhatsApp</a>
+      <p>{d.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hb__steps { display: grid; gap: clamp(1rem, 2vw, 1.25rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    margin-top: 2rem; padding: 0; list-style: none; }
+  .hb__step { display: grid; align-content: start; gap: .55rem; padding: clamp(1.2rem, 2vw, 1.5rem); background: #fff;
+    border: 1px solid var(--c-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-tile); }
+  .hb__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius);
+    background: var(--c-orange-soft); color: var(--c-orange-dark); font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+  .hb__step h3 { font-size: 1.1rem; color: var(--c-navy); }
+  .hb__step p { font-size: var(--fs-sm); color: var(--c-ink-muted); }
+  .hb__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+  .hb__cta p { font-size: var(--fs-sm); color: var(--c-ink-muted); max-width: 60ch; }
+</style>

@@ -1,0 +1,43 @@
+---
+/* Getting to the base, added 10 Dec 2026. A section of its own on purpose: the
+   pickup routes section above it stays exactly as it was, with every area link, and
+   this one is for guests who drive themselves.
+
+   The map link points at the RIDING BASE, not at site.maps.link. That one is the
+   Google Business Profile, which has been in Dubai Marina since 14 Oct 2026 and is
+   not where anyone rides (CLAUDE.md §1). Coordinates are the base, from CLAUDE.md §4. */
+import { gettingHere as d } from '@/data/home';
+const baseMap = 'https://www.google.com/maps/search/?api=1&query=25.153303,55.635006';
+---
+<section class="section gh gh--dark" id="getting-here" aria-labelledby="gh-h">
+  <div class="shell gh__grid">
+    <div class="gh__copy">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="gh-h">{d.heading}</h2>
+      <p class="gh__lede">{d.lede}</p>
+      <a class="btn btn--primary btn--lg" href={baseMap} target="_blank" rel="noopener">Open the base in Google Maps</a>
+    </div>
+    <div class="gh__side">
+      <ul role="list" class="gh__facts">
+        {d.facts.map(f => (
+          <li><span>{f.label}</span><strong>{f.value}</strong></li>
+        ))}
+      </ul>
+      <p class="gh__note">{d.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gh { background: var(--c-navy); color: #fff; }
+  .gh__grid { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center; }
+  .gh__copy { display: grid; gap: 1rem; justify-items: start; }
+  .gh h2 { color: #fff; }
+  .gh .eyebrow { color: var(--c-gold); }
+  .gh__lede { font-size: clamp(1.05rem, 1rem + .35vw, 1.2rem); color: rgba(255,255,255,.88); max-width: 56ch; }
+  .gh__facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); padding: 0; margin: 0; list-style: none; }
+  .gh__facts li { display: grid; gap: .2rem; padding: 1rem 1.1rem; background: var(--c-navy-dark); border-radius: var(--radius); }
+  .gh__facts span { font-size: var(--fs-xs); color: rgba(255,255,255,.75); }
+  .gh__facts strong { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: #fff; }
+  .gh__note { margin-top: 1rem; font-size: var(--fs-sm); color: rgba(255,255,255,.85); }
+</style>

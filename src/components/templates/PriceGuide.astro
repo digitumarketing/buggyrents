@@ -1,6 +1,7 @@
 ---
 /* Price guide — same dbr-cluster 10-section system as the tour template,
    with comparison tables in section 3 instead of single-vehicle duration cards. */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/cluster.css';
 import Base from '@/layouts/Base.astro';
 import LongFormReader from '@/components/LongFormReader.astro';
@@ -83,6 +84,9 @@ const faqSchema = { '@context':'https://schema.org','@type':'FAQPage',
       {d.specs.map(s => <article><span>{s.label}</span><strong>{s.value}</strong></article>)}
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <!-- 3 price tables -->
   <section class="cl__section cl__section--light" id="combos">

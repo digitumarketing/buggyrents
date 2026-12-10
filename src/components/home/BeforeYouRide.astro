@@ -1,0 +1,141 @@
+---
+/* Before you ride, added 10 Dec 2026: one section, four tabs (journey, what to wear,
+   safety, rules). Every panel is in the HTML and the script only toggles `hidden`,
+   so search engines and a visitor with scripts off both get all four. Without the
+   script the panels simply show one after another. */
+import { beforeRide as d } from '@/data/home';
+
+const tabs = [
+  { id: 'journey', label: 'Your day', caption: 'From check-in to the last dune' },
+  { id: 'wear', label: 'What to wear', caption: 'Dress for sand, sun and wind' },
+  { id: 'safety', label: 'Safety', caption: 'The same routine on every ride' },
+  { id: 'rules', label: 'Rules', caption: 'Know these before you book' }
+];
+---
+<section class="section br" id="before-you-ride" aria-labelledby="br-h">
+  <div class="shell">
+    <div class="br__top">
+      <div>
+        <p class="eyebrow">{d.eyebrow}</p>
+        <h2 id="br-h">{d.heading}</h2>
+        <p class="lede">{d.lede}</p>
+      </div>
+      <div class="br__tabs" role="tablist" aria-label="Before you ride" data-br-tabs hidden>
+        {tabs.map((t, i) => (
+          <button type="button" role="tab" id={`br-tab-${t.id}`} aria-controls={`br-panel-${t.id}`}
+                  aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="br__body">
+      <div role="tabpanel" id="br-panel-journey" aria-labelledby="br-tab-journey" class="br__panel">
+        <h3 class="br__ph">{tabs[0].caption}</h3>
+        <ol role="list" class="br__steps">
+          {d.journey.map((s, i) => (
+            <li>
+              <span class="br__n" aria-hidden="true">{i + 1}</span>
+              <div>
+                <p class="br__when">{s.when}</p>
+                <h4>{s.title}</h4>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div role="tabpanel" id="br-panel-wear" aria-labelledby="br-tab-wear" class="br__panel">
+        <h3 class="br__ph">{tabs[1].caption}</h3>
+        <ul role="list" class="br__cards">
+          {d.wear.map(w => (
+            <li class="br__card br__card--sand">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+              <div><h4>{w.t}</h4><p>{w.d}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div role="tabpanel" id="br-panel-safety" aria-labelledby="br-tab-safety" class="br__panel">
+        <h3 class="br__ph">{tabs[2].caption}</h3>
+        <ul role="list" class="br__cards">
+          {d.safety.map(w => (
+            <li class="br__card">
+              <svg class="br__shield" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+              <div><h4>{w.t}</h4><p>{w.d}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div role="tabpanel" id="br-panel-rules" aria-labelledby="br-tab-rules" class="br__panel">
+        <h3 class="br__ph">{tabs[3].caption}</h3>
+        <dl class="br__rules">
+          {d.rules.map(r => (
+            <div><dt>{r.t}</dt><dd>{r.d}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-br-tabs]').forEach(list => {
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls') || ''));
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (panels[j]) panels[j]!.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+    list.hidden = false;
+    select(0);
+  });
+</script>
+
+<style>
+  .br { background: var(--c-navy-soft); }
+  .br__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.25rem 2rem; }
+  .br__tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: #fff; border: 1px solid var(--c-line); border-radius: 14px; }
+  .br__tabs[hidden] { display: none; }
+  .br__tabs button { min-height: 44px; padding: .55rem 1.1rem; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm); color: var(--c-navy);
+    transition: background var(--dur-fast), color var(--dur-fast); }
+  .br__tabs button:hover { background: var(--c-navy-soft); }
+  .br__tabs button[aria-selected="true"] { background: var(--c-orange); color: #fff; box-shadow: var(--shadow-cta); }
+  .br__body { margin-top: 2rem; display: grid; gap: 1.25rem; }
+  .br__panel { background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-tile);
+    padding: clamp(1.3rem, 3vw, 2.2rem); }
+  .br__ph { font-size: 1.2rem; color: var(--c-navy); margin-bottom: 1.25rem; }
+  .br__steps { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; }
+  .br__steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1rem; position: relative; padding-bottom: 1.4rem; }
+  .br__steps li:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 48px; bottom: 4px; width: 2px; background: var(--c-orange-line); }
+  .br__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--c-orange);
+    color: #fff; font-family: var(--font-display); font-weight: 800; }
+  .br__when { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--c-orange-text); }
+  .br__steps h4, .br__card h4 { font-size: 1.02rem; color: var(--c-navy); margin-top: .1rem; }
+  .br__steps p:not(.br__when), .br__card p { font-size: var(--fs-sm); color: var(--c-ink-muted); margin-top: .2rem; }
+  .br__cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding: 0; margin: 0; list-style: none; }
+  .br__card { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem 1.1rem; border: 1px solid var(--c-line); border-radius: var(--radius); }
+  .br__card--sand { background: var(--c-sand-soft); border-color: transparent; }
+  .br__card svg { flex: none; margin-top: .15rem; color: var(--c-orange-text); }
+  .br__card .br__shield { color: var(--c-success); }
+  .br__rules { display: grid; margin: 0; border-top: 1px solid var(--c-line); }
+  .br__rules > div { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--c-line); }
+  .br__rules dt { font-family: var(--font-display); font-weight: 700; color: var(--c-navy); }
+  .br__rules dd { margin: 0; color: var(--c-ink-muted); font-size: var(--fs-sm); }
+  @media (max-width: 560px) { .br__rules > div { grid-template-columns: 1fr; gap: .2rem; } }
+</style>

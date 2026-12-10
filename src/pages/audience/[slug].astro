@@ -1,4 +1,5 @@
 ---
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import Base from '@/layouts/Base.astro';
 import Hero from '@/components/home/Hero.astro';
 import LongFormReader from '@/components/LongFormReader.astro';
@@ -36,6 +37,9 @@ const blocks = [
     taglineEm={aud.pitch}
     tagline={aud.vehicles}
   />
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <section class="section">
     <div class="shell">

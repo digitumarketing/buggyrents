@@ -5,6 +5,7 @@
    8 related --sand · 9 final CTA
 
    Serves: privacy, refund, terms, safety standards, our fleet, and audience sub-pages. */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/support.css';
 import Base from '@/layouts/Base.astro';
 import LongFormReader from '@/components/LongFormReader.astro';
@@ -98,6 +99,9 @@ const fin = img(d.finalImage, d.heroSubject);
       ))}
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <!-- 3 intro -->
   <section class="sp__section sp__section--light" aria-labelledby="sp-intro-h">

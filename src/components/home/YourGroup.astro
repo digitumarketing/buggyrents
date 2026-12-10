@@ -1,0 +1,41 @@
+---
+/* Built around your group, added 10 Dec 2026. No licence and no insurance wording
+   here, both by client instruction (CLAUDE.md §1 and §4). The trust line is the
+   founding year and the guest count, which are real and come from Site settings. */
+import { yourGroup as d } from '@/data/home';
+import { waLink } from '@/data/site';
+---
+<section class="section yg" id="your-group" aria-labelledby="yg-h">
+  <div class="shell yg__grid">
+    <div class="yg__copy">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="yg-h">{d.heading}</h2>
+      <p class="lede">{d.lede}</p>
+      <p class="yg__note">{d.note}</p>
+      <a class="btn btn--wa" href={waLink('Hi Buggy Rents! I am planning a group ride. Group size: , ages: , occasion: ')}>Plan a group ride on WhatsApp</a>
+    </div>
+    <ul role="list" class="yg__cards">
+      {d.cards.map(c => (
+        <li>
+          <a href={c.href}>
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .yg__grid { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+  .yg__copy { display: grid; gap: 1rem; justify-items: start; }
+  .yg__note { font-size: var(--fs-sm); color: var(--c-ink-muted); max-width: 56ch; }
+  .yg__cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); padding: 0; margin: 0; list-style: none; }
+  .yg__cards a { display: grid; gap: .4rem; height: 100%; padding: 1.2rem 1.3rem; background: #fff; text-decoration: none;
+    border: 1px solid var(--c-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-tile);
+    transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+  .yg__cards a:hover { border-color: var(--c-orange-text); box-shadow: var(--shadow-tile-hover); }
+  .yg__cards h3 { font-size: 1.05rem; color: var(--c-navy); }
+  .yg__cards p { font-size: var(--fs-sm); color: var(--c-ink-muted); }
+</style>

@@ -154,6 +154,30 @@
     {
       "q": "How do I book?",
       "a": "Message us on WhatsApp with your date, group size and which ride you want. We reply with availability, the total in AED and a pickup plan."
+    },
+    {
+      "q": "Do I need to pay a deposit?",
+      "a": "{deposit} There is nothing to pay at booking time."
+    },
+    {
+      "q": "What is your cancellation policy?",
+      "a": "{cancellation}"
+    },
+    {
+      "q": "How do I pay?",
+      "a": "{paymentFull}"
+    },
+    {
+      "q": "Do you offer hotel pickup?",
+      "a": "{pickupVehicle} {pickup} {pickupOuter}"
+    },
+    {
+      "q": "What happens if the weather is bad?",
+      "a": "{weather}"
+    },
+    {
+      "q": "What time are you open?",
+      "a": "7am to 11pm every day, public holidays included. In the summer months the early morning slots are the most comfortable."
     }
   ],
   "longFormHeading": "Dune buggy, quad bike and dirt bike riding in Dubai, explained properly",
@@ -182,5 +206,216 @@
       "h": "Getting there",
       "p": "Most guests drive themselves to the Al Awir base and there is parking on site, which costs nothing and is what we would do. Pickup and drop-off is optional on a buggy, quad or dirt bike booking and costs AED 300. On a desert safari it is free inside Dubai and Sharjah, because the 4x4 is coming for you anyway. Outside Dubai and Sharjah we quote the transfer with your booking rather than adding it afterwards."
     }
-  ]
+  ],
+  "howToBook": {
+    "eyebrow": "Booking",
+    "heading": "How to book a dune buggy in Dubai, in four messages",
+    "lede": "No deposit to hold a standard slot, and nothing to pay until you reach the base.",
+    "steps": [
+      {
+        "title": "Pick the ride",
+        "body": "Choose a buggy, quad or safari and the duration from the price tables above."
+      },
+      {
+        "title": "Message us on WhatsApp",
+        "body": "Send the date, the time, how many riders and whether you want pickup. A real person replies, usually within minutes."
+      },
+      {
+        "title": "Get your confirmation",
+        "body": "We confirm the slot and the total in AED, per vehicle. Standard slots need no deposit."
+      },
+      {
+        "title": "Pay at the base and ride",
+        "body": "{payment} Then helmets on and out to the dunes."
+      }
+    ],
+    "note": "Free cancellation more than 24 hours before your slot. Multi-vehicle and corporate bookings are confirmed separately."
+  },
+  "included": {
+    "eyebrow": "What's included",
+    "heading": "What comes with every ride",
+    "lede": "One price per vehicle, nothing added at the base. Here is what each type of ride covers.",
+    "buggy": [
+      "Polaris RZR, Can-Am Maverick X3 or Maverick R, {buggyCount} buggies to pick from",
+      "30 minute, 1 hour or 2 hour sessions, priced per buggy",
+      "Helmet for every rider, fitted before you move",
+      "Roll cage, plus a harness check before you start",
+      "Safety briefing before the first dune",
+      "A guide riding with your group",
+      "Fuel",
+      "Hotel pickup in Dubai and Sharjah for {pickupPrice}, or drive in free"
+    ],
+    "quad": [
+      "{quadCount} quads, split by riding area",
+      "Kids quads from age 6 in their own fenced area",
+      "Boundary area quads for first-timers, single or double seat",
+      "Open desert quads and the Yamaha Raptor 700 for confident riders",
+      "Sessions from 30 minutes up to 4 hours",
+      "Helmet, safety briefing and a guide riding alongside",
+      "Fuel",
+      "Hotel pickup in Dubai and Sharjah for {pickupPrice}, or drive in free"
+    ]
+  },
+  "gettingHere": {
+    "eyebrow": "Getting to the base",
+    "heading": "Driving yourself? Here is where every ride starts",
+    "lede": "Every buggy, quad and dirt bike ride starts at our base in Al Awir, on the Dubai-Hatta road beside the Lahbab red dunes.",
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Al Awir, Dubai-Hatta road"
+      },
+      {
+        "label": "From Downtown Dubai",
+        "value": "About 45 minutes"
+      },
+      {
+        "label": "Open",
+        "value": "7am to 11pm, every day"
+      },
+      {
+        "label": "Driving in",
+        "value": "Free, no transfer needed"
+      }
+    ],
+    "note": "No car? Hotel pickup in Dubai and Sharjah is {pickupPrice} on vehicle rides and free on desert safaris. Pick your area in the pickup list above."
+  },
+  "yourGroup": {
+    "eyebrow": "Built around your group",
+    "heading": "Same dunes, a different plan for every group",
+    "lede": "Running the Lahbab red dunes since 2020, with {guests} guests out so far. Tell us who is riding and we will match the machine, the route and the pace.",
+    "cards": [
+      {
+        "title": "Families",
+        "body": "A 4-seater buggy with the kids buckled in beside you, and children from 6 on their own fenced quads.",
+        "href": "/audience/dune-buggy-for-families/"
+      },
+      {
+        "title": "Couples",
+        "body": "A 2-seater of your own, usually booked for the softer light before sunset.",
+        "href": "/audience/dune-buggy-for-couples/"
+      },
+      {
+        "title": "Corporate team days",
+        "body": "Several buggies out together, confirmed as one booking with a quote for the whole group.",
+        "href": "/audience/dune-buggy-for-corporate/"
+      },
+      {
+        "title": "Birthdays and bachelor parties",
+        "body": "A convoy for the whole group, and a BBQ dinner or evening safari added on if you want the night to carry on.",
+        "href": "/audience/dune-buggy-bachelor-party/"
+      }
+    ],
+    "note": "Send the group size, ages and the occasion on WhatsApp and we come back with a recommendation and one price for the day."
+  },
+  "beforeRide": {
+    "eyebrow": "Before you ride",
+    "heading": "Your desert ride, from check-in to the last dune",
+    "lede": "What happens on the day, what to wear, how we keep it safe, and the rules to know before you book.",
+    "journey": [
+      {
+        "when": "Arrival",
+        "title": "Check in at the Al Awir base",
+        "body": "Drive in yourself or arrive on your pickup. We match each rider to the right machine for their age and experience."
+      },
+      {
+        "when": "Kit up",
+        "title": "Helmet fitted and checked",
+        "body": "Every rider, every ride, including the 30 minute slots. It is not optional and it is not a paid extra."
+      },
+      {
+        "when": "Briefing",
+        "title": "Controls, route and boundary",
+        "body": "The guide explains the controls, sets the route and marks the boundary before anyone moves."
+      },
+      {
+        "when": "On the sand",
+        "title": "Into the Lahbab red dunes",
+        "body": "The guide rides with your group and sets the pace for the slowest rider, not the fastest."
+      },
+      {
+        "when": "Back at base",
+        "title": "Park up and settle the bill",
+        "body": "{payment}"
+      }
+    ],
+    "wear": [
+      {
+        "t": "Closed shoes",
+        "d": "Trainers are ideal. Sand gets into everything else."
+      },
+      {
+        "t": "Clothes you do not mind getting sandy",
+        "d": "Light, breathable fabric works best."
+      },
+      {
+        "t": "Sunglasses",
+        "d": "Sand and glare off the dunes are both bright."
+      },
+      {
+        "t": "Sunscreen",
+        "d": "Put it on before you arrive."
+      },
+      {
+        "t": "A light layer in winter",
+        "d": "Evenings in the desert cool down quickly."
+      },
+      {
+        "t": "Nothing loose",
+        "d": "Avoid loose scarves and anything that can catch. We provide the helmet."
+      }
+    ],
+    "safety": [
+      {
+        "t": "Helmet on every ride",
+        "d": "Fitted and checked before the machine moves."
+      },
+      {
+        "t": "A guide on every route",
+        "d": "{guides} guides, and nobody rides out alone."
+      },
+      {
+        "t": "Briefing before you move",
+        "d": "Controls, route and boundary, every time."
+      },
+      {
+        "t": "Pace set for the slowest rider",
+        "d": "Nobody in the group gets pushed past what they are ready for."
+      },
+      {
+        "t": "Machine matched to the rider",
+        "d": "Kids, first-timers and experienced riders ride different machines in different areas."
+      },
+      {
+        "t": "Weather checked",
+        "d": "{weather}"
+      }
+    ],
+    "rules": [
+      {
+        "t": "Licence",
+        "d": "Not needed on guided buggy and quad routes."
+      },
+      {
+        "t": "Buggy drivers",
+        "d": "Minimum age 14. Children can ride as passengers in a 4-seater driven by an adult."
+      },
+      {
+        "t": "Quads",
+        "d": "From 6 in the fenced kids area, 12 in the boundary area, 14 for open desert and the Raptor 700."
+      },
+      {
+        "t": "Payment",
+        "d": "{paymentFull}"
+      },
+      {
+        "t": "Deposit",
+        "d": "{deposit}"
+      },
+      {
+        "t": "Cancellation",
+        "d": "{cancellation}"
+      }
+    ]
+  }
 }

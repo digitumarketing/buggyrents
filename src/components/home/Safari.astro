@@ -1,17 +1,25 @@
 ---
 import { img } from '@/data/images';
-/* Desert safari packages. Prices NOT yet supplied by the client -
-   the layout is final, the numbers are placeholders. */
+import { allSafaris } from '@/data/safari';
+/* Desert safari packages. Until 10 Dec 2026 every card printed "Price to be
+   confirmed" from a hardcoded null, long after the prices arrived in the CMS. Each
+   card now reads its price and price basis from the package it describes, so the
+   per person / per vehicle basis can never be dropped. */
+const pkg = (slug: string) => {
+  const p = allSafaris.find(s => s.slug === slug);
+  if (!p) throw new Error(`Homepage safari card points at "${slug}", which is not a safari package in the CMS.`);
+  return p;
+};
 const packages = [
   { tag: 'Most popular', title: 'Evening safari + BBQ dinner', img: 'belly-dance-show-desert-safari-camp-dubai',
-    body: 'Dune bashing across the red dunes, sunset stop, then a halal BBQ dinner at camp with entertainment. Around six hours end to end.',
-    price: null },
+    body: 'Dune bashing across the red dunes, sunset stop, then a halal BBQ dinner at camp with entertainment. Around seven hours end to end.',
+    pkg: pkg('evening-desert-safari') },
   { tag: 'With a ride', title: 'Evening safari + 30-min quad', img: 'quad-bike-rental-dubai-rider-red-quad',
     body: 'The classic evening safari with a 30-minute quad session added before the camp stop. Good middle ground if half the group wants to drive.',
-    price: null },
+    pkg: pkg('evening-desert-safari-with-atv') },
   { tag: 'Private', title: 'Private evening safari', img: 'camel-ride-desert-safari-dubai',
     body: 'Your own vehicle and guide for the evening, on your timing rather than a shared schedule. Suits families and small groups.',
-    price: null }
+    pkg: pkg('private-evening-desert-safari') }
 ];
 ---
 <section class="section" id="safari">
@@ -29,7 +37,7 @@ const packages = [
           <div class="sf__body">
             <h3>{p.title}</h3>
             <p>{p.body}</p>
-            <p class="sf__price">{p.price ? `From AED ${p.price}` : 'Price to be confirmed'}</p>
+            <p class="sf__price">From AED {p.pkg.price} <span>{p.pkg.priceLabel.toLowerCase()}</span></p>
             <a class="btn btn--ghost" href="/desert-safari-dubai/">See package</a>
           </div>
         </article>

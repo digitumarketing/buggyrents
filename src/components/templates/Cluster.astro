@@ -2,6 +2,7 @@
 /* dbr-cluster — 10 sections, structure per BuggyRents-polaris-rzr-2-seater.html
    1 hero · 2 spec-strip · 3 durations --light · 4 included --sand · 5 flow --light
    6 vehicle --dark · 7 safety --sand · 8 FAQ --light · 9 related --sand · 10 guide --light */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/cluster.css';
 import Base from '@/layouts/Base.astro';
 import LongFormReader from '@/components/LongFormReader.astro';
@@ -107,6 +108,9 @@ const faqSchema = { '@context':'https://schema.org','@type':'FAQPage',
       {d.specs.map(s => <article><span>{s.label}</span><strong>{s.value}</strong></article>)}
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <!-- 3 durations -->
   <section class="cl__section cl__section--light" id="combos">

@@ -15,6 +15,7 @@
  * pillar and from each other. What was missing was the hub that groups them, which
  * is the page most likely to rank for the broad "dune buggy for ..." queries and
  * the natural parent in the breadcrumb trail. */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/pillar.css';
 import Base from '@/layouts/Base.astro';
 import { hero, img } from '@/data/images';
@@ -72,6 +73,9 @@ const listSchema = { '@context':'https://schema.org', '@type':'ItemList',
       </div>
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <section class="pl__section pl__section--light">
     <div class="pl__shell">

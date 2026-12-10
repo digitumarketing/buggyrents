@@ -1017,7 +1017,79 @@ export default config({
             p: fields.text({ label: 'Paragraph', multiline: true })
           }),
           { label: 'Long-form reader blocks', itemLabel: p => p.fields.h.value }
-        )
+        ),
+
+        /* Five sections added 10 Dec 2026. Tokens such as {payment}, {deposit},
+           {cancellation}, {weather} and {pickupPrice} work in every field here and
+           are the right way to mention a policy: type the token, not the sentence,
+           so the policy is still written in one place. */
+        howToBook: fields.object({
+          eyebrow: fields.text({ label: 'Eyebrow' }),
+          heading: fields.text({ label: 'Heading' }),
+          lede:    fields.text({ label: 'Intro line', multiline: true }),
+          steps:   fields.array(
+            fields.object({
+              title: fields.text({ label: 'Step title' }),
+              body:  fields.text({ label: 'Step text', multiline: true })
+            }),
+            { label: 'Steps', itemLabel: p => p.fields.title.value }
+          ),
+          note:    fields.text({ label: 'Line under the button', multiline: true })
+        }, { label: 'How to book section' }),
+
+        included: fields.object({
+          eyebrow: fields.text({ label: 'Eyebrow' }),
+          heading: fields.text({ label: 'Heading' }),
+          lede:    fields.text({ label: 'Intro line', multiline: true }),
+          buggy:   fields.array(fields.text({ label: 'Item' }), { label: 'Every buggy ride includes', itemLabel: p => p.value }),
+          quad:    fields.array(fields.text({ label: 'Item' }), { label: 'Every quad ride includes', itemLabel: p => p.value })
+        }, { label: "What's included section", description: 'The safari column is read from the Evening Desert Safari package, so edit it there.' }),
+
+        gettingHere: fields.object({
+          eyebrow: fields.text({ label: 'Eyebrow' }),
+          heading: fields.text({ label: 'Heading' }),
+          lede:    fields.text({ label: 'Intro line', multiline: true }),
+          facts:   fields.array(
+            fields.object({
+              label: fields.text({ label: 'Label' }),
+              value: fields.text({ label: 'Value' })
+            }),
+            { label: 'Fact boxes', itemLabel: p => `${p.fields.label.value}: ${p.fields.value.value}` }
+          ),
+          note:    fields.text({ label: 'Closing line', multiline: true })
+        }, { label: 'Getting to the base section' }),
+
+        yourGroup: fields.object({
+          eyebrow: fields.text({ label: 'Eyebrow' }),
+          heading: fields.text({ label: 'Heading' }),
+          lede:    fields.text({ label: 'Intro line', multiline: true }),
+          cards:   fields.array(
+            fields.object({
+              title: fields.text({ label: 'Title' }),
+              body:  fields.text({ label: 'Text', multiline: true }),
+              href:  fields.text({ label: 'Link', description: 'A page on this site, e.g. /audience/dune-buggy-for-families/' })
+            }),
+            { label: 'Group cards', itemLabel: p => p.fields.title.value }
+          ),
+          note:    fields.text({ label: 'Closing line', multiline: true })
+        }, { label: 'Built around your group section' }),
+
+        beforeRide: fields.object({
+          eyebrow: fields.text({ label: 'Eyebrow' }),
+          heading: fields.text({ label: 'Heading' }),
+          lede:    fields.text({ label: 'Intro line', multiline: true }),
+          journey: fields.array(
+            fields.object({
+              when:  fields.text({ label: 'Stage label' }),
+              title: fields.text({ label: 'Title' }),
+              body:  fields.text({ label: 'Text', multiline: true })
+            }),
+            { label: 'Tab 1: Journey', itemLabel: p => p.fields.title.value }
+          ),
+          wear:   fields.array(fields.object({ t: fields.text({ label: 'Item' }), d: fields.text({ label: 'Detail' }) }), { label: 'Tab 2: What to wear', itemLabel: p => p.fields.t.value }),
+          safety: fields.array(fields.object({ t: fields.text({ label: 'Item' }), d: fields.text({ label: 'Detail', multiline: true }) }), { label: 'Tab 3: Safety', itemLabel: p => p.fields.t.value }),
+          rules:  fields.array(fields.object({ t: fields.text({ label: 'Rule' }), d: fields.text({ label: 'Detail', multiline: true }) }), { label: 'Tab 4: Rules', itemLabel: p => p.fields.t.value })
+        }, { label: 'Before you ride section (tabs)' })
       }
     }),
 

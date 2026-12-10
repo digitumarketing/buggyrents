@@ -6,6 +6,7 @@
      2 list  section head, toolbar (search + topic filters with a live count),
              4-up grid whose first card spans two columns
      3 CTA   dark, copy left, one button right */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/blog.css';
 import Base from '@/layouts/Base.astro';
 import { img } from '@/data/images';
@@ -80,6 +81,9 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numer
       </div>
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   <!-- 2 list -->
   <section class="bl__list" aria-labelledby="blogs-list-h">

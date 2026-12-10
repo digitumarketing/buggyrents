@@ -2,6 +2,7 @@
 /* Locations hub. A simple index over the 10 location pages, grouped by emirate,
    which is the distinction that actually matters: inside Dubai and Sharjah safari pickup is free and vehicle pickup is AED 300, and
    everything outside Dubai is quoted. */
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
 import '@/styles/pillar.css';
 import Base from '@/layouts/Base.astro';
 import { hero, img } from '@/data/images';
@@ -67,6 +68,9 @@ const groups = [
       </div>
     </div>
   </section>
+
+  <!-- reviews, straight under the hero on every page (client direction, 10 Dec 2026) -->
+  <ReviewsCarousel />
 
   {groups.map((g, gi) => (
     <section class={`pl__section ${gi === 0 ? 'pl__section--light' : 'pl__section--sand'}`}>

@@ -288,7 +288,18 @@ every vehicle page inherited the safari promise. `transfers.summary` is now the 
 and `transfers.vehicle` the vehicle line; in CMS copy the tokens are `{pickup}` and
 `{pickupVehicle}`. **Never write "free pickup" on a buggy, quad or dirt bike surface again.**
 
-Free cancellation up to 24 hours before. No deposit on standard slots.
+Free cancellation up to 24 hours before. No deposit on standard slots. **Multi-vehicle and
+corporate bookings are confirmed with a 30% advance** (client, 12 Dec 2026). That lives in
+the `{deposit}` token in `policies.json`; do not retype it.
+
+**Ride facts confirmed by the client 12 Dec 2026**, used on the homepage before-you-ride
+section and safe to use anywhere: goggles are provided with the helmet · water is provided ·
+every ride has a warm-up loop on flat sand before the dunes · there is a photo stop on the
+dunes · guests arrive **30 minutes** before their slot · not suitable during pregnancy, with a
+recent back or neck injury, or with a heart condition · no riding after drinking alcohol.
+Landmark for self-drive guests: about 12 km past the Al Awir immigration centre (GDRFA) on the
+Dubai-Hatta road (E44), heading towards Hatta. That distance is measured from the base
+coordinates below, not supplied by the client.
 
 **Payment:** cash, card and bank transfer all accepted, paid on the spot at the base before riding.
 Nothing due at booking time.

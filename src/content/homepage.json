@@ -157,7 +157,7 @@
     },
     {
       "q": "Do I need to pay a deposit?",
-      "a": "{deposit} There is nothing to pay at booking time."
+      "a": "{deposit} For a standard slot there is nothing to pay at booking time."
     },
     {
       "q": "What is your cancellation policy?",
@@ -229,7 +229,7 @@
         "body": "{payment} Then helmets on and out to the dunes."
       }
     ],
-    "note": "Free cancellation more than 24 hours before your slot. Multi-vehicle and corporate bookings are confirmed separately."
+    "note": "Free cancellation more than 24 hours before your slot. Multi-vehicle and corporate bookings need a 30% advance to confirm."
   },
   "included": {
     "eyebrow": "What's included",
@@ -238,11 +238,12 @@
     "buggy": [
       "Polaris RZR, Can-Am Maverick X3 or Maverick R, {buggyCount} buggies to pick from",
       "30 minute, 1 hour or 2 hour sessions, priced per buggy",
-      "Helmet for every rider, fitted before you move",
+      "Helmet and goggles for every rider, fitted before you move",
       "Roll cage, plus a harness check before you start",
-      "Safety briefing before the first dune",
+      "Safety briefing and a warm-up loop on flat sand",
       "A guide riding with your group",
-      "Fuel",
+      "Fuel and water",
+      "A photo stop on the dunes",
       "Hotel pickup in Dubai and Sharjah for {pickupPrice}, or drive in free"
     ],
     "quad": [
@@ -251,8 +252,9 @@
       "Boundary area quads for first-timers, single or double seat",
       "Open desert quads and the Yamaha Raptor 700 for confident riders",
       "Sessions from 30 minutes up to 4 hours",
-      "Helmet, safety briefing and a guide riding alongside",
-      "Fuel",
+      "Helmet and goggles, a safety briefing and a guide riding alongside",
+      "Fuel and water",
+      "A photo stop on the dunes",
       "Hotel pickup in Dubai and Sharjah for {pickupPrice}, or drive in free"
     ]
   },
@@ -263,11 +265,19 @@
     "facts": [
       {
         "label": "Where",
-        "value": "Al Awir, Dubai-Hatta road"
+        "value": "Al Awir, Dubai-Hatta road (E44)"
+      },
+      {
+        "label": "Landmark",
+        "value": "About 12 km past the Al Awir immigration centre, heading towards Hatta"
       },
       {
         "label": "From Downtown Dubai",
         "value": "About 45 minutes"
+      },
+      {
+        "label": "Arrive",
+        "value": "30 minutes before your slot"
       },
       {
         "label": "Open",
@@ -316,11 +326,11 @@
       {
         "when": "Arrival",
         "title": "Check in at the Al Awir base",
-        "body": "Drive in yourself or arrive on your pickup. We match each rider to the right machine for their age and experience."
+        "body": "Arrive 30 minutes before your slot, by car or on your pickup. We match each rider to the right machine for their age and experience."
       },
       {
         "when": "Kit up",
-        "title": "Helmet fitted and checked",
+        "title": "Helmet and goggles fitted",
         "body": "Every rider, every ride, including the 30 minute slots. It is not optional and it is not a paid extra."
       },
       {
@@ -329,13 +339,18 @@
         "body": "The guide explains the controls, sets the route and marks the boundary before anyone moves."
       },
       {
+        "when": "Warm-up",
+        "title": "A loop on flat sand",
+        "body": "A few slow laps to get the feel of the throttle and brakes before the dunes."
+      },
+      {
         "when": "On the sand",
         "title": "Into the Lahbab red dunes",
-        "body": "The guide rides with your group and sets the pace for the slowest rider, not the fastest."
+        "body": "The guide rides with your group, sets the pace for the slowest rider and stops on a high dune for photos."
       },
       {
         "when": "Back at base",
-        "title": "Park up and settle the bill",
+        "title": "Water, then settle the bill",
         "body": "{payment}"
       }
     ],
@@ -349,8 +364,8 @@
         "d": "Light, breathable fabric works best."
       },
       {
-        "t": "Sunglasses",
-        "d": "Sand and glare off the dunes are both bright."
+        "t": "Sunglasses for the drive in",
+        "d": "We hand out goggles for the ride itself."
       },
       {
         "t": "Sunscreen",
@@ -362,7 +377,7 @@
       },
       {
         "t": "Nothing loose",
-        "d": "Avoid loose scarves and anything that can catch. We provide the helmet."
+        "d": "Avoid loose scarves and anything that can catch. Helmet and goggles are on us."
       }
     ],
     "safety": [
@@ -377,6 +392,10 @@
       {
         "t": "Briefing before you move",
         "d": "Controls, route and boundary, every time."
+      },
+      {
+        "t": "Warm-up before the dunes",
+        "d": "A loop on flat sand so every rider knows the controls first."
       },
       {
         "t": "Pace set for the slowest rider",
@@ -403,6 +422,18 @@
       {
         "t": "Quads",
         "d": "From 6 in the fenced kids area, 12 in the boundary area, 14 for open desert and the Raptor 700."
+      },
+      {
+        "t": "Health",
+        "d": "Not suitable during pregnancy, with a recent back or neck injury, or with a heart condition."
+      },
+      {
+        "t": "Alcohol",
+        "d": "No riding after drinking. The guide will not let anyone ride who has been drinking."
+      },
+      {
+        "t": "Arrival",
+        "d": "Be at the base 30 minutes before your slot."
       },
       {
         "t": "Payment",

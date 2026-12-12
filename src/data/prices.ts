@@ -86,7 +86,7 @@ export const buggyPrices: PriceGuideData = {
   slug: '/dune-buggy-dubai/price/',
   crumbParent: { label: 'Dune Buggy Dubai', href: '/dune-buggy-dubai/' },
   title: pageTitle(`Dune Buggy Dubai Price | From AED ${fromPrice(buggies[0])} per Buggy`),
-  description: `Dune buggy Dubai prices: 11 buggies from AED ${fromPrice(buggies[0])} for 30 minutes. Polaris RZR, Can-Am X3 and Turbo RR, plus BBQ combos. Per buggy. Optional pickup for AED 300.`,
+  description: `Dune buggy Dubai prices for 2026: 11 buggies from AED ${fromPrice(buggies[0])} for 30 minutes, priced per buggy not per person. No deposit, free cancellation, optional pickup.`,
   heroImage: 'dune-buggy-dubai-hero-red-dunes',
   eyebrow: `${buggies.length} buggies · ${durCount(buggies)} durations · price per vehicle`,
   h1Lead: 'Dune Buggy Dubai', h1Em: 'Price', h1Tail: 'Guide',
@@ -121,6 +121,9 @@ export const buggyPrices: PriceGuideData = {
   safety: safetyFor(false),
   faqs: [
     { q: 'What is the cheapest dune buggy price in Dubai?', a: `The lowest entry point is AED ${fromPrice(buggies[0])} for 30 minutes in a Polaris RZR 1000 2-seater. That is the price for the buggy, so two people ride for AED ${fromPrice(buggies[0])} total.` },
+    /* Added 12 Dec 2026: a third of this page's impressions are "dune buggy for sale" searches.
+       Answering it plainly is honest and keeps a renter who arrived on the wrong word. */
+    { q: 'Do you sell dune buggies?', a: 'No. We rent them by the session, from 30 minutes to 2 hours, with a guide on every ride. Every price on this page is a rental price for the whole buggy, not a sale price.' },
     { q: 'Is the price per person or per buggy?', a: 'Per buggy, always. A 4-seater at AED 350 carries four people for AED 350. This is the single biggest difference between our pricing and per-head safari pricing.' },
     { q: 'Why do Can-Am buggies cost more than Polaris?', a: 'More power, more suspension travel and a stiffer setup. The Polaris RZR is the balanced choice for first-time drivers; the Can-Am X3 and Maverick R are for drivers who already know what they are doing.' },
     { q: 'Is hotel pickup included in the price?', a: transfers.vehicle + ' ' + transfers.outsideDubai },

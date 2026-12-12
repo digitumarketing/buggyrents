@@ -137,7 +137,13 @@ const localBusiness = {
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" />
+  {/* Fonts load without blocking the first paint, 12 Dec 2026. Lighthouse (mobile, homepage)
+      had this stylesheet as the only render-blocking resource, costing about 800 ms of the
+      4 s LCP. display=swap already shows the system font first, so loading the stylesheet
+      asynchronously changes nothing visible except that text appears sooner. */}
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" /></noscript>
 
   <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
 

@@ -2,7 +2,7 @@
   "category": "quad",
   "crumb": "Quad Bike Dubai",
   "title": "Quad Bike Rental Dubai | ATV Hire from AED {quadFrom}",
-  "description": "Quad bike rental and ATV hire in Dubai. Six quads from a fenced kids area to the Yamaha Raptor 700cc, priced per quad from AED {quadFrom}. Optional pickup, AED 300.",
+  "description": "Quad bike rental Dubai from AED {quadFrom} per quad: six ATVs from a fenced kids area to the Yamaha Raptor 700cc. Helmet, goggles and guide included, no deposit.",
   "eyebrow": "Quad bike and ATV hire in Dubai",
   "h1": "Quad Bike Rental Dubai, Quad Biking in the Lahbab Red Dunes",
   "subhead": "Guided quad bike rental in the Lahbab red dunes, from a fenced kids area to open-desert Raptor runs.",
@@ -114,6 +114,14 @@
     {
       "q": "Can two people share one quad?",
       "a": "Yes. The double-seat quads in both the boundary area and open desert carry a passenger at no extra charge, one price covers both riders."
+    },
+    {
+      "q": "Can I rent a quad bike and ride on my own?",
+      "a": "Not without a guide. Every quad session in the open desert has a guide riding with you, because the dunes shift and it is easy to lose your bearings out there. First-timers who want more room to themselves start in the boundary area, a marked 2 km square on a smaller engine with a guide present."
+    },
+    {
+      "q": "When is the best time of year for quad biking in Dubai?",
+      "a": "November to March is the most comfortable season, with cool mornings and mild evenings. We ride all year from 7am to 11pm, and in the summer months the early morning slots are the ones to book before the sand heats up."
     },
     {
       "q": "What should I wear for quad biking?",

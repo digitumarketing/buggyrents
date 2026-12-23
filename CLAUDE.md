@@ -741,7 +741,7 @@ reviews and rating · desert safari prices · GA4/GSC access.
 - **Events: the visitor decides, not the page.** Anyone who came from a Google ad in the last
   30 days (gclid, gbraid or wbraid) sends `lp_*` and carries a Ref code on every page.
   Everyone else sends the SEO names, unchanged. The two campaigns must never share an event.
-- **Buggy prices on this page are AED 50 below the CMS price**, every buggy and every length
+- **Can-Am prices on this page are AED 50 below the CMS price**, every length; Polaris is not
   (Roshaan, 23 Dec 2026). One number, `ADS_DISCOUNT` in the page file. The rest of the site
   keeps the CMS price, so do not "fix" the difference.
 - **The WhatsApp chat is on `/lp/` pages only.** It was sitewide for an hour on 23 Dec 2026 and

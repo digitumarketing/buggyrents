@@ -552,7 +552,7 @@ console.log('Contrast audit passed — no low-contrast text on card surfaces.');
     } catch { return []; }
   };
 
-  /* The ads landing page sells every buggy at a fixed amount below the CMS price. */
+  /* The ads landing page sells every Can-Am at a fixed amount below the CMS price. */
   const adsOff = Number(readFileSync('src/pages/lp/dune-buggy-dubai.astro', 'utf8').match(/ADS_DISCOUNT = (\d+)/)?.[1] ?? 0);
 
   const prices = new Set();
@@ -563,7 +563,7 @@ console.log('Contrast audit passed — no low-contrast text on card surfaces.');
       const seats = Number(v.seats) || 1;
       for (const d of v.durations ?? []) {
         add(d.price);
-        if (dir === 'buggies' && adsOff) { add(d.price - adsOff); add(Math.ceil((d.price - adsOff) / 4)); }
+        if (/^can-am/i.test(v.name?.name ?? v.name ?? '') && adsOff) { add(d.price - adsOff); add(Math.ceil((d.price - adsOff) / 4)); }
         add(d.was);
         /* The copy routinely splits a vehicle price across its seats, which is the
            whole per-vehicle argument, so those derived figures are legitimate. */

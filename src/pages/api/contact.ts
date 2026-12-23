@@ -14,7 +14,7 @@
  * and the form still works through WhatsApp.
  */
 import type { APIRoute } from 'astro';
-import { AD_KEYS, UTM_KEYS, clean as line, emptyLead, hashIp, leadsDb, overLimit, saveLead, setStatus } from '@/lib/leads';
+import { AD_KEYS, UTM_KEYS, clean as line, emptyLead, hashIp, leadsDb, overLimit, saveLead, sendToGhl, setStatus } from '@/lib/leads';
 
 export const prerender = false;
 
@@ -80,6 +80,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
       for (const k of [...AD_KEYS, ...UTM_KEYS]) lead[k] = line(data[k], 300);
       leadId = (await saveLead(db, lead, ip)).id;
+      /* An ad visitor who used this form instead of the landing page still has to reach GHL,
+         or the ad that paid for them never hears about it. Everyone else stays email only. */
+      if (AD_KEYS.some(k => lead[k])) {
+        const id = leadId;
+        const work = sendToGhl(env, lead).then(r => setStatus(db, id, 'ghl_status', r)).catch(() => {});
+        const ctx = (locals as any)?.runtime?.ctx;
+        if (ctx?.waitUntil) ctx.waitUntil(work); else await work;
+      }
     }
   } catch (err) { console.error('Contact lead not stored', err); }
   const mark = async (status: string) => { if (leadId) await setStatus(db, leadId, 'email_status', status).catch(() => {}); };

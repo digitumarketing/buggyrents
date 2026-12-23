@@ -196,9 +196,17 @@ const localBusiness = {
   {import.meta.env.PROD && (
     <script is:inline set:html={`(function(){
   var cluster=${JSON.stringify(leadCluster)};
-  /* lp_ on an ads landing page, nothing anywhere else: the rest of the site keeps the
-     event names its GTM tags and reports were built on. */
+  /* THE VISITOR DECIDES, NOT THE PAGE. lp_ marks a lead Google Ads paid for: anything on an
+     ads landing page, and anything done on any other page by a visitor who arrived from an
+     ad in the last 30 days. The landing page keeps the full menu and footer, so without the
+     second half an ad visitor who books from the quad page would be credited to SEO.
+     A visitor with no gclid, gbraid or wbraid gets the original event names, untouched.
+     Same key and age as src/scripts/lead-client.ts, which writes it. */
   var prefix=${JSON.stringify(ads ? 'lp_' : '')};
+  if(!prefix)try{
+    var ad=JSON.parse(localStorage.getItem('br_ad')||'null');
+    if(/[?&](gclid|gbraid|wbraid)=[^&]/.test(location.search)||(ad&&ad.ref&&Date.now()-ad.t<2592e6))prefix='lp_';
+  }catch(e){}
   /* Pushed to the dataLayer rather than called on gtag, because GA4 now lives in GTM
      and there is no gtag on the page. dataLayer is initialised here rather than assumed:
      this block can run before the container snippet, and a push made before GTM loads is
@@ -262,5 +270,11 @@ const localBusiness = {
   {/* The WhatsApp chat is for ads pages only (client, 23 Dec 2026). Every other page keeps
       the plain WhatsApp, call and back-to-top buttons. */}
   {ads ? <WhatsAppChat /> : <FloatingActions vehicle={vehicle} duration={duration} price={price} />}
+
+  <script>
+    /* Remembers an ad visitor and puts their Ref code on WhatsApp messages, on every page.
+       Does nothing at all for a visitor who did not come from an ad. */
+    import '@/scripts/lead-client';
+  </script>
 </body>
 </html>

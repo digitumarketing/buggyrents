@@ -207,10 +207,10 @@ async function ghlWebhook(env: Env, lead: Lead): Promise<string> {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      lead_type: lead.type === 'form' ? 'Booking form' : 'WhatsApp chat',
+      lead_type: { form: 'Booking form', popup: 'WhatsApp chat', contact: 'Contact page', click: '' }[lead.type],
       source: 'buggyrents.com',
       full_name: lead.name, first_name: first, last_name: rest.join(' '),
-      phone: lead.phone, ride_date: lead.ride_date, buggy: lead.buggy,
+      phone: lead.phone, email: lead.email, message: lead.message, ride_date: lead.ride_date, buggy: lead.buggy,
       whatsapp_reference_code: lead.ref_code,
       page_url: lead.page_url, referrer: lead.referrer,
       ...Object.fromEntries([...AD_KEYS, ...UTM_KEYS].map(k => [k, lead[k]])),

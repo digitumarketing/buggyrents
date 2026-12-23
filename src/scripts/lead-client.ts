@@ -1,14 +1,15 @@
-/* Browser half of the lead system. Runs on ads landing pages only, imported by
- * WhatsAppChat.astro and the page itself.
+/* Browser half of the lead system. Runs on every page, imported by Base.astro, and stays
+ * silent unless the visitor came from a Google ad.
  *
- * 1. Remembers which ad brought this visitor, for this tab, for 24 hours, so a visitor who
- *    comes back to the page without the click id in the address is still known.
+ * 1. Remembers which ad brought this visitor for 30 days, which is how long Google Ads
+ *    itself credits a click by default. They can leave the landing page through the menu,
+ *    or come back tomorrow, and still be known as an ad visitor.
  * 2. Gives an ad visitor ONE reference code, e.g. BR-KM3P7, and adds it to the message of
  *    every WhatsApp button they press. A visitor with no ad click id gets no code.
  * 3. Sends leads to /api/lead.
  */
 const KEY = 'br_ad';
-const DAY = 86_400_000;
+const KEEP = 30 * 86_400_000;
 const AD = ['gclid', 'gbraid', 'wbraid'];
 const ALL = [...AD, 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
@@ -32,8 +33,8 @@ const newCode = () => {
 function load(): Saved {
   let s: Saved = { t: 0, a: {}, ref: '' };
   try {
-    const old = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (old && Date.now() - old.t < DAY) s = old;
+    const old = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (old && Date.now() - old.t < KEEP) s = old;
   } catch { /* storage blocked: this page view still works from the URL */ }
 
   const q = new URLSearchParams(location.search);
@@ -45,7 +46,7 @@ function load(): Saved {
   if (isAd && AD.some(k => (now[k] || '') !== (s.a[k] || ''))) s = { t: Date.now(), a: now, ref: newCode() };
   else if (!isAd && Object.keys(now).length && !s.ref) s = { t: Date.now(), a: now, ref: '' };
 
-  if (s.t) try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch { /* as above */ }
+  if (s.t) try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* as above */ }
   return s;
 }
 const saved = load();

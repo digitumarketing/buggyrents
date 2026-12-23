@@ -738,10 +738,11 @@ reviews and rating · desert safari prices · GA4/GSC access.
   from nowhere. `scripts/audit-links.mjs` fails the build if any of that changes. Do not link
   to it, and do not block `/lp/` in robots.txt. New ads pages go in `src/pages/lp/` with
   `<Base ads>`.
-- **Events:** an ads page sends `lp_*`. Every other page keeps the SEO names. The two
-  campaigns must never share an event.
-- **The WhatsApp chat and the Ref codes are on `/lp/` pages only.** They were sitewide for an
-  hour on 23 Dec 2026 and the client asked for the rest of the site to stay as it was.
+- **Events: the visitor decides, not the page.** Anyone who came from a Google ad in the last
+  30 days (gclid, gbraid or wbraid) sends `lp_*` and carries a Ref code on every page.
+  Everyone else sends the SEO names, unchanged. The two campaigns must never share an event.
+- **The WhatsApp chat is on `/lp/` pages only.** It was sitewide for an hour on 23 Dec 2026 and
+  the client asked for the rest of the site to look as it did.
 - **Leads are personal data and this repo is public.** They live in Cloudflare D1 and are
   read at `/leads/` with the CMS login. Never move them into Keystatic or `src/content`.
 - Everything to switch on, and the GHL flow: `docs/LEADS-SETUP.md`.

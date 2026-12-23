@@ -5,8 +5,8 @@
  * structure and is deliberately unlike the pages around it:
  *   - noindex, out of the sitemap, and nothing on the site links to it (audit-links.mjs
  *     knows /lp/ pages have no inbound links and checks the noindex instead)
- *   - lead events are prefixed lp_, here and wherever an ad visitor goes next, so ads and
- *     SEO are counted apart (Base.astro)
+ *   - lead events are prefixed lp_, so ads and SEO are counted apart (Base.astro)
+ *   - the WhatsApp chat and the Ref codes exist here only
  *   - it stays out of llms.txt and the HTML sitemap for the same reason
  *
  * Prices, seats and the cancellation facts are read from the CMS, so a price change
@@ -435,7 +435,7 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).forma
     .lp-last__in > div { width: 100%; text-align: center; }
     .lp-last .lp-acts { flex-direction: column; align-items: center; }
     /* The chat button would sit on the keyboard while the form is being filled in. */
-    :global(html.lp-typing) :global(.fab) { display: none; }
+    :global(html.lp-typing) :global(.wchat) { display: none; }
   }
 </style>
 

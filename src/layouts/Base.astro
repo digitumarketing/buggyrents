@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import FloatingActions from '@/components/FloatingActions.astro';
+import WhatsAppChat from '@/components/WhatsAppChat.astro';
 import { site, businessId } from '@/data/site';
 import { clusters } from '@/data/clusters';
 
@@ -19,7 +20,7 @@ interface Props {
      mix in one report. */
   ads?: boolean;
 }
-const { title, description, image = '/assets/og/default.jpg', noindex = false, vehicle, ads = false } = Astro.props;
+const { title, description, image = '/assets/og/default.jpg', noindex = false, vehicle, duration, price, ads = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.domain).href;
 
 /* Which cluster this page belongs to, resolved at build time and sent with every lead
@@ -195,15 +196,9 @@ const localBusiness = {
   {import.meta.env.PROD && (
     <script is:inline set:html={`(function(){
   var cluster=${JSON.stringify(leadCluster)};
-  /* lp_ marks a lead that Google Ads paid for: anything on an ads landing page, and
-     anything done on any other page by a visitor who arrived from an ad. The landing page
-     keeps the full menu, so without the second half an ad visitor who books from the quad
-     page would be counted for SEO and lost to the campaign. */
+  /* lp_ on an ads landing page, nothing anywhere else: the rest of the site keeps the
+     event names its GTM tags and reports were built on. */
   var prefix=${JSON.stringify(ads ? 'lp_' : '')};
-  if(!prefix)try{
-    var ad=JSON.parse(sessionStorage.getItem('br_ad')||'null');
-    if(/[?&](gclid|gbraid|wbraid)=[^&]/.test(location.search)||(ad&&ad.ref&&Date.now()-ad.t<864e5))prefix='lp_';
-  }catch(e){}
   /* Pushed to the dataLayer rather than called on gtag, because GA4 now lives in GTM
      and there is no gtag on the page. dataLayer is initialised here rather than assumed:
      this block can run before the container snippet, and a push made before GTM loads is
@@ -264,6 +259,8 @@ const localBusiness = {
     <slot />
   </main>
   <Footer />
-  <FloatingActions vehicle={vehicle} ads={ads} />
+  {/* The WhatsApp chat is for ads pages only (client, 23 Dec 2026). Every other page keeps
+      the plain WhatsApp, call and back-to-top buttons. */}
+  {ads ? <WhatsAppChat /> : <FloatingActions vehicle={vehicle} duration={duration} price={price} />}
 </body>
 </html>

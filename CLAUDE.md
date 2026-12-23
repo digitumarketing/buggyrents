@@ -69,7 +69,7 @@ a symlink, the two drift apart within a week and nobody knows which one is true.
 | Google Place ID | ChIJYQfY7fNvXz4RrYzNVSpet4s (was ChIJo88Daad39T4RnM7myjfeJdQ until 14 Oct 2026) |
 | Pickup | Any hotel, tower or villa in Dubai and Sharjah, client confirmed 5 Nov 2026. The area list is Keystatic > Content > Pickup areas, shown on `/locations/`. **Do not build a page per area** — see the comment on `pickupAreas` in `keystatic.config.ts`. |
 | Social | **5 live accounts** — facebook/buggyrents · instagram/buggyrents · tiktok/@buggyrents · youtube channel UCxg840PdCcCJ0GCnG018EBg · pinterest/buggyrents. Recorded as "none" until 10 Aug 2026, which was wrong. In footer and in schema `sameAs`. |
-| Live chat | WhatsApp chat on every page since 23 Dec 2026, `WhatsAppChat.astro`. Saves a name and number, then opens WhatsApp. |
+| Live chat | WhatsApp chat on the ads landing pages (`/lp/`) only, `WhatsAppChat.astro`. The rest of the site keeps the plain WhatsApp button (client, 23 Dec 2026). |
 | Award | **None shown, removed 3 Dec 2026.** Client confirmed no TripAdvisor listing exists yet, and ChatGPT was labelling the Travellers' Choice claim "not verified". Re-add in Keystatic Site settings > awards only with the live listing URL. |
 | Founded | 2020 |
 | Guests served | 17K+ |
@@ -228,7 +228,7 @@ Message:
   any `--dark`, `__hero`, `__final`, `__trust` or `__cta` container. Use the token and the right
   shade is picked automatically. This cut sitewide contrast warnings from 3,947 to 1,436.
 - **Buttons:** `border-radius: 10px`. **Not** pills. Icon-only floating buttons stay circular.
-- **Floating actions:** WhatsApp chat + phone, bottom right. No sticky bar on mobile (client, 23 Dec 2026)
+- **Floating actions:** WhatsApp + phone, bottom right
 - **Scrollable long-form reader** with mid CTA tile and closing CTA tile, placed **before the FAQ section, on every major page**
 - **Phase 1 scope:** dune buggy, quad bike, KTM dirt bike, desert safari
 - **Language:** English only for Phase 1
@@ -738,8 +738,10 @@ reviews and rating · desert safari prices · GA4/GSC access.
   from nowhere. `scripts/audit-links.mjs` fails the build if any of that changes. Do not link
   to it, and do not block `/lp/` in robots.txt. New ads pages go in `src/pages/lp/` with
   `<Base ads>`.
-- **Events:** an ads page, and any page seen by a visitor who came from an ad, sends `lp_*`.
-  Everything else keeps the SEO names. The two campaigns must never share an event.
+- **Events:** an ads page sends `lp_*`. Every other page keeps the SEO names. The two
+  campaigns must never share an event.
+- **The WhatsApp chat and the Ref codes are on `/lp/` pages only.** They were sitewide for an
+  hour on 23 Dec 2026 and the client asked for the rest of the site to stay as it was.
 - **Leads are personal data and this repo is public.** They live in Cloudflare D1 and are
   read at `/leads/` with the CMS login. Never move them into Keystatic or `src/content`.
 - Everything to switch on, and the GHL flow: `docs/LEADS-SETUP.md`.

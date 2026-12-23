@@ -1,8 +1,8 @@
-/* Browser half of the lead system. Runs on every page, imported by WhatsAppChat.astro.
+/* Browser half of the lead system. Runs on ads landing pages only, imported by
+ * WhatsAppChat.astro and the page itself.
  *
- * 1. Remembers which ad brought this visitor, for this tab, for 24 hours. The ads page
- *    keeps the full menu, so a visitor can wander off and book from another page and the
- *    click id still travels with them.
+ * 1. Remembers which ad brought this visitor, for this tab, for 24 hours, so a visitor who
+ *    comes back to the page without the click id in the address is still known.
  * 2. Gives an ad visitor ONE reference code, e.g. BR-KM3P7, and adds it to the message of
  *    every WhatsApp button they press. A visitor with no ad click id gets no code.
  * 3. Sends leads to /api/lead.

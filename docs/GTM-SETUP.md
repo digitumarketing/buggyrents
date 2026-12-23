@@ -58,9 +58,9 @@ container still listens for it.
 
 ### Google Ads events, added 23 Dec 2026
 
-A visitor who came from an ad, or who is on a page under `/lp/`, sends the same events with
-`lp_` in front, on every page, for 24 hours. They exist so the ads campaign and the SEO
-campaign are never added together. Do not trigger a GA4 SEO tag on an `lp_` event.
+A page under `/lp/` sends its events with `lp_` in front, so the ads campaign and the SEO
+campaign are never added together. Every other page is unchanged. Do not trigger a GA4 SEO tag
+on an `lp_` event.
 
 | Event | When | Google Ads conversion |
 |---|---|---|
@@ -68,12 +68,10 @@ campaign are never added together. Do not trigger a GA4 SEO tag on an `lp_` even
 | `lp_popup_submit` | WhatsApp chat form, only once the lead is saved | yes |
 | `lp_whatsapp_click` | any other WhatsApp button | yes |
 | `lp_call_click` | any phone link | yes |
-| `lp_generate_lead` | contact page form, by an ad visitor | yes |
-| `lp_popup_open`, `lp_duration_select`, `lp_seat_filter`, `lp_lead_form_start`, `lp_email_click`, `lp_directions_click` | as named | no |
+| `lp_popup_open`, `lp_duration_select`, `lp_seat_filter`, `lp_email_click`, `lp_directions_click` | as named | no |
 
-The form and the chat never also send `lp_whatsapp_click`. Without an ad, the chat sends
-`popup_open` and `popup_submit`. `popup_submit` is a lead for the SEO report and needs its own
-trigger, tag and key event, the same shape as `generate_lead`.
+The form and the chat never also send `lp_whatsapp_click`. An ad visitor who leaves for another
+page through the menu is counted there under the SEO names.
 
 ---
 

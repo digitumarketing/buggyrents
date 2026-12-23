@@ -43,7 +43,7 @@ first two are secrets even though the location id is not sensitive.
 WhatsApp is deliberately not connected to GHL (client decision, 23 Dec 2026: cost, and the
 client does not want to run WhatsApp from a CRM). So nothing can tell us a message was sent.
 
-1. A visitor from an ad presses any WhatsApp button. The message ends with `Ref: BR-KM3P7`.
+1. A visitor from an ad presses a WhatsApp button on the landing page. The message ends with `Ref: BR-KM3P7`.
 2. A GHL contact named `BR-KM3P7` is created with the click id, source `WhatsApp Click`, tag
    `whatsapp click`. One visitor gets one code and one contact for 24 hours in that tab.
 3. The message arrives. The team searches the code in GHL, fills in the name and number and

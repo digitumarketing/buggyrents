@@ -21,7 +21,7 @@
     "Booking data only",
     "No selling of data",
     "Deletion on request",
-    "Updated August 2026"
+    "Updated December 2026"
   ],
   "ctaPrimary": {
     "label": "Ask a privacy question",
@@ -34,10 +34,10 @@
   "panel": {
     "kicker": "The short version",
     "title": "We keep what a booking needs",
-    "sub": "Name, number, date, group size and pickup point. That is the whole list for a standard booking.",
+    "sub": "Name, number, date, group size and pickup point for a standard booking. We also use Google Ads to see which ads bring bookings.",
     "points": [
       "We do not sell or rent your details to anyone",
-      "We do not run ad tracking pixels on this site",
+      "We use Google Ads and Google Analytics to measure this site",
       "Ask us to delete your details and we will, at Buggyrents@gmail.com"
     ]
   },
@@ -50,7 +50,7 @@
     {
       "tag": "Sold",
       "value": "Never",
-      "note": "Your details are not passed to third parties."
+      "note": "Shared only with services we use, such as Google and our booking software."
     },
     {
       "tag": "Channel",
@@ -70,16 +70,17 @@
   ],
   "introKicker": "01 / The basics",
   "introH2": "What we collect, and why each thing is needed",
-  "introLede": "Every item below exists because a booking cannot run without it. There is nothing collected for marketing.",
+  "introLede": "Most of what we hold is there because a booking cannot run without it. The rest tells us which ads and pages work.",
   "introBody": [
     "When you message us we end up holding your name, your phone number, the date you want, how many people are riding and where we are collecting you from. Ages come up too, because age decides which machines a guest can legally ride. A ten year old cannot ride a 450cc dirt bike, so we have to ask.",
     "Because most people book on WhatsApp, that conversation sits in WhatsApp on your phone and on ours. WhatsApp is owned by Meta and its own privacy terms apply to the message itself. We treat what is inside the message as booking information and nothing more.",
     "We do not take card numbers when you book. {paymentFull} That means there is no stored payment data on our side at all.",
+    "This site uses Google Analytics to count visits and Google Ads to measure our advertising. If you arrive from one of our ads, your browser remembers that ad click for 30 days, so we can tell which ad led to a booking. When you send us a form, Google may receive your phone number or email in hashed form, which means scrambled into a code, to match the booking to an ad.",
     "If you want the details we hold removed, email <a href=\"mailto:Buggyrents@gmail.com\">Buggyrents@gmail.com</a> and say so. We will confirm once it is done."
   ],
   "cardsKicker": "02 / What we hold",
-  "cardsH2": "Three categories, and nothing beyond them.",
-  "cardsLede": "If a piece of information does not fall into one of these, we have no reason to be holding it.",
+  "cardsH2": "Three categories of booking details.",
+  "cardsLede": "These are the details you give us to run your ride. Website and ad measurement is covered in the next section.",
   "cards": [
     {
       "tag": "Contact",
@@ -112,9 +113,9 @@
       "p": "Guides take photos on tour. If we want to use one publicly we ask you first. Say no and that is the end of it."
     },
     {
-      "tag": "Analytics",
-      "h": "Visitor counts only",
-      "p": "We may count page visits to see which pages help. That is aggregate traffic data, not a profile of you."
+      "tag": "Google",
+      "h": "We measure visits and ads",
+      "p": "Google Analytics counts page visits. Google Ads tells us which ads led to a message, call or form. Google handles that data under its own privacy policy."
     },
     {
       "tag": "Retention",
@@ -165,11 +166,11 @@
     },
     {
       "q": "Who can see my booking information?",
-      "a": "The people running your booking: the person answering WhatsApp, the driver collecting you, and the guide taking you out. Nobody outside the operation."
+      "a": "The people running your booking: the person answering WhatsApp, the driver collecting you, and the guide taking you out. Our booking software stores the enquiry, and Google may receive your phone number or email in hashed form to measure our ads."
     },
     {
       "q": "Does this site track me across other websites?",
-      "a": "No. There are no advertising or retargeting pixels on this site. We may count page visits in aggregate to see which pages are useful."
+      "a": "This site uses Google Ads and Google Analytics tags. They show us which ads and pages lead to bookings, and Google may link that to your activity elsewhere. You can control this in your Google ad settings, or block cookies in your browser."
     }
   ],
   "linksKicker": "06 / Related",

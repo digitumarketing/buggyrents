@@ -20,3 +20,7 @@
 # Safari pillar moved from /desert-safari-dubai-deals/ to /desert-safari-dubai/
 # on 12 Aug 2026. Indexed and carrying 248 internal links, so it must 301.
 /desert-safari-dubai-deals/ /desert-safari-dubai/    301
+
+# The ads landing pages live under /lp/. A visitor who trims the address gets the buggy page.
+/lp/    /dune-buggy-dubai/   301
+/lp     /dune-buggy-dubai/   301

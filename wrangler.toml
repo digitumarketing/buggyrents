@@ -15,6 +15,22 @@ main = "./dist/_worker.js/index.js"
 binding = "SESSION"
 id = "26fbb3981e554353ad600fbb2b2f4850"
 
+# Leads: the booking form, the WhatsApp chat and ad clicks. Private on purpose, because
+# this repository is public. The table creates itself on the first lead.
+# Created 23 Dec 2026. The id is not a secret.
+[[d1_databases]]
+binding = "LEADS_DB"
+database_name = "buggyrents-leads"
+database_id = "2524ba2e-8122-421f-a050-d4720c826e5a"
+
+# GoHighLevel Private Integration token. The value lives in the account's Secrets Store
+# (dashboard > Secrets Store > GHL_TOKEN) and is only named here. Rotating it there needs
+# no deploy. GHL_WEBHOOK_URL and GHL_LOCATION_ID are ordinary secrets on this Worker.
+[[secrets_store_secrets]]
+binding = "GHL_TOKEN"
+store_id = "cb49195d3d3b4f5386747d8340f465d5"
+secret_name = "GHL_TOKEN"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
@@ -25,12 +41,12 @@ not_found_handling = "404-page"
 # page of this site is a real file so that is the behaviour we want almost
 # everywhere: a genuine typo gets the branded 404 page rather than a blank one.
 #
-# The three paths below have no file behind them by design. They are the CMS, its
-# OAuth callbacks and the contact form endpoint, and they only exist inside the
+# The paths below have no file behind them by design. They are the CMS, its OAuth
+# callbacks, the form endpoints and the private /leads/ page, and they only exist inside the
 # Worker. Listing them here sends those requests to the Worker before the asset
 # router can turn them into a 404. Bare /keystatic is listed separately because
 # /keystatic/* does not match it.
-run_worker_first = ["/keystatic", "/keystatic/*", "/api/*"]
+run_worker_first = ["/keystatic", "/keystatic/*", "/api/*", "/leads", "/leads/*"]
 
 # Contact form delivery. Plain vars, not secrets.
 #

@@ -157,7 +157,24 @@ for (const page of pages) {
 }
 
 /* ---------------------------------------------------------------- reporting */
-const orphans = pages.filter(p => !inbound.has(p) && !ORPHAN_EXEMPT.has(p));
+/* Google Ads landing pages (/lp/) are reached from an ad and from nowhere else, so being
+   unlinked is correct for them. What must hold instead is that they stay out of search:
+   noindex on the page, absent from the sitemap, and not blocked in robots.txt, because a
+   blocked page hides its own noindex and cannot be scored by the ads crawler. */
+const isLanding = p => urlOf(p).startsWith('/lp/');
+const leaks = [];
+{
+  const sitemaps = readdirSync(DIST).filter(f => /^sitemap.*\.xml$/.test(f)).map(f => readFileSync(join(DIST, f), 'utf8')).join('');
+  const robots = isFile(join(DIST, 'robots.txt')) ? readFileSync(join(DIST, 'robots.txt'), 'utf8') : '';
+  for (const p of pages.filter(isLanding)) {
+    if (!/<meta name="robots" content="noindex/.test(readFileSync(p, 'utf8'))) leaks.push(`${urlOf(p)}  has no noindex`);
+    if (sitemaps.includes(urlOf(p))) leaks.push(`${urlOf(p)}  is in the sitemap`);
+    if (/^Disallow:\s*\/lp/m.test(robots)) leaks.push(`${urlOf(p)}  is blocked in robots.txt`);
+    if (inbound.has(p)) leaks.push(`${urlOf(p)}  is linked from the site`);
+  }
+}
+
+const orphans = pages.filter(p => !inbound.has(p) && !ORPHAN_EXEMPT.has(p) && !isLanding(p));
 
 /* Most-referenced first: a bad nav href appears on every page and is the one
    worth fixing before the rest. */
@@ -171,6 +188,13 @@ if (broken.size) {
   if (broken.size > 15) console.error(`  ...and ${broken.size - 15} more.`);
   console.error('  Fix the href, build the page, or add a redirect for it.');
   console.error('  A link written in nav.ts is on every page, so check there first.');
+  process.exit(1);
+}
+
+if (leaks.length) {
+  console.error('Ads landing page can reach search results:');
+  leaks.forEach(l => console.error('  ' + l));
+  console.error('  Pages in src/pages/lp/ must use <Base ads> and must not be linked.');
   process.exit(1);
 }
 

@@ -35,6 +35,8 @@ const GONE = new Set(
     .filter(p => p.startsWith('/') && p !== '/' && !p.startsWith('/keystatic') && !p.startsWith('/api/'))
 );
 
+declare const HTMLRewriter: any;
+
 export function createExports(manifest: SSRManifest) {
   const app = new App(manifest);
   const fetch = async (request: Request, env: any, context: any) => {
@@ -50,7 +52,18 @@ export function createExports(manifest: SSRManifest) {
         }
       });
     }
-    return await handle(manifest, app, request, env, context);
+    const res = await handle(manifest, app, request, env, context);
+    /* A way to the leads from inside the CMS. Keystatic's sidebar only lists its own
+       collections and leads must never be one (this repo is public), so the link is laid
+       over the admin page instead. */
+    if (/^\/keystatic(\/|$)/.test(pathname) && (res.headers.get('content-type') || '').includes('text/html')) {
+      return new HTMLRewriter().onDocument({
+        end(end: any) {
+          end.append('<a href="/leads/" style="position:fixed;right:20px;bottom:20px;z-index:50;padding:11px 18px;border-radius:10px;background:#323D4E;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.2)">Leads</a>', { html: true });
+        }
+      }).transform(res);
+    }
+    return res;
   };
   return { default: { fetch } };
 }

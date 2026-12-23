@@ -1,0 +1,201 @@
+---
+/* WhatsApp chat, bottom right on every page. Asks for a name and a WhatsApp number, saves
+   them as a lead, then opens WhatsApp. An Astro port of the agency's WordPress plugin.
+
+   The round button is a real wa.me link, so with JavaScript off it is still a WhatsApp
+   button. data-lead-own keeps the sitewide click handlers off it: the chat reports its own
+   events, and counting the link as well would record one guest twice. */
+import { site, waLink } from '@/data/site';
+import { dialCodes } from '@/data/dialCodes';
+interface Props { vehicle?: string; ads?: boolean; }
+const { vehicle, ads = false } = Astro.props;
+const want = vehicle ? `the ${vehicle}` : ads ? 'a buggy ride' : 'a desert ride';
+const text = `Hi Buggy Rents! I'm {name}. I'd like to book ${want}.`;
+const wa = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+---
+<div class="wchat" data-wchat data-number={site.whatsapp} data-text={text}>
+  <div class="wchat__tease" data-tease hidden>
+    <button type="button" class="wchat__tease-open" data-open>
+      <span class="wchat__av" aria-hidden="true"></span>
+      <span><strong>{site.name}</strong><span>Which day do you want to ride? Get your price on WhatsApp.</span></span>
+    </button>
+    <button type="button" class="wchat__x" data-dismiss aria-label="Close message">×</button>
+  </div>
+
+  <section class="wchat__win" id="wchat-win" data-win role="dialog" aria-label={`Chat with ${site.name}`} hidden>
+    <div class="wchat__head">
+      <span class="wchat__av" aria-hidden="true"></span>
+      <div><strong>{site.name}</strong><span>Open daily {site.hours.opens} to {site.hours.closes}</span></div>
+      <button type="button" class="wchat__x" data-close aria-label="Close chat">×</button>
+    </div>
+    <div class="wchat__body">
+      <p class="wchat__msg">Hi there! Share your name and WhatsApp number, and we will continue on WhatsApp.</p>
+      <form data-form novalidate>
+        <div class="wchat__fields">
+          <input class="wchat__hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" aria-label="Your name" />
+          <div class="wchat__tel">
+            <select name="code" aria-label="Country code">
+              {dialCodes.map(c => <option value={c.code} data-iso={c.iso}>+{c.code} {c.name}</option>)}
+            </select>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" placeholder="50 123 4567" aria-label="WhatsApp number" />
+          </div>
+          <label class="wchat__ok"><input type="checkbox" name="consent" checked /> I agree to be contacted on WhatsApp</label>
+          <p class="wchat__err" data-err role="alert" hidden></p>
+        </div>
+        <button class="wchat__send" type="submit">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={wa} /></svg>
+          <span data-send>Continue on WhatsApp</span>
+        </button>
+      </form>
+      <div class="wchat__done" data-done hidden>
+        <p class="wchat__msg wchat__msg--me" data-me></p>
+        <p class="wchat__msg" role="status" data-thanks></p>
+        <a class="wchat__send" data-go data-lead-own href={waLink('Hi Buggy Rents!')} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={wa} /></svg>Open WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <a class="wchat__fab" data-fab data-lead-own role="button" aria-label="Chat with us on WhatsApp"
+     aria-expanded="false" aria-controls="wchat-win" target="_blank" rel="noopener"
+     href={waLink(`Hi Buggy Rents! I'd like to book ${want}.`)}>
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d={wa} /></svg>
+    <span class="wchat__badge" data-badge aria-hidden="true">1</span>
+  </a>
+</div>
+
+<style>
+  .wchat { position: relative; width: 62px; height: 62px; font-family: var(--font-body); font-size: 15px; line-height: 1.45; color: #111B21; text-align: left; }
+  .wchat [hidden] { display: none !important; }
+  .wchat p { margin: 0; }
+  .wchat button { font: inherit; }
+
+  .wchat__fab { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+    background: #25D366; color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(37,211,102,.42), 0 2px 6px rgba(0,0,0,.2); }
+  .wchat__fab:hover { background: #1EBE5A; }
+  .wchat__badge { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; width: 23px; height: 23px;
+    border: 2px solid #fff; border-radius: 50%; background: #D92D20; color: #fff; font: 700 12px/1 var(--font-display); }
+
+  /* The buggy, cropped out of the logo file every page has already loaded. */
+  .wchat__av { flex: none; width: 44px; height: 44px; border: 1px solid #E4E8ED; border-radius: 50%;
+    background: #fff url('/assets/brand/buggy-rents.webp') 3px 50% / 101px auto no-repeat; }
+  .wchat__x { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font-size: 24px !important; line-height: 1 !important; }
+
+  .wchat__tease { position: absolute; right: 0; bottom: 78px; width: min(310px, calc(100vw - 40px)); border-radius: 14px;
+    background: #fff; box-shadow: 0 14px 44px rgba(11,20,26,.28); }
+  .wchat__tease::after { content: ''; position: absolute; right: 24px; bottom: -6px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+  .wchat__tease-open { display: flex; gap: 12px; width: 100%; padding: 14px 44px 14px 14px; border: 0; background: none; text-align: left; }
+  .wchat__tease-open strong { display: block; font-size: 14px; color: #434D5B; }
+  .wchat__tease-open span span, .wchat__tease-open strong + span { display: block; font-size: 16px; }
+  .wchat__tease .wchat__x { position: absolute; top: 0; right: 0; color: #5A6472; }
+
+  .wchat__win { position: absolute; right: 0; bottom: 78px; display: flex; flex-direction: column; width: 370px;
+    max-width: calc(100vw - 32px); max-height: min(600px, calc(100dvh - 110px)); overflow: hidden; border-radius: 16px;
+    background: #FFF7EA; box-shadow: 0 14px 44px rgba(11,20,26,.3); }
+  .wchat__head { display: flex; align-items: center; gap: 12px; padding: 12px 6px 12px 14px; background: #075E4F; color: #fff; }
+  .wchat__head div { flex: 1; }
+  .wchat__head strong { display: block; font: 700 17px/1.3 var(--font-display); }
+  .wchat__head div span { font-size: 14px; }
+  .wchat__body { padding: 16px 14px 18px; overflow-y: auto; overscroll-behavior: contain; }
+  .wchat__msg { max-width: 88%; padding: 9px 12px; border-radius: 0 10px 10px 10px; background: #fff; font-size: 16px;
+    box-shadow: 0 1px 1px rgba(11,20,26,.14); overflow-wrap: anywhere; }
+  .wchat__msg--me { justify-self: end; border-radius: 10px 0 10px 10px; background: #D9FDD3; white-space: pre-line; }
+  .wchat__done { display: grid; gap: 10px; margin-top: 10px; }
+
+  .wchat__fields { position: relative; display: grid; gap: 9px; margin: 10px 0; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 1px 1px rgba(11,20,26,.14); }
+  .wchat__fields input:not([type='checkbox']), .wchat__fields select { width: 100%; min-width: 0; height: 48px; padding: 0 11px;
+    border: 1px solid #8C96A3; border-radius: 8px; background: #fff; color: #111B21; font-size: 16px; }
+  .wchat__fields [aria-invalid='true'] { border: 2px solid #C0282D !important; }
+  .wchat__tel { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; }
+  .wchat__hp { position: absolute !important; left: -9999px; width: 1px !important; height: 1px !important; opacity: 0; }
+  .wchat__ok { display: flex; align-items: center; gap: 9px; min-height: 32px; font-size: 14px; color: #434D5B; }
+  .wchat__ok input { flex: none; width: 19px; height: 19px; accent-color: #0B7A5B; }
+  .wchat__err { font-weight: 600; font-size: 15px; color: #B3232A; }
+  .wchat__send { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; border: 0;
+    border-radius: 10px; background: #0B7A5B; color: #fff; font: 700 16px/1.2 var(--font-display) !important; text-decoration: none; }
+  .wchat__send:hover { background: #086349; }
+  .wchat__send[disabled] { opacity: .75; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wchat:not([data-seen]) .wchat__fab::before { content: ''; position: absolute; inset: 0; border-radius: 50%; animation: wchat-pulse 2.2s infinite; }
+    .wchat:not([data-seen]) .wchat__fab svg { animation: wchat-shake 5s 2s infinite; }
+    .wchat__tease, .wchat__win { animation: wchat-up .28s ease both; }
+  }
+  @keyframes wchat-pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); } 70%, 100% { box-shadow: 0 0 0 20px rgba(37,211,102,0); } }
+  @keyframes wchat-shake { 0%, 14%, 100% { transform: none; } 2%, 6%, 10% { transform: rotate(-14deg) scale(1.1); } 4%, 8%, 12% { transform: rotate(14deg) scale(1.1); } }
+  @keyframes wchat-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+</style>
+
+<script>
+  import { sendLead, report, phoneOf, presetCountry, waUrl } from '@/scripts/lead-client';
+
+  const root = document.querySelector<HTMLElement>('[data-wchat]');
+  if (root) {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const win = $('[data-win]'), tease = $('[data-tease]'), fab = $('[data-fab]');
+    const form = $<HTMLFormElement>('[data-form]'), err = $('[data-err]'), done = $('[data-done]');
+    const store = {
+      get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+      set: (k: string) => { try { sessionStorage.setItem(k, '1'); } catch { /* private mode */ } }
+    };
+
+    const seen = () => { root.dataset.seen = ''; $('[data-badge]').hidden = true; tease.hidden = true; store.set('wchat_seen'); };
+    const show = (open: boolean) => {
+      if (open === !win.hidden) return;
+      win.hidden = !open;
+      fab.setAttribute('aria-expanded', String(open));
+      fab.setAttribute('aria-label', open ? 'Close chat' : 'Chat with us on WhatsApp');
+      if (!open) return;
+      seen();
+      presetCountry(form.querySelector('select'));
+      report('popup_open', 'popup');
+      /* Not on phones: the keyboard would cover the chat before it has been read. */
+      if (matchMedia('(min-width: 701px)').matches && !form.hidden) (form.elements.namedItem('name') as HTMLElement).focus();
+    };
+
+    if (store.get('wchat_seen')) seen();
+    else setTimeout(() => { if (win.hidden && !('seen' in root.dataset)) tease.hidden = false; }, 4000);
+
+    fab.addEventListener('click', e => { e.preventDefault(); show(win.hidden); });
+    fab.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); show(win.hidden); } });
+    $('[data-open]').addEventListener('click', () => show(true));
+    $('[data-dismiss]').addEventListener('click', () => { tease.hidden = true; store.set('wchat_seen'); });
+    $('[data-close]').addEventListener('click', () => { show(false); fab.focus(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !win.hidden) { show(false); fab.focus(); } });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+      const name = field('name').value.trim().replace(/\s+/g, ' ');
+      const phone = phoneOf(field('code').value, field('phone').value);
+      const bad = !name ? ['name', 'Enter your name.']
+        : !phone.full ? ['phone', 'Enter a valid WhatsApp number.']
+        : !field('consent').checked ? ['consent', 'Tick the box so we can message you.'] : null;
+      for (const n of ['name', 'phone']) field(n).setAttribute('aria-invalid', String(bad?.[0] === n));
+      err.hidden = !bad;
+      err.textContent = bad ? bad[1] : '';
+      if (bad) { field(bad[0]).focus(); return; }
+
+      const button = form.querySelector('button')!;
+      if (button.disabled) return;
+      button.disabled = true;
+      $('[data-send]').textContent = 'Opening WhatsApp...';
+
+      const kept = await sendLead({ type: 'popup', name, phone: phone.full, website_url: field('website_url').value });
+      if (kept) await report('popup_submit', 'popup');
+
+      const url = waUrl(root.dataset.number!, root.dataset.text!.replace('{name}', () => name));
+      $('[data-me]').textContent = `${name}\n${phone.full}`;
+      $('[data-thanks]').textContent = `Thanks ${name.split(' ')[0]}! Tap below to continue on WhatsApp.`;
+      $<HTMLAnchorElement>('[data-go]').href = url;
+      form.hidden = true;
+      done.hidden = false;
+      /* Phones hand over to the app from the same tab. On a computer WhatsApp opens beside
+         the site, and if the browser blocks that, the button above is already waiting. */
+      if (matchMedia('(pointer: coarse)').matches) location.href = url;
+      else window.open(url, '_blank', 'noopener');
+    });
+  }
+</script>

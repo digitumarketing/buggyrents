@@ -14,14 +14,18 @@ interface Props {
   vehicle?: string;
   duration?: string;
   price?: number;
+  /* Set on a Google Ads landing page (src/pages/lp/). Keeps the page out of search and
+     names every lead event lp_*, so ad conversions and the SEO campaign's events never
+     mix in one report. */
+  ads?: boolean;
 }
-const { title, description, image = '/assets/og/default.jpg', noindex = false, vehicle, duration, price } = Astro.props;
+const { title, description, image = '/assets/og/default.jpg', noindex = false, vehicle, ads = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.domain).href;
 
 /* Which cluster this page belongs to, resolved at build time and sent with every lead
    event. Doing it here rather than in the browser means the report can group leads by
    service without anyone maintaining a second list of path prefixes in JavaScript. */
-const leadCluster = clusters.find(c => Astro.url.pathname.startsWith(c.path))?.key ?? 'other';
+const leadCluster = clusters.find(c => Astro.url.pathname.startsWith(c.path))?.key ?? (ads ? 'buggy' : 'other');
 
 const localBusiness = {
   '@context': 'https://schema.org',
@@ -114,6 +118,9 @@ const localBusiness = {
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex, nofollow" />}
+  {/* Plain noindex, and the page stays crawlable in robots.txt: Google's ads crawler has
+      to be able to read a landing page to score it. */}
+  {ads && !noindex && <meta name="robots" content="noindex" />}
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
@@ -188,14 +195,26 @@ const localBusiness = {
   {import.meta.env.PROD && (
     <script is:inline set:html={`(function(){
   var cluster=${JSON.stringify(leadCluster)};
+  /* lp_ marks a lead that Google Ads paid for: anything on an ads landing page, and
+     anything done on any other page by a visitor who arrived from an ad. The landing page
+     keeps the full menu, so without the second half an ad visitor who books from the quad
+     page would be counted for SEO and lost to the campaign. */
+  var prefix=${JSON.stringify(ads ? 'lp_' : '')};
+  if(!prefix)try{
+    var ad=JSON.parse(sessionStorage.getItem('br_ad')||'null');
+    if(/[?&](gclid|gbraid|wbraid)=[^&]/.test(location.search)||(ad&&ad.ref&&Date.now()-ad.t<864e5))prefix='lp_';
+  }catch(e){}
   /* Pushed to the dataLayer rather than called on gtag, because GA4 now lives in GTM
      and there is no gtag on the page. dataLayer is initialised here rather than assumed:
      this block can run before the container snippet, and a push made before GTM loads is
      replayed by GTM when it does, so an early click is not lost. */
   window.dataLayer=window.dataLayer||[];
-  function lead(name,extra){
-    var p={event:name,lead_page:location.pathname,lead_cluster:cluster};
+  function lead(name,extra,done){
+    var p={event:prefix+name,lead_page:location.pathname,lead_cluster:cluster};
     if(extra)for(var k in extra)p['lead_'+k]=extra[k];
+    /* done runs once the tags have fired, or after 1.2 seconds if GTM is blocked. It is
+       for a page about to leave for WhatsApp in the same tab. */
+    if(done){var once=function(){if(done){var d=done;done=null;d();}};p.eventCallback=once;p.eventTimeout=1000;setTimeout(once,1200);}
     window.dataLayer.push(p);
   }
   /* Exposed so the contact form can report itself. Its primary button opens WhatsApp
@@ -205,7 +224,8 @@ const localBusiness = {
   document.addEventListener('click',function(e){
     var t=e.target;
     var a=t&&t.closest?t.closest('a[href]'):null;
-    if(!a)return;
+    /* data-lead-own: the WhatsApp chat and the ads form report themselves. */
+    if(!a||a.hasAttribute('data-lead-own'))return;
     var h=a.getAttribute('href')||'';
     if(h.indexOf('wa.me')>-1||h.indexOf('api.whatsapp.com')>-1)lead('whatsapp_click',{method:'link'});
     else if(h.slice(0,4)==='tel:')lead('call_click',{method:'link'});
@@ -244,6 +264,6 @@ const localBusiness = {
     <slot />
   </main>
   <Footer />
-  <FloatingActions vehicle={vehicle} duration={duration} price={price} />
+  <FloatingActions vehicle={vehicle} ads={ads} />
 </body>
 </html>

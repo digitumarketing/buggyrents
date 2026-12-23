@@ -844,6 +844,10 @@ console.log('Contrast audit passed — no low-contrast text on card surfaces.');
   const SKIP = new Set(['_astro', 'assets', '_worker.js']);
   const missing = [];
   let checked = 0;
+  /* A hand-written redirect answers the root just as well as a page. Only the
+     public/_redirects source is read, because that is where /lp/ is answered. */
+  const answered = new Set(readFileSync('public/_redirects', 'utf8').split('\n')
+    .map(l => l.trim()).filter(l => l.startsWith('/')).map(l => l.split(/\s+/)[0]));
 
   const check = dir => {
     let entries;
@@ -860,7 +864,7 @@ console.log('Contrast audit passed — no low-contrast text on card surfaces.');
 
     if (dir !== DIST && hasChildPages) {
       checked++;
-      if (!existsSync(join(dir, 'index.html'))) {
+      if (!existsSync(join(dir, 'index.html')) && !answered.has(`${dir.replace(/^dist/, '')}/`)) {
         missing.push(
           `${dir.replace(/^dist/, '')}/ has child pages but no page of its own, ` +
           `so it answers with the 404: ` +

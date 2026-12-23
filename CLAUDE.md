@@ -18,6 +18,7 @@ that machine, leaving a repo full of decisions nobody could reconstruct.
 | `site/docs/SEO-PLAN.md` | The 90-day SEO, AEO and GEO plan and the monthly client report format. |
 | `site/docs/KEYWORDS.md` | The working keyword pool, what owns each group, and the content work list. |
 | `site/docs/OFFSITE.md` | Everything outside the domain: citations audit, priority order, and the NAP block. |
+| `site/docs/LEADS-SETUP.md` | Leads database, GoHighLevel and the ads page: setup steps and how an ad click becomes an offline conversion. |
 | `site/docs/GTM-SETUP.md` | The GTM container build sheet. Every tag on this site lives there. |
 | `site/.claude/skills/_upstream/` | Vendored third-party skills, their licence and the rules for touching them. |
 
@@ -68,7 +69,7 @@ a symlink, the two drift apart within a week and nobody knows which one is true.
 | Google Place ID | ChIJYQfY7fNvXz4RrYzNVSpet4s (was ChIJo88Daad39T4RnM7myjfeJdQ until 14 Oct 2026) |
 | Pickup | Any hotel, tower or villa in Dubai and Sharjah, client confirmed 5 Nov 2026. The area list is Keystatic > Content > Pickup areas, shown on `/locations/`. **Do not build a page per area** — see the comment on `pickupAreas` in `keystatic.config.ts`. |
 | Social | **5 live accounts** — facebook/buggyrents · instagram/buggyrents · tiktok/@buggyrents · youtube channel UCxg840PdCcCJ0GCnG018EBg · pinterest/buggyrents. Recorded as "none" until 10 Aug 2026, which was wrong. In footer and in schema `sameAs`. |
-| Live chat | Deferred; leave room in the floating action bar |
+| Live chat | WhatsApp chat on every page since 23 Dec 2026, `WhatsAppChat.astro`. Saves a name and number, then opens WhatsApp. |
 | Award | **None shown, removed 3 Dec 2026.** Client confirmed no TripAdvisor listing exists yet, and ChatGPT was labelling the Travellers' Choice claim "not verified". Re-add in Keystatic Site settings > awards only with the live listing URL. |
 | Founded | 2020 |
 | Guests served | 17K+ |
@@ -227,7 +228,7 @@ Message:
   any `--dark`, `__hero`, `__final`, `__trust` or `__cta` container. Use the token and the right
   shade is picked automatically. This cut sitewide contrast warnings from 3,947 to 1,436.
 - **Buttons:** `border-radius: 10px`. **Not** pills. Icon-only floating buttons stay circular.
-- **Floating actions:** WhatsApp + phone, bottom right
+- **Floating actions:** WhatsApp chat + phone, bottom right. No sticky bar on mobile (client, 23 Dec 2026)
 - **Scrollable long-form reader** with mid CTA tile and closing CTA tile, placed **before the FAQ section, on every major page**
 - **Phase 1 scope:** dune buggy, quad bike, KTM dirt bike, desert safari
 - **Language:** English only for Phase 1
@@ -730,6 +731,18 @@ Build in `/tmp` not the synced folder — `npm install` times out over the mount
 reviews and rating · desert safari prices · GA4/GSC access.
 
 ---
+
+## 7b. Google Ads page and leads, built 23 Dec 2026
+
+- **`/lp/dune-buggy-dubai/`** is a Google Ads landing page: noindex, not in the sitemap, linked
+  from nowhere. `scripts/audit-links.mjs` fails the build if any of that changes. Do not link
+  to it, and do not block `/lp/` in robots.txt. New ads pages go in `src/pages/lp/` with
+  `<Base ads>`.
+- **Events:** an ads page, and any page seen by a visitor who came from an ad, sends `lp_*`.
+  Everything else keeps the SEO names. The two campaigns must never share an event.
+- **Leads are personal data and this repo is public.** They live in Cloudflare D1 and are
+  read at `/leads/` with the CMS login. Never move them into Keystatic or `src/content`.
+- Everything to switch on, and the GHL flow: `docs/LEADS-SETUP.md`.
 
 ## 8. Live as of 10 Aug 2026
 

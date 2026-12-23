@@ -24,8 +24,9 @@ export default defineConfig({
     react(),
     markdoc(),
     sitemap({
-      /* The 404 is noindex and Keystatic is dev only. Neither belongs in a sitemap. */
-      filter: page => !page.includes('/404') && !page.includes('/keystatic'),
+      /* The 404 and the ads landing pages are noindex, and Keystatic and the leads page
+         are private. None belongs in a sitemap. */
+      filter: page => !['/404', '/keystatic', '/lp/', '/leads'].some(p => page.includes(p)),
       changefreq: 'weekly',
       lastmod: new Date()
     }),

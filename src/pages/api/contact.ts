@@ -14,6 +14,7 @@
  * and the form still works through WhatsApp.
  */
 import type { APIRoute } from 'astro';
+import { AD_KEYS, UTM_KEYS, clean as line, emptyLead, hashIp, leadsDb, overLimit, saveLead, setStatus } from '@/lib/leads';
 
 export const prerender = false;
 
@@ -35,7 +36,7 @@ const clean = (v: unknown, max: number) =>
   String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const env = ((locals as any)?.runtime?.env ?? {}) as Record<string, string | undefined>;
+  const env = ((locals as any)?.runtime?.env ?? {}) as Record<string, any>;
 
   let data: Record<string, unknown>;
   try {
@@ -62,6 +63,27 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (email && !/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(email)) {
     return json({ ok: false, reason: 'bad-email' }, 400);
   }
+
+  /* Keep a copy for /leads/ as well. Best effort: the email below is what this form
+     promises, so a database problem is logged and never shown to the guest. */
+  let db: any = null, leadId = 0;
+  try {
+    db = await leadsDb(env);
+    const ip = await hashIp(request.headers.get('cf-connecting-ip') || '', 'buggyrents');
+    if (db && !(await overLimit(db, ip))) {
+      const lead = emptyLead('contact');
+      Object.assign(lead, {
+        name, phone, email, buggy: pkg,
+        message: people ? `${message}\nPeople: ${people}` : message,
+        ref_code: /^BR-[A-Z0-9]{5}$/.test(String(data.ref_code ?? '')) ? String(data.ref_code) : '',
+        page_url: line(data.page_url, 500), referrer: line(data.referrer, 500)
+      });
+      for (const k of [...AD_KEYS, ...UTM_KEYS]) lead[k] = line(data[k], 300);
+      leadId = (await saveLead(db, lead, ip)).id;
+    }
+  } catch (err) { console.error('Contact lead not stored', err); }
+  const mark = async (status: string) => { if (leadId) await setStatus(db, leadId, 'email_status', status).catch(() => {}); };
+
   if (!env.RESEND_API_KEY) return json({ ok: false, reason: 'not-configured' });
 
   const text = [
@@ -96,8 +118,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     });
     if (!res.ok) {
       console.error('Resend rejected the message', res.status, await res.text());
+      await mark(`failed: HTTP ${res.status}`);
       return json({ ok: false, reason: 'provider' }, 502);
     }
+    await mark('sent');
     return json({ ok: true });
   } catch (err) {
     console.error('Contact email failed', err);

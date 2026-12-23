@@ -325,7 +325,8 @@ const mapSrc = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&hl
       return fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(d)
+        /* Which ad brought the guest, when one did. See src/scripts/lead-client.ts. */
+        body: JSON.stringify(Object.assign({}, window.brAttr ? window.brAttr() : {}, d))
       }).then(function (r) { return r.json(); });
     }
 

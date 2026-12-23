@@ -1,0 +1,536 @@
+---
+/* GOOGLE ADS LANDING PAGE — /lp/dune-buggy-dubai/
+ *
+ * Built 23 Dec 2026 from the client's ads brief. It is not part of the site's own
+ * structure and is deliberately unlike the pages around it:
+ *   - noindex, out of the sitemap, and nothing on the site links to it (audit-links.mjs
+ *     knows /lp/ pages have no inbound links and checks the noindex instead)
+ *   - lead events are prefixed lp_, here and wherever an ad visitor goes next, so ads and
+ *     SEO are counted apart (Base.astro)
+ *   - it stays out of llms.txt and the HTML sitemap for the same reason
+ *
+ * Prices, seats and the cancellation facts are read from the CMS, so a price change
+ * reaches this page with the rest of the site. The photos and one-line descriptions below
+ * were approved for this page and live here; a buggy added in the CMS later still appears,
+ * with its own card photo and blurb.
+ */
+import Base from '@/layouts/Base.astro';
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
+import { buggies } from '@/data/vehicles';
+import { bbqCombos, transfers } from '@/data/extras';
+import { googleMeta } from '@/data/reviews';
+import { site, waLink } from '@/data/site';
+import { dialCodes } from '@/data/dialCodes';
+
+const IMG = '/assets/images/lp/dune-buggy-dubai';
+const aed = (n: number) => n.toLocaleString('en-US');
+
+const COPY: Record<string, { name: string; text: string; alt: string; badge?: string }> = {
+  'polaris-rzr-1000-2-seater': { name: 'Polaris RZR 1000cc', badge: 'Best for first-timers', text: 'Our pick for a first drive. Strong enough for the big dunes and forgiving to handle.', alt: 'Blue and orange Polaris RZR 1000 2-seater dune buggy with two riders in the Dubai desert' },
+  'polaris-rzr-1000-4-seater': { name: 'Polaris RZR 1000cc', badge: 'Best for families', text: 'One buggy for the whole family, at one price for four people.', alt: 'Blue and orange Polaris RZR 4-seater dune buggy on a red dune in Dubai' },
+  'polaris-rzr-turbo-2-seater': { name: 'Polaris RZR Turbo', text: 'A turbocharged Polaris with quicker acceleration up the dunes.', alt: 'Blue Polaris RZR 2-seater dune buggy on a red dune in Dubai' },
+  'polaris-rzr-turbo-4-seater': { name: 'Polaris RZR Turbo', text: 'Turbo power with four seats, so your group stays in one buggy.', alt: 'Black Polaris RZR 4-seater dune buggy on the red dunes in Dubai' },
+  'polaris-rzr-pro': { name: 'Polaris RZR Pro', text: 'Longer suspension travel, for drivers who already know the route.', alt: 'White Polaris RZR Pro 2-seater dune buggy on Dubai desert sand' },
+  'can-am-maverick-x3-2-seater': { name: 'Can-Am Maverick X3', text: 'A serious step up in power. Best if you have driven a buggy before.', alt: 'Black Can-Am Maverick X3 2-seater dune buggy on a red dune in Dubai' },
+  'can-am-maverick-x3-4-seater': { name: 'Can-Am Maverick X3', text: 'Can-Am turbo power for four people in one buggy.', alt: 'Blue Can-Am Maverick X3 4-seater dune buggy with its driver in the Dubai desert' },
+  'can-am-x3-turbo-rr-2-seater': { name: 'Can-Am X3 Turbo RR', text: 'More boost and firmer suspension than the X3. Experienced drivers only.', alt: 'Red Can-Am X3 2-seater dune buggy on a red dune in Dubai' },
+  'can-am-x3-turbo-rr-4-seater': { name: 'Can-Am X3 Turbo RR', text: 'Our most powerful X3, with four seats.', alt: 'Tan Can-Am X3 4-seater dune buggy with riders on red sand in Dubai' },
+  'can-am-maverick-r-turbo': { name: 'Can-Am Maverick R', badge: 'Fastest 2-seater', text: 'The fastest two-seater we run. Experienced drivers only.', alt: 'Yellow and black Can-Am Maverick R 2-seater dune buggy on a red dune in Dubai' },
+  'can-am-maverick-r-4-seater': { name: 'Can-Am Maverick R', text: 'Maverick R power for four. The top of our fleet for groups.', alt: 'Teal Can-Am Maverick R 4-seater dune buggy on Dubai desert sand' }
+};
+
+const DURATIONS = [
+  { minutes: 30, tab: '30 Min', words: '30 minutes' },
+  { minutes: 60, tab: '1 Hour', words: '1 hour' },
+  { minutes: 120, tab: '2 Hours', words: '2 hours' }
+];
+
+/* A buggy missing one of the three lengths in the CMS is left off rather than shown with a
+   blank price: every card has to answer all three buttons. */
+const cards = buggies.flatMap(b => {
+  const prices = DURATIONS.map(d => b.durations.find(x => x.minutes === d.minutes)?.price ?? 0);
+  if (prices.includes(0)) return [];
+  const c = COPY[b.slug];
+  const model = c?.name ?? b.shortName.replace(/\s*\d+[- ]seater/i, '');
+  return [{
+    slug: b.slug, seats: b.seats, prices, badge: c?.badge,
+    title: `${model} ${b.seats}-Seater`, full: `${model} ${b.seats} Seater`,
+    text: c?.text ?? b.blurb, img: c ? `${IMG}/${b.slug}.webp` : b.cardPhoto, alt: c?.alt ?? b.cardPhotoAlt
+  }];
+});
+
+const each = (c: { seats: number }, price: number) => (c.seats === 4 ? `AED ${aed(Math.ceil(price / 4))} each for 4` : '');
+const ask = (t: string) => `${t}\nDate:\nPeople:`;
+const cardMessage = (full: string, words: string, price: number) => ask(`Hi Buggy Rents! Is the ${full} available for ${words} (AED ${aed(price)})?`);
+const general = waLink(ask('Hi Buggy Rents! Which dune buggies are available?'));
+
+const price = (slug: string, i = 0) => {
+  const c = cards.find(x => x.slug === slug);
+  if (!c) throw new Error(`/lp/dune-buggy-dubai/ quotes the price of ${slug}, which is no longer in the CMS. Update the page copy.`);
+  return aed(c.prices[i]);
+};
+const from = aed(Math.min(...cards.map(c => c.prices[0])));
+const dinner = bbqCombos.find(c => c.slug === '2-seater-polaris-bbq');
+const pickup = aed(transfers.vehiclePrice);
+
+const faqs = [
+  ['Do I need a driving licence?', 'No. Drivers must be 14 or over. Bring photo ID.'],
+  ['I have never driven one. Is that a problem?', 'No. You get a briefing and practise on flat sand first. The Polaris RZR is the best first buggy.'],
+  ['Can children ride?', 'Yes, as passengers in a 4-seater driven by an adult.'],
+  ['How much is a dune buggy ride in Dubai?', `From AED ${price('polaris-rzr-1000-2-seater')} for 30 minutes in a 2-seater Polaris RZR, or AED ${price('can-am-maverick-x3-2-seater')} in a 2-seater Can-Am Maverick X3. The price is per buggy, so a 4-seater carries four people for one price.`],
+  ['Do you offer hotel pickup?', `Yes, within Dubai and Sharjah for AED ${pickup}. Driving to our Al Awir base is free.`],
+  ...(dinner ? [['Can I add a desert safari dinner to my buggy ride?', `Yes. A 30-minute Polaris RZR ride for two, followed by a BBQ dinner at a Bedouin camp, costs AED ${aed(dinner.price)}. Ask for it on WhatsApp.`]] : []),
+  ['Who should not ride?', 'Pregnant guests and anyone with back, neck or heart problems, or recent surgery.']
+];
+
+const gallery = [
+  ['guests-with-helmets-beside-dune-buggies', 'Four guests with helmets beside their dune buggies on the red dunes', 't d', ''],
+  ['guest-thumbs-up-on-polaris-rzr', 'Guest giving two thumbs up on top of a white Polaris RZR desert buggy', 't', ''],
+  ['family-4-seater-dune-buggy', 'Family with a 4-seater dune buggy in the Dubai desert', '', ''],
+  ['couple-on-dune-buggy-photo-stop', 'Couple sitting on a dune buggy at a desert photo stop', '', ''],
+  ['dune-buggy-climbing-dune-convoy', 'Dune buggy climbing a dune in convoy', 't', ''],
+  ['guests-waving-white-polaris-rzr', 'Guests waving from a white Polaris RZR on the red dunes', 'd', '50% 58%'],
+  ['group-in-helmets-with-dune-buggy', 'Group of guests in helmets with their dune buggy', 't', ''],
+  ['guests-waving-blue-polaris-rzr', 'Two guests waving from a blue Polaris RZR on the red dunes', 'd', '50% 62%']
+];
+
+const strip = [
+  ["Price per buggy, not per person", `<path d="M3 12V4h8l10 10-7 7z"></path><circle cx="7.5" cy="8.5" r="1.3"></circle>`],
+  ["No licence needed, drivers 14+", `<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.4"></circle><path d="M3.4 10.5l6.3.9M20.6 10.5l-6.3.9M12 14.4V21"></path>`],
+  ["No deposit on standard bookings, pay at the base", `<path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 7l12-3v3"></path><circle cx="16.5" cy="13.5" r="1.2"></circle>`],
+  ["Free cancellation up to 24 hours before", `<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2.2 2.2 4-4.2"></path>`],
+];
+const included = [
+  ["Fuel", `<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7zM14 11h2a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V9l-3.5-3.5"></path>`],
+  ["Helmet", `<path d="M4 17v-4a8 8 0 0 1 16 0v1h-8.5a2.5 2.5 0 0 0-2.5 2.5V20H7a3 3 0 0 1-3-3zM9 17h11v1.5a1.5 1.5 0 0 1-1.500 1.500H9"></path>`],
+  ["Safety briefing", `<rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M8.500 10l1.300 1.300 2.200-2.400M14.500 10H16M8.500 15.500l1.300 1.300 2.200-2.400M14.500 15.500H16"></path>`],
+  ["Harness check", `<path d="M7 3l4 8.500M17 3l-4 8.500M9 14.500L6 21M15 14.500l3 6.500"></path><rect x="8.500" y="11" width="7" height="4.500" rx="1.200"></rect>`],
+  ["Warm-up on flat sand", `<path d="M2 19h20M4 15.500c2.500 0 2.500-2.500 5-2.500s2.500 2.500 5 2.500 2.500-2.500 6-2.500"></path><circle cx="12" cy="6.500" r="3"></circle>`],
+  ["Lead guide", `<path d="M5 21V3M5 4h12l-2.500 4L17 12H5"></path>`],
+  ["Chilled water", `<path d="M10 2.500h4V6l1.500 2.500V20a1.500 1.500 0 0 1-1.500 1.500h-4A1.500 1.500 0 0 1 8.500 20V8.500L10 6zM8.500 12h7M8.500 16.500h7"></path>`],
+  ["Photo stop", `<path d="M3 8a2 2 0 0 1 2-2h2.500L9 4h6l1.500 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><circle cx="12" cy="12.500" r="3.500"></circle>`],
+];
+const pickupIcon = `<path d="M2 16.500V7a1.500 1.500 0 0 1 1.500-1.500H14l4.500 5 2.500 1a1.500 1.500 0 0 1 1 1.400v3.600h-2M15 16.500H9M4 16.500H2M14 5.500v5h4.500M8 5.500v5h6"></path><circle cx="6.500" cy="17" r="2.300"></circle><circle cx="17.500" cy="17" r="2.300"></circle>`;
+const baseIcon = `<path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"></path><circle cx="12" cy="9.500" r="2.500"></circle>`;
+const wa = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(new Date());
+---
+<Base ads
+  title={`Dune Buggy Dubai: Drive Yourself From AED ${from}`}
+  description={`Self-drive dune buggy rental in the Lahbab red dunes from AED ${from} per buggy, with guide, helmets and fuel included. Book on WhatsApp.`}>
+  <link slot="head" rel="preload" as="image" href={`${IMG}/can-am-dune-buggy-sliding-down-dubai-dune.webp`} fetchpriority="high" />
+
+  <div class="lp">
+    <svg width="0" height="0" class="lp__defs" aria-hidden="true"><symbol id="lp-wa" viewBox="0 0 24 24"><path fill="currentColor" d={wa} /></symbol></svg>
+
+    <section class="lp-hero">
+      <img class="lp-bg" src={`${IMG}/can-am-dune-buggy-sliding-down-dubai-dune.webp`} width="1600" height="1067" fetchpriority="high" decoding="async"
+           alt="Can-Am dune buggy sliding down a dune in the Dubai desert with sand flying behind it" />
+      <div class="lp-hero__shade" aria-hidden="true"></div>
+      <div class="lp-w lp-hero__in">
+        <p class="lp-rate"><img src="/assets/brand/google-g.svg" alt="Google" width="18" height="18" /><strong>{googleMeta.averageRating.toFixed(1)}</strong><span class="lp-star" aria-hidden="true">★</span><span>from {googleMeta.totalReviews} Google reviews</span></p>
+        <p class="lp-hero__kick">Self-drive dune buggy rental in Dubai</p>
+        <h1>Dune Buggy Dubai:<br />Drive Yourself From AED&nbsp;{from}</h1>
+        <p class="lp-hero__lede">Take the wheel of a desert buggy in the Lahbab red dunes. AED {from} covers two people for 30 minutes, with guide, helmets and fuel included.</p>
+        <div class="lp-acts">
+          <a class="lp-cta" href={general}><svg width="20" height="20" aria-hidden="true"><use href="#lp-wa" /></svg>Book on WhatsApp</a>
+          <a class="lp-alt" href="#prices">See Buggies &amp; Prices</a>
+        </div>
+        <p class="lp-hero__note">No deposit on standard bookings. Free cancellation up to 24 hours before.</p>
+      </div>
+    </section>
+
+    <section class="lp-stripbg" aria-label="Why book with us"><div class="lp-w lp-strip">
+      {strip.map(([t, icon]) => <div><svg width="30" height="30" viewBox="0 0 24 24" class="lp-ico" aria-hidden="true" set:html={icon} /><span>{t}</span></div>)}
+    </div></section>
+
+    <section id="prices" class="lp-sec lp-prices" data-prices>
+      <svg viewBox="0 0 1440 2600" preserveAspectRatio="none" aria-hidden="true" class="lp__dunes"><path fill="#F7DCA9" d="M0 330C260 190 470 250 720 370S1180 520 1440 300V2600H0z"></path><path fill="#F3CD90" d="M0 960C300 1090 560 900 830 850S1260 930 1440 1060V2600H0z"></path><path fill="#EDBB76" d="M0 1660C240 1500 520 1560 780 1700S1240 1780 1440 1610V2600H0z"></path><path fill="#E5A65C" d="M0 2260C320 2390 600 2230 860 2180S1280 2230 1440 2330V2600H0z"></path></svg>
+      <div class="lp-w lp-rel">
+        <h2>Dune Buggy Prices in Dubai</h2>
+        <p class="lp-intro">Choose from {cards.length} Polaris RZR and Can-Am buggies with 2 or 4 seats. The price is per buggy, with guide, helmet and fuel included.</p>
+        <div class="lp-togs">
+          <div class="lp-tog" role="group" aria-label="Seats">
+            {[[0, 'All'], [2, '2 Seats'], [4, '4 Seats']].map(([v, l], i) => <button type="button" data-seats={v} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+          </div>
+          <div class="lp-tog" role="group" aria-label="Ride length">
+            {DURATIONS.map((d, i) => <button type="button" data-duration={i} data-words={d.words} aria-pressed={i === 0 ? 'true' : 'false'}>{d.tab}</button>)}
+          </div>
+        </div>
+        <p class="lp-hint"><strong>First time? Choose 1 hour.</strong> A 30-minute slot gives you about 20 minutes of riding after the briefing and warm-up.</p>
+        <div class="lp-cards" data-cards>
+          {cards.map((c, i) => (
+            <article class:list={['lp-card', { 'lp-card--more': i > 5 }]} data-card data-n={c.seats} data-full={c.full} data-prices={c.prices.join(',')}>
+              <div class="lp-card__ph"><img src={c.img} alt={c.alt} width="900" height="600" loading="lazy" decoding="async" /></div>
+              <div class="lp-card__top">
+                {c.badge && <p class="lp-badge">{c.badge}</p>}
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+              <div class="lp-card__foot">
+                <div aria-live="polite">
+                  <p class="lp-price">AED <span data-price>{aed(c.prices[0])}</span></p>
+                  <p class="lp-per"><span>per buggy</span><span data-each>{each(c, c.prices[0])}</span></p>
+                </div>
+                <a class="lp-cta" data-book href={waLink(cardMessage(c.full, DURATIONS[0].words, c.prices[0]))} aria-label={`Book on WhatsApp: ${c.title}`}>
+                  <svg width="20" height="20" aria-hidden="true"><use href="#lp-wa" /></svg>Book on WhatsApp</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        {cards.length > 6 && <button type="button" class="lp-more" data-more>Show All {cards.length} Buggies</button>}
+      </div>
+    </section>
+
+    <section class="lp-sec"><div class="lp-w">
+      <div class="lp-head"><h2>Included in Every Price</h2><p>A lead guide sets the pace and a sweep rider stays at the back, so your group rides together.</p></div>
+      <div class="lp-inc">
+        <div class="lp-inc__ph"><img src={`${IMG}/polaris-dune-buggies-lined-up-red-dunes.webp`} width="706" height="682" loading="lazy" decoding="async" alt="Orange and blue Polaris dune buggies with helmeted riders lined up below the red dunes" /></div>
+        <div>
+          <ul class="lp-tiles" role="list">
+            {included.map(([t, icon]) => <li><svg width="34" height="34" viewBox="0 0 24 24" class="lp-ico" aria-hidden="true" set:html={icon} /><span>{t}</span></li>)}
+          </ul>
+          <div class="lp-pick">
+            <div><svg width="40" height="40" viewBox="0 0 24 24" class="lp-ico" aria-hidden="true" set:html={pickupIcon} /><p><strong>AED {pickup}</strong>Optional hotel pickup and drop-off within Dubai and Sharjah</p></div>
+            <div><svg width="40" height="40" viewBox="0 0 24 24" class="lp-ico" aria-hidden="true" set:html={baseIcon} /><p><strong>Free</strong>Drive yourself to the Al Awir base, with parking</p></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="lp-sec lp-guests"><div class="lp-w">
+      <h2>Our Guests on the Lahbab Dunes</h2>
+      <div class="lp-gal">
+        {gallery.map(([f, alt, cls, pos]) => <img class={cls} src={`${IMG}/${f}.webp`} alt={alt} loading="lazy" decoding="async" style={pos ? `object-position:${pos}` : undefined} />)}
+      </div>
+    </div></section>
+
+    <ReviewsCarousel heading="What guests say after the ride" lede="Recent five-star reviews from our Google Business Profile." />
+
+    <section class="lp-sec lp-steps"><div class="lp-w">
+      <h2>Book Your Dune Buggy in 3 Steps</h2>
+      <ol role="list">
+        <li><h3>1. Message us</h3><p>Send your date, group size and buggy on WhatsApp.</p></li>
+        <li><h3>2. Get confirmation</h3><p>We confirm availability and the total in AED the same day.</p></li>
+        <li><h3>3. Pay and ride</h3><p>Pay at the base by cash, card or bank transfer. Get your briefing, practise on flat sand, then head into the dunes.</p></li>
+      </ol>
+    </div></section>
+
+    <section class="lp-sec lp-request" id="request"><div class="lp-w lp-req">
+      <div class="lp-req__ph"><img src={`${IMG}/couple-beside-polaris-rzr-dubai.webp`} width="1200" height="900" loading="lazy" decoding="async" alt="Couple beside a Polaris RZR dune buggy in the Dubai desert" /></div>
+      <div class="lp-req__form">
+        <h2>Request Your Buggy</h2>
+        <p>Fill in your details and send them to us on WhatsApp. We confirm availability and the total in AED the same day.</p>
+        <form data-request data-number={site.whatsapp} novalidate>
+          <input class="lp-hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="lp-fld"><label for="rq-name">Name</label>
+            <input id="rq-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required aria-describedby="rq-name-e" />
+            <span class="lp-err" id="rq-name-e" role="alert"></span></div>
+          <div class="lp-fld"><label for="rq-phone">WhatsApp number</label>
+            <div class="lp-tel">
+              <select name="code" aria-label="Country code">{dialCodes.map(c => <option value={c.code} data-iso={c.iso}>+{c.code} {c.name}</option>)}</select>
+              <input id="rq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" placeholder="50 123 4567" required aria-describedby="rq-phone-e" />
+            </div>
+            <span class="lp-err" id="rq-phone-e" role="alert"></span></div>
+          <div class="lp-fld"><label for="rq-date">Ride date</label>
+            <input id="rq-date" name="date" type="date" min={today} required aria-describedby="rq-date-e" />
+            <span class="lp-err" id="rq-date-e" role="alert"></span></div>
+          <div class="lp-fld"><label for="rq-buggy">Buggy <span>(optional)</span></label>
+            <select id="rq-buggy" name="buggy"><option>Not sure, help me choose</option>{cards.map(c => <option>{c.full}</option>)}</select></div>
+          <button class="lp-cta" type="submit"><svg width="20" height="20" aria-hidden="true"><use href="#lp-wa" /></svg><span data-label>Request Your Buggy</span></button>
+          <p class="lp-ready" data-ready role="status" hidden>Your request is ready. <a data-lead-own href={general}>Open WhatsApp</a></p>
+        </form>
+        <p class="lp-small">No deposit on standard bookings. We use your number only to reply about this booking. <a href="/about-us/privacy-policy/">Privacy policy</a></p>
+      </div>
+    </div></section>
+
+    <section class="lp-sec"><div class="lp-w lp-faq">
+      <h2>Questions Before You Book</h2>
+      <div>{faqs.map(([q, a]) => <details><summary><span>{q}</span><span class="lp-plus" aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
+    </div></section>
+
+    <section class="lp-last">
+      <img class="lp-bg" src={`${IMG}/can-am-dune-buggy-sand-spray-dubai.webp`} width="1200" height="697" loading="lazy" decoding="async" alt="Can-Am dune buggy throwing up sand on a Dubai desert ride" />
+      <div class="lp-last__shade" aria-hidden="true"></div>
+      <div class="lp-w lp-last__in"><div>
+        <h2>Which Day Do You Want to Ride?</h2>
+        <p>Send your date and group size. We confirm the same day.</p>
+        <div class="lp-acts">
+          <a class="lp-cta" href={general}><svg width="20" height="20" aria-hidden="true"><use href="#lp-wa" /></svg>Book on WhatsApp</a>
+          <a class="lp-alt" href={`tel:${site.phoneRaw}`}>Call {site.phone}</a>
+        </div>
+      </div></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .lp { background: #fff; color: #1A1A1A; font-size: 17px; line-height: 1.6; }
+  .lp p { margin: 0; }
+  .lp [hidden] { display: none !important; }
+  .lp__defs { position: absolute; }
+  .lp h2 { font-size: clamp(30px, 1.2rem + 1.6vw, 42px); }
+  .lp-w { width: 100%; max-width: 1320px; margin: 0 auto; padding-inline: clamp(16px, 2vw + 8px, 40px); }
+  .lp-rel { position: relative; }
+  .lp-sec { padding-block: 92px; }
+  .lp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lp-ico { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lp-acts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .lp-cta, .lp-alt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 26px;
+    border: 0; border-radius: 10px; font: 700 17px/1.2 var(--font-display); text-decoration: none; white-space: nowrap; }
+  .lp-cta { background: var(--c-orange); color: #fff; box-shadow: var(--shadow-cta); }
+  .lp-cta:hover { background: var(--c-orange-hover); }
+  .lp-cta[disabled] { opacity: .75; }
+  .lp-alt { border: 2px solid rgba(255,255,255,.55); color: #fff; }
+  .lp-alt:hover { background: rgba(255,255,255,.16); }
+
+  .lp-hero { position: relative; display: flex; align-items: center; min-height: 700px; overflow: hidden; background: #232C3A; color: #fff; text-align: center; }
+  .lp-hero .lp-bg { object-position: 52% 50%; }
+  .lp-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,18,24,.62), rgba(15,18,24,.68) 45%, rgba(15,18,24,.8)); }
+  .lp-hero__in { position: relative; max-width: 1000px; padding-block: 40px; }
+  .lp-hero h1 { margin-top: 10px; color: #fff; font-size: clamp(33px, 1.2rem + 3vw, 60px); line-height: 1.08; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+  .lp-rate { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px;
+    background: rgba(15,18,24,.5); font-weight: 600; font-size: 16px; line-height: 1.4; }
+  .lp-star { color: var(--c-gold); }
+  .lp .lp-hero__kick { margin-top: 20px; font: 700 13px/1.5 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+  .lp .lp-hero__lede { max-width: 40em; margin: 16px auto 0; font: 500 clamp(16px, .9rem + .4vw, 20px)/1.5 var(--font-display); text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .lp-hero .lp-acts { margin-top: 26px; }
+  .lp .lp-hero__note { margin-top: 16px; font-size: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
+  .lp-stripbg { background: #232C3A; color: #fff; }
+  .lp-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lp-strip > div { display: flex; align-items: center; gap: 14px; padding: 26px 22px; border-left: 1px solid rgba(255,255,255,.14); font-weight: 600; line-height: 1.35; }
+  .lp-strip > div:first-child { border-left: 0; padding-left: 0; }
+  .lp-strip .lp-ico { color: var(--c-gold); }
+
+  .lp-prices { position: relative; overflow: hidden; background: #FAE7C0; }
+  .lp__dunes { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lp .lp-intro { max-width: 42em; margin-top: 12px; }
+  .lp-togs { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 26px; }
+  .lp-tog { display: inline-flex; padding: 4px; border: 1px solid #E3C99A; border-radius: 12px; background: #fff; }
+  .lp-tog button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 9px; background: transparent; color: var(--c-navy); white-space: nowrap; font: 700 16px var(--font-display); }
+  .lp-tog button[aria-pressed='true'] { background: var(--c-navy); color: #fff; }
+  .lp .lp-hint { max-width: 46em; margin-top: 14px; font-size: 16px; }
+  .lp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+  .lp-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(110,70,20,.1), 0 10px 30px rgba(110,70,20,.12); }
+  .lp-card__ph { position: relative; aspect-ratio: 3 / 2; }
+  .lp-card__ph img { width: 100%; height: 100%; object-fit: cover; }
+  .lp-card__top { flex: 1; padding: 20px 22px 0; }
+  .lp-card h3 { font-size: 20px; line-height: 1.25; }
+  .lp-card h3 + p { margin-top: 6px; font-size: 16px; line-height: 1.45; color: #434D5B; }
+  .lp .lp-badge { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 6px; background: var(--c-gold); color: #1A1A1A; font-weight: 700; font-size: 14px; line-height: 1.4; }
+  .lp-card__foot { display: grid; gap: 14px; padding: 16px 22px 22px; }
+  .lp-price { font: 800 28px/1.2 var(--font-display); letter-spacing: -.02em; white-space: nowrap; color: var(--c-navy); }
+  .lp-per { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 16px; line-height: 1.4; color: #434D5B; }
+  .lp-more { display: none; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 18px; border: 2px solid var(--c-navy);
+    border-radius: 10px; background: #fff; color: var(--c-navy); font: 700 17px var(--font-display); }
+
+  .lp-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 16px; align-items: end; }
+  .lp-head p { color: #434D5B; }
+  .lp-inc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; margin-top: 40px; }
+  .lp-inc__ph { position: relative; overflow: hidden; border-radius: 20px; }
+  .lp-inc__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; }
+  .lp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .lp-tiles li { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 168px; padding: 20px; border-radius: 16px; font: 700 17px/1.3 var(--font-display); }
+  .lp-tiles li:nth-child(1), .lp-tiles li:nth-child(8) { background: #FF6600; color: #fff; }
+  .lp-tiles li:nth-child(2), .lp-tiles li:nth-child(7) { background: #323D4E; color: #fff; }
+  .lp-tiles li:nth-child(3), .lp-tiles li:nth-child(6) { background: #FFC757; color: #1A1A1A; }
+  .lp-tiles li:nth-child(4), .lp-tiles li:nth-child(5) { background: #C24E00; color: #fff; }
+  .lp-tiles li:nth-child(2) svg, .lp-tiles li:nth-child(7) svg { color: #FFC757; }
+  .lp-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; overflow: hidden; border-radius: 16px; }
+  .lp-pick > div { display: flex; align-items: center; gap: 18px; padding: 24px; }
+  .lp-pick > div:first-child { background: #323D4E; color: #fff; }
+  .lp-pick > div:first-child svg { color: #FFC757; }
+  .lp-pick > div:last-child { background: #FFC757; color: #1A1A1A; }
+  .lp-pick p { font-size: 16px; line-height: 1.4; }
+  .lp-pick strong { display: block; margin-bottom: 4px; font: 800 26px/1.2 var(--font-display); }
+
+  .lp-guests { background: var(--c-navy); }
+  .lp-guests h2 { color: #fff; }
+  .lp-gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 236px; grid-auto-flow: dense; gap: 12px; margin-top: 32px; }
+  .lp-gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  .lp-gal .t { grid-row: span 2; }
+  .lp-gal .d { grid-column: span 2; }
+
+  .lp-steps { background: #FDF6E9; }
+  .lp-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+  .lp-steps li { padding: 28px; border: 1px solid #F3DFB8; border-radius: 20px; background: #fff; }
+  .lp-steps h3 { font-size: 23px; }
+  .lp-steps li p { margin-top: 8px; color: #434D5B; }
+
+  .lp-request { background: #FAE7C0; }
+  .lp-req { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .lp-req__ph { position: relative; overflow: hidden; border-radius: 20px 0 0 20px; }
+  .lp-req__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% 60%; }
+  .lp-req__form { position: relative; padding: 44px clamp(20px, 3.4vw, 52px); border-radius: 0 20px 20px 0; background: #fff; }
+  .lp-req__form > p { margin-top: 12px; color: #434D5B; }
+  .lp-req__form form { display: grid; gap: 16px; margin-top: 22px; }
+  .lp-fld { display: grid; gap: 6px; }
+  .lp-fld label { font: 700 16px/1.4 var(--font-display); color: var(--c-navy); }
+  .lp-fld label span { font-weight: 500; color: #5A6472; }
+  .lp-fld input, .lp-fld select { width: 100%; min-width: 0; height: 52px; padding: 0 14px; border: 1px solid #8C96A3; border-radius: 10px; background: #fff; color: #1A1A1A; font-size: 16px; }
+  .lp-fld input:focus, .lp-fld select:focus { outline: 0; border-color: #C24E00; box-shadow: 0 0 0 4px rgba(255,102,0,.16); }
+  .lp-fld [aria-invalid='true'] { border: 2px solid #C0282D; }
+  .lp-fld ::placeholder { color: #69727F; }
+  .lp-tel { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 8px; }
+  .lp-err { font-weight: 600; font-size: 15px; line-height: 1.4; color: #B3232A; }
+  .lp-err:empty { display: none; }
+  .lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .lp-req__form .lp-cta { width: 100%; }
+  .lp-ready { padding: 10px 13px; border-radius: 8px; background: #FDF6E9; font-size: 16px; line-height: 1.45; }
+  .lp-ready a { font-weight: 700; }
+  .lp-req__form > .lp-small { margin-top: 14px; font-size: 15px; line-height: 1.5; }
+
+  .lp-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; }
+  .lp-faq details { border-bottom: 1px solid #D3D9E1; }
+  .lp-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font: 700 18px/1.35 var(--font-display); color: var(--c-navy); }
+  .lp-faq summary::-webkit-details-marker { display: none; }
+  .lp-plus { flex: none; font-size: 28px; font-weight: 500; line-height: 1; color: #C24E00; }
+  .lp-faq details[open] .lp-plus { transform: rotate(45deg); }
+  .lp-faq details p { padding: 0 40px 22px 0; color: #434D5B; }
+
+  .lp-last { position: relative; overflow: hidden; background: #232C3A; color: #fff; }
+  .lp-last .lp-bg { object-position: 0 45%; }
+  .lp-last__shade { position: absolute; inset: 0; background: linear-gradient(270deg, rgba(15,18,24,.9), rgba(15,18,24,.84) 42%, rgba(15,18,24,.52) 75%); }
+  .lp-last__in { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 520px; }
+  .lp-last__in > div { width: 42%; }
+  .lp-last h2 { color: #fff; }
+  .lp-last p { margin-top: 14px; font-size: 19px; }
+  .lp-last .lp-acts { justify-content: flex-start; margin-top: 28px; }
+
+  @media (max-width: 1120px) {
+    .lp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lp-inc, .lp-faq, .lp-req { grid-template-columns: minmax(0, 1fr); }
+    .lp-inc, .lp-faq { gap: 28px; }
+    .lp-inc__ph { min-height: 360px; }
+    .lp-req__ph { height: 230px; border-radius: 20px 20px 0 0; }
+    .lp-req__form { padding-block: 28px; border-radius: 0 0 20px 20px; }
+    .lp-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lp-strip > div { padding: 16px 0; border: 0; }
+  }
+  @media (max-width: 700px) {
+    .lp-sec { padding-block: 60px; }
+    .lp-cta, .lp-alt { min-height: 48px; padding: 8px 16px; font-size: 15px; gap: 8px; }
+    .lp-acts { gap: 10px; }
+    .lp-hero { min-height: 612px; }
+    .lp-hero__shade { background: linear-gradient(180deg, rgba(15,18,24,.64), rgba(15,18,24,.72) 40%, rgba(15,18,24,.82)); }
+    .lp-hero .lp-acts { flex-direction: column; align-items: center; }
+    .lp-strip { gap: 0 14px; padding-block: 10px; }
+    .lp-strip > div { gap: 10px; font-size: 16px; }
+    .lp-tog { width: 100%; }
+    .lp-tog button { flex: 1; padding-inline: 6px; }
+    .lp-cards, .lp-steps ol, .lp-head, .lp-pick { grid-template-columns: minmax(0, 1fr); }
+    .lp-cards { gap: 16px; }
+    .lp-card__top { padding: 16px 18px 0; }
+    .lp-card__foot { gap: 12px; padding: 12px 18px 18px; }
+    .lp-card--more { display: none; }
+    .lp-more { display: flex; }
+    .lp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .lp-tiles li { min-height: 124px; gap: 14px; padding: 16px; }
+    .lp-inc__ph { min-height: 250px; }
+    .lp-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 152px; gap: 8px; }
+    .lp-last .lp-bg { height: 302px; object-position: 20% 50%; }
+    .lp-last__shade { background: linear-gradient(180deg, rgba(35,44,58,.45), rgba(35,44,58,.72) 170px, #232C3A 290px); }
+    .lp-last__in { align-items: flex-end; min-height: 524px; padding-bottom: 36px; }
+    .lp-last__in > div { width: 100%; text-align: center; }
+    .lp-last .lp-acts { flex-direction: column; align-items: center; }
+    /* The chat button would sit on the keyboard while the form is being filled in. */
+    :global(html.lp-typing) :global(.fab) { display: none; }
+  }
+</style>
+
+<script>
+  import { sendLead, report, phoneOf, presetCountry, waUrl } from '@/scripts/lead-client';
+
+  /* ---- price cards */
+  const box = document.querySelector<HTMLElement>('[data-prices]')!;
+  const list = [...document.querySelectorAll<HTMLElement>('[data-card]')];
+  const more = document.querySelector<HTMLElement>('[data-more]');
+  const picker = document.querySelector<HTMLSelectElement>('#rq-buggy')!;
+  const money = (n: number) => n.toLocaleString('en-US');
+  let seats = 0, open = false;
+
+  const layout = () => {
+    const shown = list.filter(c => !seats || Number(c.dataset.n) === seats);
+    list.forEach(c => { c.hidden = !shown.includes(c); });
+    shown.forEach((c, i) => c.classList.toggle('lp-card--more', i > 5 && !open));
+    if (more) more.hidden = open || shown.length <= 6;
+  };
+  const press = (b: HTMLElement) => b.parentElement!.querySelectorAll('button')
+    .forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+
+  box.querySelectorAll<HTMLElement>('[data-seats]').forEach(b => b.addEventListener('click', () => {
+    seats = Number(b.dataset.seats); press(b); layout(); report('seat_filter', b.textContent!.trim());
+  }));
+  box.querySelectorAll<HTMLElement>('[data-duration]').forEach(b => b.addEventListener('click', () => {
+    press(b);
+    for (const c of list) {
+      const price = Number(c.dataset.prices!.split(',')[Number(b.dataset.duration)]);
+      c.querySelector('[data-price]')!.textContent = money(price);
+      c.querySelector('[data-each]')!.textContent = c.dataset.n === '4' ? `AED ${money(Math.ceil(price / 4))} each for 4` : '';
+      const a = c.querySelector<HTMLAnchorElement>('[data-book]')!;
+      a.href = waUrl(document.querySelector<HTMLElement>('[data-request]')!.dataset.number!,
+        `Hi Buggy Rents! Is the ${c.dataset.full} available for ${b.dataset.words} (AED ${money(price)})?\nDate:\nPeople:`);
+    }
+    report('duration_select', b.dataset.words!);
+  }));
+  more?.addEventListener('click', () => { open = true; layout(); });
+  /* The buggy a guest asked about is already chosen if they come back to the form. */
+  list.forEach(c => c.querySelector('[data-book]')!.addEventListener('click', () => { picker.value = c.dataset.full!; }));
+
+  /* ---- booking form */
+  const form = document.querySelector<HTMLFormElement>('[data-request]')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const dubaiToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(new Date());
+  /* The page may have been built days ago. */
+  field('date').min = dubaiToday();
+
+  form.addEventListener('focusin', () => {
+    presetCountry(form.querySelector('select'));
+    document.documentElement.classList.add('lp-typing');
+  });
+  form.addEventListener('focusout', () => setTimeout(() => {
+    if (!form.contains(document.activeElement)) document.documentElement.classList.remove('lp-typing');
+  }, 150));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = field('name').value.trim().replace(/\s+/g, ' ');
+    const typed = field('phone').value;
+    const phone = phoneOf(field('code').value, typed);
+    const date = field('date').value;
+    const wrong: Record<string, string> = {
+      name: name ? '' : 'Enter your name.',
+      phone: phone.full ? '' : typed.trim() ? 'This number does not look right. Check the country code and digits.' : 'Enter your WhatsApp number.',
+      date: !date ? 'Choose your ride date.' : date < dubaiToday() ? 'Choose today or a later date.' : ''
+    };
+    for (const k of Object.keys(wrong)) {
+      field(k).setAttribute('aria-invalid', String(!!wrong[k]));
+      document.getElementById(`rq-${k}-e`)!.textContent = wrong[k];
+    }
+    const first = Object.keys(wrong).find(k => wrong[k]);
+    if (first) { field(first).focus(); return; }
+
+    const button = form.querySelector('button')!;
+    if (button.disabled) return;
+    button.disabled = true;
+    const label = form.querySelector('[data-label]')!;
+    label.textContent = 'Opening WhatsApp...';
+
+    const buggy = field('buggy').value;
+    const nice = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const url = waUrl(form.dataset.number!, ["Hi Buggy Rents! I'd like to request a buggy.",
+      `Name: ${name}`, `WhatsApp number: ${phone.shown}`, `Ride date: ${nice}`, `Buggy: ${buggy}`].join('\n'));
+
+    /* Saved first, counted only if it really was saved, and WhatsApp opens either way. */
+    const kept = await sendLead({ type: 'form', name, phone: phone.full, ride_date: date, buggy, website_url: field('website_url').value });
+    if (kept) await report('form_submit', 'booking_form');
+
+    const ready = form.querySelector<HTMLElement>('[data-ready]')!;
+    ready.querySelector('a')!.href = url;
+    ready.hidden = false;
+    button.disabled = false;
+    label.textContent = 'Request Your Buggy';
+    location.href = url;
+  });
+</script>

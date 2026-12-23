@@ -10,7 +10,8 @@
  *   - it stays out of llms.txt and the HTML sitemap for the same reason
  *
  * Prices, seats and the cancellation facts are read from the CMS, so a price change
- * reaches this page with the rest of the site. The photos and one-line descriptions below
+ * reaches this page with the rest of the site. Buggy prices here are ADS_DISCOUNT lower
+ * than the CMS price, on this page only. The photos and one-line descriptions below
  * were approved for this page and live here; a buggy added in the CMS later still appears,
  * with its own card photo and blurb.
  */
@@ -45,11 +46,16 @@ const DURATIONS = [
   { minutes: 120, tab: '2 Hours', words: '2 hours' }
 ];
 
+/* AED off every buggy and every ride length, this page only (Roshaan, 23 Dec 2026). The rest
+   of the site keeps the CMS price. scripts/audit-contrast.mjs reads this line. */
+const ADS_DISCOUNT = 50;
+
 /* A buggy missing one of the three lengths in the CMS is left off rather than shown with a
    blank price: every card has to answer all three buttons. */
 const cards = buggies.flatMap(b => {
   const prices = DURATIONS.map(d => b.durations.find(x => x.minutes === d.minutes)?.price ?? 0);
   if (prices.includes(0)) return [];
+  prices.forEach((p, i) => { prices[i] = p - ADS_DISCOUNT; });
   const c = COPY[b.slug];
   const model = c?.name ?? b.shortName.replace(/\s*\d+[- ]seater/i, '');
   return [{

@@ -15,8 +15,11 @@ Astro.response.headers.set('X-Frame-Options', 'DENY');
 Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 
 const PAGE = 100;
-const TYPES: Record<string, string> = { form: 'Booking form', popup: 'WhatsApp chat', click: 'WhatsApp click', contact: 'Contact page' };
+const TYPES: Record<string, string> = { form: 'Booking form', popup: 'WhatsApp popup', contact: 'Contact page', click: 'WhatsApp button clicks' };
 
+/* A button click opens WhatsApp straight away, so it never has a name or number of its own.
+   Clicks keep their own tab: in the main list they read as leads that had lost their
+   details. A search still covers everything, because staff search for the Ref code. */
 const env = (Astro.locals as any)?.runtime?.env ?? {};
 const access = await cmsUser(Astro.request);
 if (access !== 'ok') Astro.response.status = access === 'signed-out' ? 401 : 403;
@@ -26,7 +29,7 @@ const type = Astro.url.searchParams.get('type') || '';
 const page = Math.max(1, Math.min(10_000, Number.parseInt(Astro.url.searchParams.get('page') || '1', 10) || 1));
 const csv = Astro.url.searchParams.get('export') === 'csv';
 
-let rows: LeadRow[] = [];
+let rows: (LeadRow & { known_name?: string; known_phone?: string })[] = [];
 let total = 0;
 let problem = '';
 
@@ -37,6 +40,7 @@ if (access === 'ok') {
     else {
       const where: string[] = [], args: unknown[] = [];
       if (TYPES[type]) { where.push('type = ?'); args.push(type); }
+      else if (!q) where.push("type <> 'click'");
       if (q) {
         const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
         where.push("(name LIKE ? ESCAPE '\\' OR phone LIKE ? ESCAPE '\\' OR ref_code LIKE ? ESCAPE '\\' OR buggy LIKE ? ESCAPE '\\')");
@@ -44,8 +48,12 @@ if (access === 'ok') {
       }
       const cond = where.length ? `WHERE ${where.join(' AND ')}` : '';
       total = Number((await db.prepare(`SELECT COUNT(*) AS n FROM leads ${cond}`).bind(...args).first())?.n ?? 0);
-      rows = (await db.prepare(`SELECT * FROM leads ${cond} ORDER BY id DESC LIMIT ? OFFSET ?`)
-        .bind(...args, csv ? 5000 : PAGE, csv ? 0 : (page - 1) * PAGE).all()).results as LeadRow[];
+      rows = (await db.prepare(`SELECT *, ${['name', 'phone'].map(c => `(SELECT d.${c} FROM leads d
+          WHERE leads.type = 'click' AND d.type <> 'click' AND d.ref_code <> '' AND d.ref_code = leads.ref_code
+          ORDER BY d.id DESC LIMIT 1) AS known_${c}`).join(', ')} FROM leads ${cond} ORDER BY id DESC LIMIT ? OFFSET ?`)
+        .bind(...args, csv ? 5000 : PAGE, csv ? 0 : (page - 1) * PAGE).all()).results as typeof rows;
+      /* The same visitor also filled in a form: show who they are on their click too. */
+      for (const r of rows) if (r.known_name) { r.name = r.known_name; r.phone = r.known_phone || ''; }
     }
   } catch (err) {
     console.error('Leads page', err);
@@ -110,7 +118,7 @@ const tone = (s: string) => (s === 'sent' ? 'good' : s.startsWith('failed') ? 'b
     {access === 'ok' && !problem && (<>
       <div class="bar">
         <nav aria-label="Lead type">
-          <a href={link({ type: '', page: '' })} aria-current={!TYPES[type] ? 'page' : undefined}>All</a>
+          <a href={link({ type: '', page: '' })} aria-current={!TYPES[type] ? 'page' : undefined}>All leads</a>
           {Object.entries(TYPES).map(([k, l]) => <a href={link({ type: k, page: '' })} aria-current={type === k ? 'page' : undefined}>{l}</a>)}
         </nav>
         <form method="get" action="/leads/">
@@ -120,7 +128,8 @@ const tone = (s: string) => (s === 'sent' ? 'good' : s.startsWith('failed') ? 'b
         </form>
         <a class="btn btn--line" href={link({ export: 'csv' })}>Download CSV</a>
       </div>
-      <p class="count">{total.toLocaleString('en-US')} {total === 1 ? 'lead' : 'leads'}. Times are Dubai time.</p>
+      <p class="count">{total.toLocaleString('en-US')} {type === 'click' ? (total === 1 ? 'click' : 'clicks') : total === 1 ? 'lead' : 'leads'}. Times are Dubai time.</p>
+      {type === 'click' && <p class="count">These guests pressed a WhatsApp button and went straight to WhatsApp, so there is no name or number here unless the same guest also filled in a form. Find them in WhatsApp by the Ref code in their message.</p>}
       {rows.length === 0 ? <div class="note"><p>{q || type ? 'Nothing matches.' : 'No leads yet. They will appear here as soon as a guest sends one.'}</p></div> : (
         <div class="scroll"><table>
           <thead><tr><th>Received</th><th>From</th><th>Name</th><th>WhatsApp</th><th>Ride</th><th>Ref code</th><th>Source</th><th>GHL</th></tr></thead>
@@ -128,9 +137,9 @@ const tone = (s: string) => (s === 'sent' ? 'good' : s.startsWith('failed') ? 'b
             {rows.map(r => (
               <tr>
                 <td class="nw">{when(r.created_at)}</td>
-                <td><span class="nw">{TYPES[r.type] ?? r.type}</span>{r.button && <small>{r.button}</small>}{r.clicks > 1 && <small>{r.clicks} clicks</small>}</td>
-                <td>{r.name || <span class="none">not given</span>}{r.message && <small class="msg">{r.message}</small>}</td>
-                <td class="nw">{r.phone ? <a href={`https://wa.me/${r.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">{r.phone}</a> : <span class="none">not given</span>}{r.email && <small>{r.email}</small>}</td>
+                <td><span class="nw">{r.type === 'click' ? 'WhatsApp button' : TYPES[r.type] ?? r.type}</span>{r.button && <small>{r.button}</small>}{r.clicks > 1 && <small>{r.clicks} clicks</small>}</td>
+                <td>{r.name || <span class="none">{r.type === 'click' ? 'See WhatsApp' : 'not given'}</span>}{r.message && <small class="msg">{r.message}</small>}</td>
+                <td class="nw">{r.phone ? <a href={`https://wa.me/${r.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">{r.phone}</a> : <span class="none">{r.type === 'click' ? 'See WhatsApp' : 'not given'}</span>}{r.email && <small>{r.email}</small>}</td>
                 <td>{r.ride_date && <span class="nw">{r.ride_date}</span>}{r.buggy && <small>{r.buggy}</small>}</td>
                 <td class="nw">{r.ref_code}</td>
                 <td>{isAd(r) ? <span class="tag">Google Ads</span> : r.utm_source || 'Website'}{r.utm_campaign && <small>{r.utm_campaign}</small>}<small>{r.page_url.replace(/^https?:\/\/[^/]+/, '').replace(/\?.*$/, '')}</small></td>

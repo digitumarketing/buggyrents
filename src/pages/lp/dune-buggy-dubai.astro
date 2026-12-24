@@ -228,7 +228,6 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).forma
         <h2>Request Your Buggy</h2>
         <p>Fill in your details and send them to us on WhatsApp. We confirm availability and the total in AED the same day.</p>
         <form data-request data-number={site.whatsapp} novalidate>
-          <input class="lp-hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="lp-fld"><label for="rq-name">Name</label>
             <input id="rq-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required aria-describedby="rq-name-e" />
             <span class="lp-err" id="rq-name-e" role="alert"></span></div>
@@ -381,7 +380,6 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).forma
   .lp-tel { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 8px; }
   .lp-err { font-weight: 600; font-size: 15px; line-height: 1.4; color: #B3232A; }
   .lp-err:empty { display: none; }
-  .lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .lp-req__form .lp-cta { width: 100%; }
   .lp-ready { padding: 10px 13px; border-radius: 8px; background: #FDF6E9; font-size: 16px; line-height: 1.45; }
   .lp-ready a { font-weight: 700; }
@@ -529,7 +527,7 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).forma
       `Name: ${name}`, `WhatsApp number: ${phone.shown}`, `Ride date: ${nice}`, `Buggy: ${buggy}`].join('\n'));
 
     /* Saved first, counted only if it really was saved, and WhatsApp opens either way. */
-    const kept = await sendLead({ type: 'form', name, phone: phone.full, ride_date: date, buggy, website_url: field('website_url').value });
+    const kept = await sendLead({ type: 'form', name, phone: phone.full, ride_date: date, buggy });
     if (kept) await report('form_submit', 'booking_form');
 
     const ready = form.querySelector<HTMLElement>('[data-ready]')!;

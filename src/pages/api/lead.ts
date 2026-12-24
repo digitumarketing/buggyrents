@@ -25,7 +25,7 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
 
   /* Browsers send Origin on every POST. Another site posting here is not our visitor. */
   const origin = request.headers.get('origin');
-  if (origin && origin !== url.origin) return json({ ok: false, reason: 'origin' }, 403);
+  if (origin !== url.origin) return json({ ok: false, reason: 'origin' }, 403);
 
   let d: Record<string, unknown>;
   try {
@@ -35,8 +35,10 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
     if (!d || typeof d !== 'object') throw new Error();
   } catch { return json({ ok: false, reason: 'bad-body' }, 400); }
 
-  /* Honeypot: tell the bot it worked, keep nothing. */
-  if (clean(d.website_url, 200)) return json({ ok: true, saved: false });
+  /* NO HONEYPOT HERE, and do not add one back. The hidden website_url field was filled in by
+     guests' own browsers (autofill), and on 24 Dec 2026 two real submissions were thrown away
+     with an answer that looked like success. An open page may still send the field: ignore it.
+     Bots are held off by the Origin check, the strict phone format and the hourly limit. */
 
   const type = d.type as LeadType;
   if (!['form', 'popup', 'click'].includes(type)) return json({ ok: false, reason: 'type' }, 400);

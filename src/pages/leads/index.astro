@@ -18,8 +18,8 @@ const PAGE = 100;
 const TYPES: Record<string, string> = { form: 'Booking form', popup: 'WhatsApp popup', contact: 'Contact page', click: 'WhatsApp button clicks' };
 
 /* A button click opens WhatsApp straight away, so it never has a name or number of its own.
-   Clicks keep their own tab: in the main list they read as leads that had lost their
-   details. A search still covers everything, because staff search for the Ref code. */
+   They are listed with everything else, but say "See WhatsApp" instead of "not given",
+   which read as a lead that had lost its details. */
 const env = (Astro.locals as any)?.runtime?.env ?? {};
 const access = await cmsUser(Astro.request);
 if (access !== 'ok') Astro.response.status = access === 'signed-out' ? 401 : 403;
@@ -40,7 +40,6 @@ if (access === 'ok') {
     else {
       const where: string[] = [], args: unknown[] = [];
       if (TYPES[type]) { where.push('type = ?'); args.push(type); }
-      else if (!q) where.push("type <> 'click'");
       if (q) {
         const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
         where.push("(name LIKE ? ESCAPE '\\' OR phone LIKE ? ESCAPE '\\' OR ref_code LIKE ? ESCAPE '\\' OR buggy LIKE ? ESCAPE '\\')");
@@ -118,7 +117,7 @@ const tone = (s: string) => (s === 'sent' ? 'good' : s.startsWith('failed') ? 'b
     {access === 'ok' && !problem && (<>
       <div class="bar">
         <nav aria-label="Lead type">
-          <a href={link({ type: '', page: '' })} aria-current={!TYPES[type] ? 'page' : undefined}>All leads</a>
+          <a href={link({ type: '', page: '' })} aria-current={!TYPES[type] ? 'page' : undefined}>All</a>
           {Object.entries(TYPES).map(([k, l]) => <a href={link({ type: k, page: '' })} aria-current={type === k ? 'page' : undefined}>{l}</a>)}
         </nav>
         <form method="get" action="/leads/">

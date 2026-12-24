@@ -200,7 +200,7 @@ Root folder = core templates. `templates/` subfolder = everything else.
 Section modifiers: `--light` `--dark` `--sand` `--content` `--reviews` `--faq` `--links` `--main` `--social`.
 
 ### Contact form spec
-Fields: `website_url` (honeypot, hidden), `name`, `phone`, `email`, `message`.
+Fields: `website_url` (hidden, marks the email as possible spam, **never** drops it), `name`, `phone`, `email`, `message`.
 Submits to WhatsApp or email in exactly this body:
 
 ```
@@ -746,6 +746,8 @@ reviews and rating · desert safari prices · GA4/GSC access.
   keeps the CMS price, so do not "fix" the difference.
 - **The WhatsApp chat is on `/lp/` pages only.** It was sitewide for an hour on 23 Dec 2026 and
   the client asked for the rest of the site to look as it did.
+- **No honeypot on the ads form or the chat.** Browsers autofilled the hidden field and real
+  submissions were silently dropped (24 Dec 2026). Never discard a lead behind a success reply.
 - **Leads are personal data and this repo is public.** They live in Cloudflare D1 and are
   read at `/leads/` with the CMS login. Never move them into Keystatic or `src/content`.
 - Everything to switch on, and the GHL flow: `docs/LEADS-SETUP.md`.

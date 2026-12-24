@@ -48,9 +48,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ ok: false, reason: 'bad-body' }, 400);
   }
 
-  /* Honeypot. Real guests never see this field, so anything in it is a bot.
-     Return ok so it believes it succeeded and does not retry. */
-  if (clean(data.website_url, 200)) return json({ ok: true, spam: true });
+  /* Honeypot, as a label only. A guest's browser can autofill the hidden field, so an
+     enquiry with something in it is still delivered and only marked in the subject.
+     Dropping it lost real submissions on the ads page on 24 Dec 2026. */
+  const suspect = Boolean(clean(data.website_url, 200));
 
   const name = clean(data.name, 120);
   const phone = clean(data.phone, 60);
@@ -120,7 +121,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
            the guest left the optional email blank, fall back to the booking inbox
            so a reply at least stays with the team. */
         reply_to: email || env.CONTACT_INBOX || DEFAULT_INBOX,
-        subject: `Booking request from ${name} (${phone})${people ? ', ' + people + ' pax' : ''}`,
+        subject: `${suspect ? '[Check, may be spam] ' : ''}Booking request from ${name} (${phone})${people ? ', ' + people + ' pax' : ''}`,
         text
       })
     });

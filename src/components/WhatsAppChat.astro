@@ -30,7 +30,6 @@ const wa = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.
       <p class="wchat__msg">Hi there! Share your name and WhatsApp number, and we will continue on WhatsApp.</p>
       <form data-form novalidate>
         <div class="wchat__fields">
-          <input class="wchat__hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" aria-label="Your name" />
           <div class="wchat__tel">
             <select name="code" aria-label="Country code">
@@ -107,7 +106,6 @@ const wa = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.
     border: 1px solid #8C96A3; border-radius: 8px; background: #fff; color: #111B21; font-size: 16px; }
   .wchat__fields [aria-invalid='true'] { border: 2px solid #C0282D !important; }
   .wchat__tel { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; }
-  .wchat__hp { position: absolute !important; left: -9999px; width: 1px !important; height: 1px !important; opacity: 0; }
   .wchat__ok { display: flex; align-items: center; gap: 9px; min-height: 32px; font-size: 14px; color: #434D5B; }
   .wchat__ok input { flex: none; width: 19px; height: 19px; accent-color: #0B7A5B; }
   .wchat__err { font-weight: 600; font-size: 15px; color: #B3232A; }
@@ -181,7 +179,7 @@ const wa = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.
       button.disabled = true;
       $('[data-send]').textContent = 'Opening WhatsApp...';
 
-      const kept = await sendLead({ type: 'popup', name, phone: phone.full, website_url: field('website_url').value });
+      const kept = await sendLead({ type: 'popup', name, phone: phone.full });
       if (kept) await report('popup_submit', 'popup');
 
       const url = waUrl(root.dataset.number!, root.dataset.text!.replace('{name}', () => name));

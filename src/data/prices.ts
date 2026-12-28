@@ -102,18 +102,39 @@ const priceOf = (slug: string, label: string) => lookup(quads, slug, label);
 const buggyOf = (slug: string, label: string) => lookup(buggies, slug, label);
 
 /* ─────────────── DUNE BUGGY PRICES ─────────────── */
+const aed = (n: number) => Number.isInteger(n) ? String(n) : n.toFixed(2);
+const rzr2Half = buggyOf('polaris-rzr-1000-2-seater', '30 minutes');
+const rzr2Hour = buggyOf('polaris-rzr-1000-2-seater', '1 hour');
+const rzr2Two = buggyOf('polaris-rzr-1000-2-seater', '2 hours');
+const rzr4Half = buggyOf('polaris-rzr-1000-4-seater', '30 minutes');
+const rzr4Hour = buggyOf('polaris-rzr-1000-4-seater', '1 hour');
+/* Per person with every seat taken, from the same prices as the table above. */
+const perPersonRows = ['polaris-rzr-1000-2-seater', 'polaris-rzr-1000-4-seater', 'polaris-rzr-turbo-2-seater', 'polaris-rzr-turbo-4-seater', 'can-am-maverick-x3-2-seater', 'can-am-maverick-x3-4-seater', 'can-am-maverick-r-turbo', 'can-am-maverick-r-4-seater'].map(slug => {
+  const v = buggies.find(b => b.slug === slug)!;
+  const each = (d: string) => aed(buggyOf(slug, d) / v.seats);
+  return `<tr><td><a href="/dune-buggy-dubai/${slug}/">${v.shortName}</a></td><td>AED ${each('30 minutes')}</td><td>AED ${each('1 hour')}</td></tr>`;
+}).join('');
+/* What the camp dinner adds on top of the same buggy's 30-minute price. */
+const COMBO_BUGGY: Record<string, string> = {
+  '2-seater-polaris-bbq': 'polaris-rzr-1000-2-seater', '4-seater-polaris-bbq': 'polaris-rzr-1000-4-seater',
+  '2-seater-can-am-bbq': 'can-am-maverick-x3-2-seater', '4-seater-can-am-bbq': 'can-am-maverick-x3-4-seater',
+  'maverick-r-bbq': 'can-am-maverick-r-turbo'
+};
+const dinnerExtra = bbqCombos.filter(c => COMBO_BUGGY[c.slug] && c.price != null).map(c => c.price! - buggyOf(COMBO_BUGGY[c.slug], '30 minutes'));
+
 export const buggyPrices: PriceGuideData = {
   slug: '/dune-buggy-dubai/price/',
   crumbParent: { label: 'Dune Buggy Dubai', href: '/dune-buggy-dubai/' },
   title: pageTitle(`Dune Buggy Dubai Price | From AED ${fromPrice(buggies[0])} per Buggy`),
-  description: `Dune buggy Dubai prices for 2026: 11 buggies from AED ${fromPrice(buggies[0])} for 30 minutes, priced per buggy not per person. No deposit, free cancellation, optional pickup.`,
+  description: `Dune buggy Dubai price list for ${buggies.length} buggies: from AED ${rzr2Half} for 30 minutes and AED ${rzr2Hour} for 1 hour. Per buggy, so four people can share. Guide included.`,
   heroImage: 'dune-buggy-dubai-hero-red-dunes',
   eyebrow: `${buggies.length} buggies · ${durCount(buggies)} durations · price per vehicle`,
-  h1Lead: 'Dune Buggy Dubai', h1Em: 'Price', h1Tail: 'Guide',
+  h1Lead: 'Dune Buggy Dubai', h1Em: 'Prices,', h1Tail: 'per Buggy and per Person',
+  listH2: 'Dune buggy prices for every buggy and duration.', includedH2: 'What the buggy price includes.',
   /* Answer first, added 3 Dec 2026. ChatGPT quoted competitors at AED 399 to 600 for a
      30-minute Polaris RZR 2-seater and never cited this page, whose number is lower.
      An assistant lifts one plain sentence; the old lede opened on a description. */
-  lede: `Dune buggy rental in Dubai at Buggy Rents starts at AED ${fromPrice(buggies[0])} per buggy for 30 minutes in a ${buggies[0].shortName}, which carries two people. Every price below is per buggy, with helmet, briefing, fuel and a guide included. Pickup and drop-off is optional at AED ${transfers.vehiclePrice}.`,
+  lede: `A dune buggy ride in Dubai with Buggy Rents starts at AED ${rzr2Half} for 30 minutes and AED ${rzr2Hour} for 1 hour. That is per buggy, so two people in a ${buggies[0].shortName} pay AED ${rzr2Half / 2} each for 30 minutes. Helmet, briefing, fuel and a guide are included, and every ride goes into the open red dunes. Pickup and drop-off is optional at AED ${transfers.vehiclePrice}.`,
   chips: [`From AED ${fromPrice(buggies[0])}`, '11 buggies', 'Optional pickup AED 300', 'No deposit'],
   panel: { kicker: 'Starts from', title: `AED ${fromPrice(buggies[0])}`,
     sub: 'Polaris RZR 1000 2-seater / 30 minutes',
@@ -135,16 +156,17 @@ export const buggyPrices: PriceGuideData = {
       rows: bbqCombos.map(c => ({ name: c.name, spec: `${c.capacity} · ${c.includes}`, cells: [c.price] })) }
   ],
   included: includedFor('buggy'), checkBefore: checkBase, flow: flowFor(false),
-  whyH2: 'What the buggy price actually buys.',
-  whyLede: 'Machine, gear, guide and pickup. The difference between the cheapest and most expensive slot is power and time, not service.',
+  whyH2: 'What your buggy price buys: the open red dunes.',
+  whyLede: 'Machine, fuel, gear and a guide. All eleven buggies ride in the open red dunes at Lahbab, not on a fenced track. A higher price buys more power or more time, not better service.',
   gallery: gal('buggy', buggies.map(v => v.image)), gallerySubject: 'buggy',
   safety: safetyFor(false),
   faqs: [
-    { q: 'What is the cheapest dune buggy price in Dubai?', a: `The lowest entry point is AED ${fromPrice(buggies[0])} for 30 minutes in a Polaris RZR 1000 2-seater. That is the price for the buggy, so two people ride for AED ${fromPrice(buggies[0])} total.` },
+    { q: 'How much does a dune buggy ride cost in Dubai?', a: `With us, from AED ${rzr2Half} for 30 minutes and AED ${rzr2Hour} for 1 hour in a Polaris RZR 1000. The Can-Am Maverick X3 starts at AED ${buggyOf('can-am-maverick-x3-2-seater', '30 minutes')} and the Maverick R at AED ${buggyOf('can-am-maverick-r-turbo', '30 minutes')}, both for 30 minutes. Every price is for the whole buggy, with a guide, helmet and fuel included.` },
+    { q: 'What is the cheapest dune buggy price in Dubai?', a: `Our lowest price is AED ${rzr2Half} for 30 minutes in a Polaris RZR 1000 2-seater. That is the price for the buggy, so two people ride for AED ${rzr2Half} total.` },
     /* Added 12 Dec 2026: a third of this page's impressions are "dune buggy for sale" searches.
        Answering it plainly is honest and keeps a renter who arrived on the wrong word. */
     { q: 'Do you sell dune buggies?', a: 'No. We rent them by the session, from 30 minutes to 2 hours, with a guide on every ride. Every price on this page is a rental price for the whole buggy, not a sale price.' },
-    { q: 'Is the price per person or per buggy?', a: 'Per buggy, always. A 4-seater at AED 350 carries four people for AED 350. This is the single biggest difference between our pricing and per-head safari pricing.' },
+    { q: 'Is the price per person or per buggy?', a: `Per buggy, always. A Polaris 4-seater at AED ${rzr4Half} for 30 minutes carries four people for AED ${rzr4Half}, which is AED ${aed(rzr4Half / 4)} each.` },
     { q: 'Why do Can-Am buggies cost more than Polaris?', a: 'More power, more suspension travel and a stiffer setup. The Polaris RZR is the balanced choice for first-time drivers; the Can-Am X3 and Maverick R are for drivers who already know what they are doing.' },
     { q: 'Is hotel pickup included in the price?', a: transfers.vehicle + ' ' + transfers.outsideDubai },
     { q: 'How do I pay?', a: payment.detail },
@@ -161,17 +183,18 @@ export const buggyPrices: PriceGuideData = {
     { tag: 'All buggies', title: 'Dune Buggy Dubai', desc: 'The full fleet with specs, routes and booking detail.', from: `From AED ${fromPrice(buggies[0])}`, href: '/dune-buggy-dubai/', img: 'dune-buggy-convoy-crossing-dubai-red-dunes' }
   ],
   guideKicker: 'Buggy price guide',
-  guideH2: 'How to read dune buggy Dubai prices without booking the wrong package',
-  guideIntro: 'The full <strong>dune buggy Dubai price</strong> list explained: why prices are per buggy, what separates a Polaris from a Can-Am, which duration is worth paying for, and what is genuinely included.',
+  guideH2: 'How dune buggy Dubai prices work, and what your group will pay',
+  guideIntro: 'The full <strong>dune buggy Dubai price</strong> list explained: what each person pays, whether to book 1 hour or 2, what separates a Polaris from a Can-Am, and what is included.',
   guideBlocks: [
-    { h: 'Per buggy, not per person', html: `<p class="lf-lead">This is the detail that changes the maths most, and it is the one people miss.</p><p>Every price on this page is for the vehicle. A 2-seater Polaris at <span class="pill">AED 300</span> for 30 minutes is AED 300 total, so two riders pay AED 150 each. A 4-seater at AED 350 works out at under AED 90 per person for four.</p><p>Compare that with per-head desert safari pricing, where a group of four pays four times the headline number. For families and groups, the 4-seater buggies are consistently the cheapest way into the dunes.</p>` },
+    { h: 'Dune buggy price per person, for two or four people', html: `<p class="lf-lead">Our prices are per buggy. Fill the seats and each person pays less.</p><table><thead><tr><th>Buggy, full</th><th>30 min each</th><th>1 hour each</th></tr></thead><tbody>${perPersonRows}</tbody></table><p>For 1 hour, the Polaris RZR 4-seater costs ${rzr4Hour === rzr2Hour ? 'the same as the 2-seater' : `AED ${rzr4Hour} against AED ${rzr2Hour} for the 2-seater`}. Three or four people should take the 4-seater, because everyone rides together for one price.</p><p>These sums need every seat taken. One person alone pays the full buggy price.</p>` },
     { h: 'Polaris or Can-Am?', html: `<p class="lf-lead">The price ladder tracks power and suspension, not service quality.</p><p>The <a href="/dune-buggy-dubai/polaris-rzr-1000-2-seater/">Polaris RZR 1000</a> starts at AED 300 and is the balanced first-time choice: stable, forgiving, easy to place on a dune face. The <a href="/dune-buggy-dubai/can-am-maverick-x3-2-seater/">Can-Am Maverick X3</a> at AED 550 is a serious step up in acceleration and travel.</p><p>Above that, the Turbo RR and <a href="/dune-buggy-dubai/can-am-maverick-r-turbo/">Maverick R</a> are for drivers with real off-road experience. Paying more does not make the ride easier; it makes it faster and less forgiving. The <a href="/blogs/can-am-x3-vs-maverick-r-dubai/">Can-Am X3 vs Maverick R comparison</a> goes through who each Can-Am suits.</p>` },
-    { h: 'Which duration is worth paying for', html: `<p class="lf-lead">Thirty minutes is a taster. An hour is where most people should land.</p><p>The jump from 30 minutes to an hour roughly doubles the price but more than doubles the experience, because the briefing and warm-up eat into a short slot. On a 30-minute booking you are only properly riding for about 20 minutes.</p><p>Two hours is the longest buggy slot we run, and it suits experienced drivers and groups pairing the ride with a camp stop. If you are travelling in from outside Dubai, book at least an hour.</p>` },
+    { h: '30 minutes, 1 hour or 2 hours: which price is worth it', html: `<p class="lf-lead">Thirty minutes is a taster. One hour is where most people should land.</p><p>The briefing and warm-up take part of a short slot, so on a 30-minute booking you are properly riding for about 20 minutes. In a Polaris RZR 2-seater, going from 30 minutes to 1 hour costs AED ${rzr2Hour - rzr2Half} more, and most of that extra time is spent in the dunes.</p><p>Two hours in the same buggy is AED ${rzr2Two}, which is AED ${rzr2Hour * 2 - rzr2Two} less than two separate hours. Book it if you have driven a buggy before and know you want more.</p><p>If you are travelling in from outside Dubai, book at least an hour.</p>` },
     /* Moved here from /blogs/dune-buggy-dubai-price/ when it was merged into this page, 28 Dec 2026. */
     { h: 'Which buggy to book', html: `<p class="lf-lead">Start with who is riding, then look at the price.</p><p><strong>First ride, two people:</strong> the <a href="/dune-buggy-dubai/polaris-rzr-1000-2-seater/">Polaris RZR 1000 2-seater</a>, AED ${buggyOf('polaris-rzr-1000-2-seater', '30 minutes')} for 30 minutes or AED ${buggyOf('polaris-rzr-1000-2-seater', '1 hour')} for the hour.</p><p><strong>Family or group of four:</strong> the <a href="/dune-buggy-dubai/polaris-rzr-1000-4-seater/">Polaris RZR 1000 4-seater</a>, AED ${buggyOf('polaris-rzr-1000-4-seater', '30 minutes')} for 30 minutes. Everyone rides together.</p><p><strong>You have driven one before:</strong> the <a href="/dune-buggy-dubai/polaris-rzr-turbo-2-seater/">Polaris Turbo 2-seater</a> from AED ${buggyOf('polaris-rzr-turbo-2-seater', '30 minutes')}, or a <a href="/dune-buggy-dubai/can-am-buggy-dubai/">Can-Am buggy</a> from AED ${buggyOf('can-am-maverick-x3-2-seater', '30 minutes')}. Both are quicker, and you will feel it.</p><p><strong>You want the fastest one:</strong> the Can-Am Maverick R, from AED ${buggyOf('can-am-maverick-r-turbo', '30 minutes')}. On a first ride, the extra speed is worth less than the extra time.</p>` },
+    { h: 'Cheap dune buggy rides in Dubai: what to ask first', html: `<p class="lf-lead">Our lowest price is AED ${rzr2Half} for 30 minutes, and it is a taster ride.</p><p>Before you pay anyone for a cheap buggy ride, ask three things:</p><ul><li><strong>Is that per buggy or per person?</strong> Ours is always per buggy.</li><li><strong>How many minutes will I drive, and where?</strong> Our 30-minute slot gives about 20 minutes of proper riding, in the open red dunes and not on a fenced track.</li><li><strong>What will I be asked to pay at the desert?</strong> With us, the price you booked. Pickup is optional at AED ${transfers.vehiclePrice} and agreed before the day.</li></ul>` },
     { h: 'What is genuinely free', html: `<p class="lf-lead">Three things people expect to pay for, and do not.</p><ul><li><strong>Driving yourself to the base</strong>, with directions sent after confirmation. Pickup and drop-off is optional at AED 300.</li><li><strong>All safety gear</strong>: helmet, briefing, harness check, fuel and water.</li><li><strong>Sandboarding</strong> is included on safari packages at no charge.</li></ul><p>The genuine extras are the optional AED 300 pickup, transfers from outside Dubai, and the camel ride add-on at AED 100.</p>` },
     { h: 'When you actually pay', html: `<p class="lf-lead">Nothing is taken when you book.</p><p>${payment.detail} There is no deposit on a standard slot and no online payment step, which also means no card details are stored anywhere.</p><p>${policy.cancellation}</p>` },
-    { h: 'Buggy plus BBQ combos', html: `<p class="lf-lead">Five combos pair a 30-minute buggy session with a Bedouin camp dinner.</p><p>They run from AED 450 for a 2-seater Polaris to AED 1,000 for the Can-Am Maverick R. The buggy session is 30 minutes on all of them, so you are paying for the camp evening on top rather than a longer drive.</p><p>If the buggy is the main event, book a longer standalone slot instead. If the evening is the main event, the combo is better value than booking both separately.</p>` }
+    { h: 'Buggy and BBQ dinner prices', html: `<p class="lf-lead">Five packages pair a 30-minute buggy ride with a Bedouin camp dinner, from AED ${Math.min(...bbqCombos.map(c => c.price ?? Infinity))} to AED ${Math.max(...bbqCombos.map(c => c.price ?? 0)).toLocaleString('en-US')}.</p><p>The dinner adds AED ${Math.min(...dinnerExtra)} to AED ${Math.max(...dinnerExtra)} to the price of the buggy alone, for everyone in it. The ride is 30 minutes on all five, so you are paying for the camp evening and not for a longer drive.</p><p>If the buggy is the main event, book a longer ride on its own instead.</p>` }
   ]
 };
 

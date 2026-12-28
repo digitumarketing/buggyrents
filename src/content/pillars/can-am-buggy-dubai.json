@@ -109,23 +109,63 @@
   ],
   "lfKicker": "05 / Can-Am guide",
   "lfHeading": "Can-Am buggy prices in Dubai, and how to pick the right model",
-  "lfIntro": "All six prices side by side, what separates the three models, and when a <strong>Can-Am buggy in Dubai</strong> is not the one to book.",
+  "lfIntro": "All six prices, what each model is like, where you will ride, and when a <strong>Can-Am buggy in Dubai</strong> is not the one to book.",
   "lfBlocks": [
     {
       "h": "Can-Am prices in Dubai",
       "html": "<p class=\"lf-lead\">Every figure is for the whole buggy. Helmet, goggles, fuel, water and a lead guide are included.</p>{canamTable}<p>For one hour, the X3 costs the same with two seats or four, and so does the Maverick R. If three or four of you are riding together, take the bigger one. The <a href=\"/dune-buggy-dubai/price/\">full buggy price list</a> has the Polaris range beside these.</p>"
     },
     {
+      "h": "What a Can-Am costs per person",
+      "html": "<p class=\"lf-lead\">The price is for the buggy, so the seats you fill decide what each person pays.</p>{canamShare}<p>A four seat Can-Am is not a slower or lesser machine. For three or four people it is simply the cheaper way to ride one, and nobody has to follow in a second buggy.</p>"
+    },
+    {
+      "h": "Where you ride: open red dunes, not a fenced track",
+      "html": "<p class=\"lf-lead\">Our Can-Am rides go into the open red dunes at Lahbab, from our own base at Al Awir.</p><p>This matters when you compare prices. Some very cheap desert rides are sold as open desert but run inside a fenced patch beside a camp. You go round the same flat sand and never climb a real dune.</p><p>Before you book with anyone, ask one question: is the ride inside a fence, or out in the dunes? A turbo buggy in a small fenced area is money wasted. Ours needs the space, and that is where we take it.</p>"
+    },
+    {
       "h": "What a Can-Am dune buggy feels like to drive",
       "html": "<p class=\"lf-lead\">You sit low, strapped into a harness, with a steering wheel and two pedals. There is no clutch to work.</p><p>The turbo is what you notice first. The buggy pulls hard up a slope where a smaller engine would be working, and the long suspension takes the landing on the other side. That is also the catch: it covers ground quickly, so you have to look further ahead than you would in a <a href=\"/dune-buggy-dubai/polaris-rzr-1000-2-seater/\">Polaris RZR 1000</a>.</p>"
     },
     {
-      "h": "Maverick X3, Turbo RR or Maverick R",
-      "html": "<p class=\"lf-lead\">Price and power rise together. The service does not change.</p><ul><li><strong><a href=\"/dune-buggy-dubai/can-am-maverick-x3-2-seater/\">Maverick X3</a>:</strong> the step up from a Polaris. There is a <a href=\"/dune-buggy-dubai/can-am-maverick-x3-4-seater/\">version with four seats</a> for families and friends.</li><li><strong><a href=\"/dune-buggy-dubai/can-am-x3-turbo-rr-2-seater/\">X3 Turbo RR</a>:</strong> for people who have already driven an X3 and want more. Also with <a href=\"/dune-buggy-dubai/can-am-x3-turbo-rr-4-seater/\">four seats</a>.</li><li><strong><a href=\"/dune-buggy-dubai/can-am-maverick-r-turbo/\">Maverick R</a>:</strong> the quickest buggy we own. The <a href=\"/dune-buggy-dubai/can-am-maverick-r-4-seater/\">one with four seats</a> is our most expensive.</li></ul><p>Still between two of them? Read <a href=\"/blogs/can-am-x3-vs-maverick-r-dubai/\">how the X3 and the Maverick R compare</a>.</p>"
+      "h": "Can-Am Maverick X3: the one most people should book",
+      "html": "<p class=\"lf-lead\">The X3 is the middle ground: a lot quicker than a Polaris, and still a buggy you can settle into within the hour.</p><p>Take the <a href=\"/dune-buggy-dubai/can-am-maverick-x3-2-seater/\">X3 with two seats</a> if it is just the two of you. With children or friends, the <a href=\"/dune-buggy-dubai/can-am-maverick-x3-4-seater/\">X3 with four seats</a> keeps everyone in one buggy.</p><p>Skip it if you have never driven on sand and only have 30 minutes. You will spend most of that slot getting used to the throttle.</p>"
+    },
+    {
+      "h": "Can-Am X3 Turbo RR: more boost, less forgiving",
+      "html": "<p class=\"lf-lead\">The RR is an X3 with more boost and firmer damping. It is for someone who has driven an X3 and wanted more from it.</p><p>You feel the difference on the way up a dune, where it keeps pulling. You also feel it when you lift off at the wrong moment. It comes with <a href=\"/dune-buggy-dubai/can-am-x3-turbo-rr-2-seater/\">two seats</a> or <a href=\"/dune-buggy-dubai/can-am-x3-turbo-rr-4-seater/\">four</a>.</p><p>If you cannot say what was missing from your last buggy ride, save the money and take the standard X3.</p>"
+    },
+    {
+      "h": "Can-Am Maverick R: the fastest buggy we run",
+      "html": "<p class=\"lf-lead\">The Maverick R is a newer design than the X3, with more power and longer suspension travel.</p><p>Book the <a href=\"/dune-buggy-dubai/can-am-maverick-r-turbo/\">two seat Maverick R</a> for the drive itself. The <a href=\"/dune-buggy-dubai/can-am-maverick-r-4-seater/\">four seat version</a> is for a group where one person can really handle it, because three others are along for whatever the driver does.</p><p>Our guide has the last word on this one. If the warm-up does not look right, we move you to an X3 or a Polaris.</p><p>Still between two models? Read <a href=\"/blogs/can-am-x3-vs-maverick-r-dubai/\">how the X3 and the Maverick R compare</a>.</p>"
+    },
+    {
+      "h": "30 minutes, 1 hour or 2 hours in a Can-Am?",
+      "html": "<p class=\"lf-lead\">One hour is the right answer for most people.</p><ul><li><strong>30 minutes:</strong> a taste. The warm-up takes part of it, so you are only just getting comfortable when it ends.</li><li><strong>1 hour:</strong> time to learn the buggy, then time to enjoy it on the bigger dunes.</li><li><strong>2 hours:</strong> for people who already drive on sand. It is a long time to concentrate, and your arms will know about it.</li></ul><p>If the budget is fixed, choose the longer slot in a cheaper model over a short slot in the fastest one.</p>"
     },
     {
       "h": "When we would talk you out of a Can-Am",
       "html": "<p class=\"lf-lead\">If nobody in your group has driven on sand, a Can-Am is usually the wrong first booking.</p><p>Half an hour in the cheapest Can-Am costs AED {canamFrom}. A full hour in a Polaris RZR 1000 costs AED {polarisHour}. The hour gives you time to learn, and then time to enjoy it. We wrote more on this in <a href=\"/blogs/polaris-rzr-vs-can-am-dubai/\">Polaris RZR or Can-Am</a>.</p><p>No buggy ride is suitable during pregnancy, with a recent back or neck injury, or with a heart condition.</p>"
+    },
+    {
+      "h": "Can-Am buggy ride with a BBQ dinner",
+      "html": "<p class=\"lf-lead\">Three packages put a 30 minute Can-Am drive before a camp dinner with entertainment.</p>{canamCombos}<p>The drive is 30 minutes in all of them. If driving is the reason you are coming, book a full hour on its own. If you want one evening with a bit of everything, the package is the better value.</p>"
+    },
+    {
+      "h": "Best time of day for a Can-Am ride",
+      "html": "<p class=\"lf-lead\">Late afternoon is the slot people ask for most. The sand has cooled, and the dunes turn a deeper red before sunset.</p><p>Early morning is quieter and cooler, and in summer it is the one to pick. We open at 7am and run until 11pm every day. November to March is the most comfortable part of the year, so sunset slots in those months go first. Send your date early if you want one.</p>"
+    },
+    {
+      "h": "What to wear and bring",
+      "html": "<p class=\"lf-lead\">Closed shoes, clothes that can get sandy, and your photo ID.</p><p>We give you the helmet and goggles. Leave loose scarves and anything that can catch in the car. Bring sunglasses for the photo stop, and keep your phone in a zipped pocket while you drive. No one rides after drinking alcohol.</p>"
+    },
+    {
+      "h": "Safety on a Can-Am ride",
+      "html": "<p class=\"lf-lead\">Every buggy has a roll cage and harnesses, and every ride has a guide.</p><p>Before you leave, we check your harness, go through the controls and show you the kill switch. The guide carries recovery gear, so a buggy stuck in soft sand is a short wait and nothing more.</p><p>You can read how we run each ride on our <a href=\"/about-us/safety-standards/\">safety standards</a> page.</p>"
+    },
+    {
+      "h": "How to reach our base",
+      "html": "<p class=\"lf-lead\">The base is at Al Awir on the Dubai to Hatta road (E44), about 45 minutes from Downtown Dubai.</p><p>Coming from the city, you pass the Al Awir immigration centre and carry on for about 12 km towards Hatta. We send the exact location once you book, and there is parking on site. Driving yourself is free. {pickupVehicle}</p>"
     },
     {
       "h": "Can-Am rental in Dubai: how to book",

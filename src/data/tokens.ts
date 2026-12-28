@@ -33,6 +33,14 @@ const canamTable = `<table><thead><tr><th>Can-Am</th><th>30 min</th><th>1 hour</
   `<tr><td>${v.shortName.replace("Can-Am ", "")}</td>${['30 minutes', '1 hour', '2 hours'].map(l => `<td>AED ${canamPrice(v.slug, l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const canamCombo = String(Math.min(...bbqCombos.filter(c => /can-am/i.test(c.name)).map(c => c.price)));
 
+/* Cost per person for one hour with every seat filled, rounded to the nearest dirham. */
+const canamShare = `<table><thead><tr><th>Can-Am, 1 hour</th><th>Buggy</th><th>Per person, full</th></tr></thead><tbody>${canam.map(v => {
+  const p = Number(canamPrice(v.slug, '1 hour'));
+  return `<tr><td>${v.shortName.replace('Can-Am ', '')}</td><td>AED ${p}</td><td>AED ${Math.round(p / v.seats)}</td></tr>`;
+}).join('')}</tbody></table>`;
+const canamCombos = `<table><thead><tr><th>Package</th><th>For</th><th>Price</th></tr></thead><tbody>${bbqCombos.filter(c => /can-am/i.test(c.name)).map(c =>
+  `<tr><td>${c.name.replace('Can-Am ', '').replace(' + Bedouin BBQ Dinner', '')} and BBQ</td><td>${c.capacity.replace(' pax', ' people')}</td><td>AED ${c.price}</td></tr>`).join('')}</tbody></table>`;
+
 export const tokens: Record<string, string> = {
   /* Entry prices. These are the numbers that appear in headlines, stats and cards,
      and the ones a visitor compares against a competitor. */
@@ -47,6 +55,8 @@ export const tokens: Record<string, string> = {
   canamRRFrom:   canamPrice('can-am-x3-turbo-rr-2-seater', '30 minutes'),
   canamCombo,
   canamTable,
+  canamShare,
+  canamCombos,
   polarisHour:   String(buggies.find(v => v.slug === 'polaris-rzr-1000-2-seater')!.durations.find(d => d.label === '1 hour')!.price),
 
   /* Counts, so "eleven buggies" cannot survive a twelfth being added. */

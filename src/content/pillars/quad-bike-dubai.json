@@ -154,7 +154,7 @@
   "lfBlocks": [
     {
       "h": "Quad biking prices in Dubai",
-      "html": "<p class=\"lf-lead\">One table, all six quads. Prices are per quad and include the helmet, fuel, water and a lead guide.</p>{quadTable}<p>The <a href=\"/quad-bike-dubai/price/\">quad biking Dubai price page</a> also covers what costs extra and how payment works.</p>"
+      "html": "<p class=\"lf-lead\">One table, all six quads. Prices are per quad and include the helmet, fuel, water and a lead guide.</p>{quadTable}<p>The <a href=\"/quad-bike-dubai/price/\">quad biking Dubai price page</a> also covers what costs extra and how payment works. On a phone, slide the table sideways to see 3 and 4 hours.</p>"
     },
     {
       "h": "Where you ride: fenced area, marked boundary or open red dunes",
@@ -214,7 +214,7 @@
     },
     {
       "h": "Getting to the quad biking base",
-      "html": "<p class=\"lf-lead\">We ride from Al Awir on the Dubai to Hatta road, about 45 minutes from Downtown Dubai.</p><p>Be there 30 minutes before your slot, so there is time for the gear and the briefing. We send the location when you book, and parking is free. If you would rather not drive, pickup and drop-off in Dubai or Sharjah is {pickupPrice}.</p><p>Coming from further away? See the pages for <a href=\"/locations/dune-buggy-from-sharjah/\">Sharjah</a> and <a href=\"/locations/dune-buggy-from-ajman/\">Ajman</a>.</p>"
+      "html": "<p class=\"lf-lead\">We ride from Al Awir on the Dubai to Hatta road, about 45 minutes from Downtown Dubai.</p><p>Be there 30 minutes before your slot, so there is time for the gear and the briefing. We send the location when you book, and there is parking on site. If you would rather not drive, pickup and drop-off in Dubai or Sharjah is {pickupPrice}.</p><p>Coming from further away? See the pages for <a href=\"/locations/dune-buggy-from-sharjah/\">Sharjah</a> and <a href=\"/locations/dune-buggy-from-ajman/\">Ajman</a>.</p>"
     },
     {
       "h": "How to book quad biking in Dubai",

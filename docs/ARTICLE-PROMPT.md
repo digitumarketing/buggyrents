@@ -72,7 +72,7 @@ Existing commercial pages that own their keywords:
 | Locations | 10 pickup-route pages |
 | Audience | 8 "who it suits" pages |
 
-Existing articles: quad biking dubai price · dune buggy dubai price · dubai desert
+Existing articles (the two price articles were merged into the price pages, 28 Dec 2026): dubai desert
 safari without dune bashing · what to wear to a desert safari in dubai · desert safari
 dubai timings · dune buggy or quad bike in dubai.
 

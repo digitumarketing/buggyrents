@@ -81,6 +81,15 @@ const gal = (subject: 'buggy'|'quad'|'dirtbike'|'safari', taken: string[] = []) 
   ];
 };
 
+/* Looks a price up in the CMS data so guide copy never carries a typed figure. */
+const lookup = (list: Vehicle[], slug: string, label: string) => {
+  const p = list.find(v => v.slug === slug)?.durations.find(d => d.label === label)?.price;
+  if (p == null) throw new Error(`prices.ts: no ${label} price for ${slug}`);
+  return p;
+};
+const priceOf = (slug: string, label: string) => lookup(quads, slug, label);
+const buggyOf = (slug: string, label: string) => lookup(buggies, slug, label);
+
 /* ─────────────── DUNE BUGGY PRICES ─────────────── */
 export const buggyPrices: PriceGuideData = {
   slug: '/dune-buggy-dubai/price/',
@@ -147,6 +156,8 @@ export const buggyPrices: PriceGuideData = {
     { h: 'Per buggy, not per person', html: `<p class="lf-lead">This is the detail that changes the maths most, and it is the one people miss.</p><p>Every price on this page is for the vehicle. A 2-seater Polaris at <span class="pill">AED 300</span> for 30 minutes is AED 300 total, so two riders pay AED 150 each. A 4-seater at AED 350 works out at under AED 90 per person for four.</p><p>Compare that with per-head desert safari pricing, where a group of four pays four times the headline number. For families and groups, the 4-seater buggies are consistently the cheapest way into the dunes.</p>` },
     { h: 'Polaris or Can-Am?', html: `<p class="lf-lead">The price ladder tracks power and suspension, not service quality.</p><p>The <a href="/dune-buggy-dubai/polaris-rzr-1000-2-seater/">Polaris RZR 1000</a> starts at AED 300 and is the balanced first-time choice: stable, forgiving, easy to place on a dune face. The <a href="/dune-buggy-dubai/can-am-maverick-x3-2-seater/">Can-Am Maverick X3</a> at AED 550 is a serious step up in acceleration and travel.</p><p>Above that, the Turbo RR and <a href="/dune-buggy-dubai/can-am-maverick-r-turbo/">Maverick R</a> are for drivers with real off-road experience. Paying more does not make the ride easier; it makes it faster and less forgiving. The <a href="/blogs/can-am-x3-vs-maverick-r-dubai/">Can-Am X3 vs Maverick R comparison</a> goes through who each Can-Am suits.</p>` },
     { h: 'Which duration is worth paying for', html: `<p class="lf-lead">Thirty minutes is a taster. An hour is where most people should land.</p><p>The jump from 30 minutes to an hour roughly doubles the price but more than doubles the experience, because the briefing and warm-up eat into a short slot. On a 30-minute booking you are only properly riding for about 20 minutes.</p><p>Two hours is the longest buggy slot we run, and it suits experienced drivers and groups pairing the ride with a camp stop. If you are travelling in from outside Dubai, book at least an hour.</p>` },
+    /* Moved here from /blogs/dune-buggy-dubai-price/ when it was merged into this page, 28 Dec 2026. */
+    { h: 'Which buggy to book', html: `<p class="lf-lead">Start with who is riding, then look at the price.</p><p><strong>First ride, two people:</strong> the <a href="/dune-buggy-dubai/polaris-rzr-1000-2-seater/">Polaris RZR 1000 2-seater</a>, AED ${buggyOf('polaris-rzr-1000-2-seater', '30 minutes')} for 30 minutes or AED ${buggyOf('polaris-rzr-1000-2-seater', '1 hour')} for the hour.</p><p><strong>Family or group of four:</strong> the <a href="/dune-buggy-dubai/polaris-rzr-1000-4-seater/">Polaris RZR 1000 4-seater</a>, AED ${buggyOf('polaris-rzr-1000-4-seater', '30 minutes')} for 30 minutes. Everyone rides together.</p><p><strong>You have driven one before:</strong> the <a href="/dune-buggy-dubai/polaris-rzr-turbo-2-seater/">Polaris Turbo 2-seater</a> from AED ${buggyOf('polaris-rzr-turbo-2-seater', '30 minutes')}, or a Can-Am Maverick X3 from AED ${buggyOf('can-am-maverick-x3-2-seater', '30 minutes')}. Both are quicker, and you will feel it.</p><p><strong>You want the fastest one:</strong> the Can-Am Maverick R, from AED ${buggyOf('can-am-maverick-r-turbo', '30 minutes')}. On a first ride, the extra speed is worth less than the extra time.</p>` },
     { h: 'What is genuinely free', html: `<p class="lf-lead">Three things people expect to pay for, and do not.</p><ul><li><strong>Driving yourself to the base</strong>, with directions sent after confirmation. Pickup and drop-off is optional at AED 300.</li><li><strong>All safety gear</strong>: helmet, briefing, harness check, fuel and water.</li><li><strong>Sandboarding</strong> is included on safari packages at no charge.</li></ul><p>The genuine extras are the optional AED 300 pickup, transfers from outside Dubai, and the camel ride add-on at AED 100.</p>` },
     { h: 'When you actually pay', html: `<p class="lf-lead">Nothing is taken when you book.</p><p>${payment.detail} There is no deposit on a standard slot and no online payment step, which also means no card details are stored anywhere.</p><p>${policy.cancellation}</p>` },
     { h: 'Buggy plus BBQ combos', html: `<p class="lf-lead">Five combos pair a 30-minute buggy session with a Bedouin camp dinner.</p><p>They run from AED 450 for a 2-seater Polaris to AED 1,000 for the Can-Am Maverick R. The buggy session is 30 minutes on all of them, so you are paying for the camp evening on top rather than a longer drive.</p><p>If the buggy is the main event, book a longer standalone slot instead. If the evening is the main event, the combo is better value than booking both separately.</p>` }
@@ -154,12 +165,6 @@ export const buggyPrices: PriceGuideData = {
 };
 
 /* ─────────────── QUAD PRICES ─────────────── */
-const priceOf = (slug: string, label: string) => {
-  const v = quads.find(q => q.slug === slug);
-  const p = v?.durations.find(d => d.label === label)?.price;
-  if (p == null) throw new Error(`prices.ts: no ${label} price for quad ${slug}`);
-  return p;
-};
 const adultHour = priceOf('single-seat-boundary', '1 hour');
 const adultHalf = priceOf('single-seat-boundary', '30 minutes');
 const openHour = priceOf('single-seat-open-desert', '1 hour');
@@ -222,6 +227,8 @@ export const quadPrices: PriceGuideData = {
     { h: 'Single seat or double seat', html: `<p class="lf-lead">A double-seat quad carries a passenger at no extra cost, which changes the per-person maths.</p><p>A double-seat boundary quad at AED 150 for 30 minutes works out at AED 75 each for two riders, cheaper per head than the single seat at AED 89. If two of you are riding and only one wants to drive, the double seat is always the better deal.</p>` },
     { h: 'The Raptor 700 is a different thing', html: `<p class="lf-lead">At AED 500 for 30 minutes, the <a href="/quad-bike-dubai/yamaha-raptor-700cc/">Yamaha Raptor 700cc</a> is more than double any other quad.</p><p>It is a sport quad: light, fast and demanding, restricted to riders 14 and over with real experience. If you have never ridden a quad in sand, this is not where to start, whatever your budget.</p>` },
     { h: 'Which duration to pay for', html: `<p class="lf-lead">Quads run on five durations, more than the buggies.</p><p>Thirty minutes suits children and anyone testing whether they enjoy it. An hour is the sweet spot for most adults. Two hours and beyond are genuinely tiring on a quad, because you steer with your body far more than in a buggy, and they suit riders who already know that.</p>` },
+    /* Moved here from /blogs/quad-biking-dubai-price/ when it was merged into this page, 28 Dec 2026. */
+    { h: 'Which quad to book', html: `<p class="lf-lead">Pick the quad for the least confident rider in the group. The guide rides at that person's pace.</p><p><strong>Never ridden before:</strong> the <a href="/quad-bike-dubai/single-seat-boundary/">single-seat boundary quad</a>, AED ${adultHalf} for 30 minutes. It is enough to find out whether you want the open desert next.</p><p><strong>Two of you, one driving:</strong> the <a href="/quad-bike-dubai/double-seat-boundary/">double-seat boundary quad</a>, AED ${priceOf('double-seat-boundary', '30 minutes')} for 30 minutes, which is AED ${priceOf('double-seat-boundary', '30 minutes') / 2} each.</p><p><strong>Ridden before and want the dunes:</strong> the <a href="/quad-bike-dubai/single-seat-open-desert/">single-seat open desert quad</a>, AED ${priceOf('single-seat-open-desert', '30 minutes')} for 30 minutes or AED ${openHour} for the hour.</p>` },
     { h: 'What is included at every price', html: `<p class="lf-lead">Helmet, safety briefing, fuel, water and a lead guide, on the AED 75 kids slot and the AED 2,200 Raptor slot alike.</p><p>${transfers.vehicle} Sandboarding is free on safari packages, and the camel ride add-on is AED 100.</p><p>${payment.detail}</p>` },
     { h: 'Combining a quad with a safari', html: `<p class="lf-lead">Two combo tiers pair an evening desert safari with a quad session.</p><p>AED 199 per person includes a 30-minute quad, AED 300 includes a full hour. Both include dune bashing in a 4x4, a sunset stop, camp dinner and entertainment, so the difference is purely quad time.</p><p>${policy.cancellation}</p>` }
   ]

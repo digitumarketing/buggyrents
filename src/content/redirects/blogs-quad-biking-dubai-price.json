@@ -1,0 +1,9 @@
+{
+  "from": "/blogs/quad-biking-dubai-price/",
+  "type": {
+    "discriminant": "301",
+    "value": "/quad-bike-dubai/price/"
+  },
+  "active": true,
+  "note": "Price blog merged into the price page, 28 Dec 2026"
+}

@@ -63,7 +63,7 @@ Volume is monthly, UAE. KD is the median across the group's variants.
 | dune buggy tour dubai | 1,300 | 39 | 7 | `/dune-buggy-dubai/` | title and h1 since 4 Nov |
 | dune buggy ride dubai | 880 | 36 | 11 | `/dune-buggy-dubai/` | on-page gap |
 | dune buggy rental dubai | 590 | 35 | — | homepage `/` | owned since 4 Nov |
-| dune buggy dubai price | 260 | 32 | 3 | `/dune-buggy-dubai/price/` + article | owned |
+| dune buggy dubai price | 260 | 32 | 3 | `/dune-buggy-dubai/price/` | owned |
 | self-drive dune buggy dubai | 110 | — | 5 | homepage h1 | owned since 8 Sep |
 | best dune buggy dubai | 110 | — | 1 | — | thin, skip |
 | abu dhabi / sharjah dune buggy | 90 | 29 | 3 | `/locations/dune-buggy-from-*` | owned |
@@ -94,7 +94,7 @@ use the word; the pillar FAQ "Is this a dune buggy tour or a buggy rental?" is m
 | **quad biking by emirate** | **750** | **0** | 26 | `/locations/dune-buggy-from-*` | **title gap, not a page gap** |
 | quad bike tours dubai | 260 | 13 | 15 | `/quad-bike-dubai/` | owned |
 | quad bike ride / riding dubai | 260 | 21 | 7 | `/quad-bike-dubai/` | owned |
-| quad biking dubai price | 260 | 18 | 12 | `/quad-bike-dubai/price/` + article | owned |
+| quad biking dubai price | 260 | 18 | 12 | `/quad-bike-dubai/price/` | owned |
 | ATV rental / tours / rides dubai | 260 | 15 | — | `/quad-bike-dubai/` | owned, 8 ATV mentions |
 | 1 hour quad biking dubai | 90 | — | 3 | `/quad-bike-dubai/` | partial |
 | evening quad biking dubai | 70 | 6 | 1 | — | thin |

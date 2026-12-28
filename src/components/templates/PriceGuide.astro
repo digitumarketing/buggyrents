@@ -13,12 +13,14 @@ import type { Vehicle } from '@/data/vehicles';
 export type PriceTable = {
   title: string; note: string;
   columns: string[];
-  rows: { name: string; href?: string; spec: string; cells: (number | null)[] }[];
+  rows: { name: string; href?: string; spec: string; where?: string; cells: (number | null)[] }[];
 };
 export type PriceGuideData = {
   slug: string; crumbParent: { label: string; href: string };
   title: string; description: string;
   heroImage: string; eyebrow: string; h1Lead: string; h1Em: string; h1Tail: string; lede: string;
+  /* Optional per-page section headings. Pages that leave them out keep the shared ones. */
+  listH2?: string; includedH2?: string;
   chips: string[];
   panel: { kicker: string; title: string; sub: string; points: string[] };
   specs: { label: string; value: string }[];
@@ -92,7 +94,7 @@ const faqSchema = { '@context':'https://schema.org','@type':'FAQPage',
   <section class="cl__section cl__section--light" id="combos">
     <div class="cl__shell">
       <header class="cl__head">
-        <div><p class="cl__kicker">01 / Full price list</p><h2>Every option, every duration, on one page.</h2></div>
+        <div><p class="cl__kicker">01 / Full price list</p><h2>{d.listH2 ?? 'Every option, every duration, on one page.'}</h2></div>
         <p>Prices are per vehicle unless a row says otherwise. Helmet, briefing, fuel and a guide are included. What pickup costs is on the stats row above, because it differs between a desert safari and a vehicle booking.</p>
       </header>
       {d.tables.map(t => (
@@ -108,6 +110,7 @@ const faqSchema = { '@context':'https://schema.org','@type':'FAQPage',
                   <tr>
                     <th scope="row">
                       {r.href ? <a href={r.href}>{r.name}</a> : r.name}
+                      {r.where && <span class="cl__pwhere">{r.where}</span>}
                       <span class="cl__pspec">{r.spec}</span>
                     </th>
                     {r.cells.map(v => (
@@ -127,7 +130,7 @@ const faqSchema = { '@context':'https://schema.org','@type':'FAQPage',
   <!-- 4 included -->
   <section class="cl__section cl__section--sand">
     <div class="cl__shell">
-      <header><p class="cl__kicker">02 / What the price covers</p><h2 class="cl__wide-title">What is included before you drive.</h2></header>
+      <header><p class="cl__kicker">02 / What the price covers</p><h2 class="cl__wide-title">{d.includedH2 ?? 'What is included before you drive.'}</h2></header>
       <div class="cl__split" style="margin-top:2rem">
         <article class="cl__list-card"><h3>Included in every price</h3><ul>{d.included.map(x => <li>{x}</li>)}</ul></article>
         <article class="cl__list-card cl__list-card--check"><h3>Check before booking</h3><ul>{d.checkBefore.map(x => <li>{x}</li>)}</ul></article>

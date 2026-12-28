@@ -134,16 +134,18 @@ function galleryFor(v: Vehicle, taken: string[]) {
   const seat = Math.max(0, byCategory[v.category].findIndex(x => x.slug === v.slug));
   const pick = (i: number) => src[(seat + i) % src.length];
   return [
-    { image: pick(0), kicker: `${v.seats}-seat profile`, title: `Open cockpit, roll cage and red-dune stance.`,
+    { image: pick(0), kicker: `${v.seats}-seat profile`, title: v.category === 'buggy' ? 'Open cockpit, roll cage and red-dune stance.' : 'Prepared for soft sand.',
       body: `The ${v.shortName} is set up for the Lahbab route: ${v.engine}, ${v.seats} ${v.seats === 1 ? 'seat' : 'seats'}, and a ride height that copes with soft sand.` },
     { image: pick(1), kicker: 'On the route', title: 'Guide-led lines through the dune bowls.' },
     { image: pick(2), kicker: 'At the base', title: 'Checked and fuelled before every departure.' }
   ];
 }
 
+/* A quad and a dirt bike have no harness and no roll cage. */
+const gearCheck = (v: Vehicle) => v.category === 'buggy' ? 'harness check' : 'controls check';
 const includedFor = (v: Vehicle) => [
   `${v.name} prepared for your selected duration.`,
-  'Helmet, safety briefing, harness check, fuel and chilled water.',
+  `Helmet, safety briefing, ${gearCheck(v)}, fuel and chilled water.`,
   'Lead guide on the route, warm-up check and Lahbab red-dune line control.',
   'Self-drive directions to the Al Awir base, or optional pickup and drop-off for AED 300.'
 ];
@@ -233,7 +235,7 @@ ${v.durations.length > 2 ? `<p>Longer routes suit riders who already know what t
     { h: 'What actually happens at Lahbab',
       html: `<p class="lf-lead">Our base sits on the Dubai-Hatta road at Al Awir, at the edge of the <span class="pill">Lahbab red dunes</span>, roughly 45 minutes from Downtown Dubai.</p>
 <p>The red colour is iron oxide in the sand, not a camera filter. It is why this belt photographs the way it does, and why the light in the last hour before sunset is worth planning around. The dunes here run from gentle flats near the base to steep faces further in, which is what makes the area workable for beginners and experienced riders on the same route.</p>
-<p>On arrival the team checks your booking, fits a helmet and runs the safety briefing. Nothing moves until harnesses are checked and everyone has confirmed they understand the guide signals. The warm-up happens on flat sand where mistakes cost nothing.</p>
+<p>On arrival the team checks your booking, fits a helmet and runs the safety briefing. Nothing moves until ${v.category === 'buggy' ? 'harnesses' : 'the controls'} are checked and everyone has confirmed they understand the guide signals. The warm-up happens on flat sand where mistakes cost nothing.</p>
 <p>From there the guide leads and a sweep rider stays at the back, so the group never splits. The route builds gradually: flat ground, then rolling sections, then the steeper bowls once the guide is satisfied everyone can place the vehicle where they intend to.</p>` },
 
     { h: 'Pickup, transfers and planning your day',
@@ -252,7 +254,7 @@ ${v.durations.length > 2 ? `<p>Longer routes suit riders who already know what t
       html: `<p class="lf-lead">Helmets are mandatory and included in every price on this page. The briefing is not optional.</p>
 <p>Guides carry recovery gear and stay with the group throughout. We do not send unaccompanied vehicles into the dunes, and we do not run sessions when heat or visibility make the route unsafe. Every machine is checked and fuelled before departure rather than between bookings.</p>
 <p>No UAE or international driving licence is required on guided routes. Bring photo ID for the booking record. Pregnant guests, and anyone with back, neck, heart or recent-surgery concerns, should not ride: the terrain produces sudden vertical movement that no amount of careful driving removes.</p>
-<p>Included in the price: the ${n} for your chosen duration, helmet, safety briefing, harness check, fuel, chilled water and a lead guide. There is no fuel surcharge, no gear rental fee and no per-head add-on at the base.</p>` },
+<p>Included in the price: the ${n} for your chosen duration, helmet, safety briefing, ${gearCheck(v)}, fuel, chilled water and a lead guide. There is no fuel surcharge, no gear rental fee and no per-head add-on at the base.</p>` },
 
     { h: 'How to book',
       html: `<p class="lf-lead">Message us on WhatsApp with your date, group size, rider ages and the duration you want.</p>

@@ -12,13 +12,22 @@ const DUR = ['30 minutes', '1 hour', '2 hours', '3 hours', '4 hours'];
 const durCount = (list: Vehicle[]) => DUR.filter(d => list.some(v => v.durations.some(x => x.label === d))).length;
 const shortDur = (l: string) => l.replace(' minutes', ' min').replace(' hours', ' hr').replace(' hour', ' hr');
 
-function vehicleTable(list: Vehicle[], base: string, title: string, note: string): PriceTable {
+/* Where each quad rides, printed under its name so nobody books the wrong place. */
+const AREA: Record<string, string> = {
+  'Kids special area': 'Fenced kids area',
+  '2 km boundary area': 'Marked 2 km area',
+  'Open desert, red dunes': 'Open red dunes'
+};
+const areaOf = (v: Vehicle) => AREA[v.area] ?? v.area;
+
+function vehicleTable(list: Vehicle[], base: string, title: string, note: string, showArea = false): PriceTable {
   const used = DUR.filter(d => list.some(v => v.durations.some(x => x.label === d)));
   return {
     title, note,
     columns: used.map(shortDur),
     rows: list.map(v => ({
       name: v.shortName, href: `${base}${v.slug}/`,
+      where: showArea ? areaOf(v) : undefined,
       spec: `${v.engine} · ${v.seats} ${v.seats === 1 ? 'seat' : 'seats'} · age ${v.minAge}+`,
       cells: used.map(d => v.durations.find(x => x.label === d)?.price ?? null)
     }))
@@ -38,9 +47,11 @@ function pickupTable(list: Vehicle[], base: string, title: string, note: string)
   };
 }
 
-const includedBase = [
+/* A quad and a dirt bike have no harness. Only the buggy pages may say it. */
+const gearCheck = { buggy: 'harness check', quad: 'controls check', dirtbike: 'controls check' } as const;
+const includedFor = (k: keyof typeof gearCheck) => [
   'The vehicle for your chosen duration, checked and fuelled before departure.',
-  'Helmet, safety briefing and harness check.',
+  `Helmet, safety briefing and ${gearCheck[k]}.`,
   'A lead guide on the route and a sweep rider at the back.',
   'Chilled water and a photo stop at the best light.',
   'Optional hotel pickup and drop-off for AED 300, or drive yourself to the Al Awir base at no cost.'
@@ -63,8 +74,8 @@ const flowFor = (safari: boolean) => [
     : { h: 'Get to the base', p: `Drive yourself to Al Awir with the directions we send, or add pickup and drop-off for AED ${transfers.vehiclePrice}.` },
   { h: 'Pay at the base', p: payment.summary }
 ];
-const safetyFor = (safari: boolean) => [
-  { label: 'Every price', h: 'Gear is included', p: 'Helmet, briefing and harness check are never charged separately.' },
+const safetyFor = (safari: boolean, k: keyof typeof gearCheck = 'buggy') => [
+  { label: 'Every price', h: 'Gear is included', p: safari ? 'Safety gear and the briefing are never charged separately.' : `Helmet, briefing and ${gearCheck[k]} are never charged separately.` },
   { label: 'Every price', h: 'A guide rides with you', p: 'We do not send unaccompanied vehicles into the dunes at any price point.' },
   safari
     ? { label: 'Every price', h: 'Free Dubai pickup', p: transfers.summary }
@@ -77,7 +88,7 @@ const gal = (subject: 'buggy'|'quad'|'dirtbike'|'safari', taken: string[] = []) 
     { image: pool[0], kicker: 'The fleet', title: 'Checked and fuelled before every departure.',
       body: 'Every machine is prepared before the slot rather than between bookings, which is part of what the price covers.' },
     { image: pool[1], kicker: 'On the route', title: 'Guide-led lines through the dune bowls.' },
-    { image: pool[2], kicker: 'At the base', title: 'Briefing and harness check before anyone moves.' }
+    { image: pool[2], kicker: 'At the base', title: subject === 'safari' ? 'Briefing before anyone moves.' : `Briefing and ${gearCheck[subject]} before anyone moves.` }
   ];
 };
 
@@ -123,7 +134,7 @@ export const buggyPrices: PriceGuideData = {
       columns: ['Package price'],
       rows: bbqCombos.map(c => ({ name: c.name, spec: `${c.capacity} · ${c.includes}`, cells: [c.price] })) }
   ],
-  included: includedBase, checkBefore: checkBase, flow: flowFor(false),
+  included: includedFor('buggy'), checkBefore: checkBase, flow: flowFor(false),
   whyH2: 'What the buggy price actually buys.',
   whyLede: 'Machine, gear, guide and pickup. The difference between the cheapest and most expensive slot is power and time, not service.',
   gallery: gal('buggy', buggies.map(v => v.image)), gallerySubject: 'buggy',
@@ -169,17 +180,26 @@ const adultHour = priceOf('single-seat-boundary', '1 hour');
 const adultHalf = priceOf('single-seat-boundary', '30 minutes');
 const openHour = priceOf('single-seat-open-desert', '1 hour');
 
+const shareRows = [
+  ['Marked area, 30 min', 'boundary', '30 minutes'], ['Marked area, 1 hour', 'boundary', '1 hour'],
+  ['Open dunes, 30 min', 'open-desert', '30 minutes'], ['Open dunes, 1 hour', 'open-desert', '1 hour']
+].map(([name, area, d]) => {
+  const two = priceOf(`single-seat-${area}`, d) * 2, one = priceOf(`double-seat-${area}`, d);
+  return `<tr><td>${name}</td><td>AED ${two}</td><td>AED ${one}</td><td>AED ${one / 2}</td></tr>`;
+}).join('');
+
 export const quadPrices: PriceGuideData = {
   slug: '/quad-bike-dubai/price/',
   crumbParent: { label: 'Quad Bike Dubai', href: '/quad-bike-dubai/' },
   /* 1-hour price in the title since 3 Dec 2026. "From AED 75" is the kids quad, so it
      did not answer "quad biking Dubai price 1 hour", where ChatGPT cited us third. */
-  title: pageTitle(`Quad Biking Dubai Price | 1 Hour from AED ${adultHour}`),
-  description: `Quad biking Dubai prices, and the cheapest quad biking in Dubai: six ATVs from AED ${fromPrice(quads[0])} for 30 minutes, per quad. Kids from 6 to the Raptor 700cc. No deposit.`,
+  title: pageTitle(`Quad Biking Dubai Price | AED ${adultHour} for 1 Hour, per Quad`),
+  description: `Quad biking Dubai price list: AED ${adultHour} for 1 hour in the marked area, AED ${openHour} in the open dunes, kids from AED ${fromPrice(quads[0])}. Per quad, helmet and guide included.`,
   heroImage: 'quad-biking-dubai-hero-red-dunes',
   eyebrow: `${quads.length} quads · ${durCount(quads)} durations · price per quad`,
-  h1Lead: 'Quad Biking Dubai', h1Em: 'Price', h1Tail: 'Guide',
-  lede: `Quad biking in Dubai at Buggy Rents costs AED ${adultHour} for 1 hour on an adult single-seat quad (AED ${adultHalf} for 30 minutes), AED ${openHour} for 1 hour in the open desert, and AED ${fromPrice(quads[0])} for 30 minutes on the kids quad. Prices are per quad, sorted by riding area, because that is what decides which quad you can take.`,
+  h1Lead: 'Quad Biking Dubai', h1Em: 'Prices', h1Tail: 'for 30 Minutes, 1 Hour and Longer',
+  listH2: 'Quad bike prices for every quad and duration.', includedH2: 'What the quad bike price includes.',
+  lede: `Quad biking in Dubai at Buggy Rents costs AED ${adultHour} for 1 hour on an adult single-seat quad in the marked area (AED ${adultHalf} for 30 minutes), AED ${openHour} for 1 hour in the open red dunes, and AED ${fromPrice(quads[0])} for 30 minutes on the kids quad in a fenced area. Prices are per quad, not per person.`,
   chips: [`From AED ${fromPrice(quads[0])}`, '6 quads', 'Age 6 and up', 'Optional pickup AED 300'],
   panel: { kicker: 'Starts from', title: `AED ${fromPrice(quads[0])}`,
     sub: 'Kids quad, fenced area / 30 minutes',
@@ -192,19 +212,20 @@ export const quadPrices: PriceGuideData = {
     { label: 'Pickup', value: 'AED 300, optional' }
   ],
   tables: [
-    vehicleTable(quads, '/quad-bike-dubai/', 'Quad bike prices', 'Price is per quad. Double-seat machines carry a passenger at no extra cost.'),
+    vehicleTable(quads, '/quad-bike-dubai/', 'Quad bike prices', 'Price is per quad. Double-seat machines carry a passenger at no extra cost. Under each name you can see where that quad rides.', true),
     { title: 'Quad + desert safari combos', note: 'An evening safari with dune bashing and camp dinner, plus a quad session.',
       columns: ['Price per person'],
       rows: quadSafariCombos.map(c => ({ name: c.name, spec: c.includes, cells: [c.price] })) }
   ],
-  included: includedBase, checkBefore: checkBase, flow: flowFor(false),
-  whyH2: 'What the quad price actually buys.',
-  whyLede: 'The riding area matters more than the engine, and it is what the price ladder really tracks.',
+  included: includedFor('quad'), checkBefore: checkBase, flow: flowFor(false),
+  whyH2: 'Where each quad rides: fenced, marked or open dunes.',
+  whyLede: 'The kids quad stays in a flat, fenced area. The two boundary quads ride a marked 2 km area of gentle sand. The two open desert quads and the Raptor follow a guide into the open red dunes.',
   gallery: gal('quad', quads.map(v => v.image)), gallerySubject: 'quad',
-  safety: safetyFor(false),
+  safety: safetyFor(false, 'quad'),
   faqs: [
-    { q: 'What is the cheapest quad biking price in Dubai?', a: `AED ${fromPrice(quads[0])} for a 30-minute session on the 70–90cc kids quad in the fenced area. For adults, the boundary-area quad starts at AED 89 for 30 minutes.` },
-    { q: 'Is the price per person or per quad?', a: 'Per quad. The double-seat machines carry a rider and a passenger for one price, which makes them the cheapest option for two people.' },
+    { q: 'How much is quad biking in Dubai?', a: `With us, an adult pays AED ${adultHour} for 1 hour in the marked area or AED ${openHour} for 1 hour in the open red dunes. The kids quad is AED ${fromPrice(quads[0])} for 30 minutes. Every price is per quad, with helmet, fuel and a guide included.` },
+    { q: 'What is the cheapest quad biking price in Dubai?', a: `Our lowest price is AED ${fromPrice(quads[0])} for 30 minutes on the 70–90cc kids quad in the fenced area. For adults, the boundary-area quad starts at AED ${adultHalf} for 30 minutes.` },
+    { q: 'Is the price per person or per quad?', a: `Per quad. A double-seat quad carries a rider and a passenger for one price, so 1 hour in the open dunes at AED ${priceOf('double-seat-open-desert', '1 hour')} is AED ${priceOf('double-seat-open-desert', '1 hour') / 2} each for two people.` },
     { q: 'Why does the open desert cost more than the boundary area?', a: 'Open-desert routes need a guide with recovery gear, a bigger machine and a longer route. The boundary area is a marked 2 km square on smaller engines, which is why it starts at AED 89.' },
     { q: 'What can a child ride, and from what age?', a: 'From age 6 on a 70–90cc quad in a fenced area away from the main dunes, at AED 75 for 30 minutes. From 12 in the boundary area, from 14 in open desert, and 14 for the Raptor 700cc.' },
     { q: 'Is hotel pickup included?', a: transfers.vehicle + ' ' + transfers.outsideDubai },
@@ -224,13 +245,15 @@ export const quadPrices: PriceGuideData = {
   guideIntro: 'The full <strong>quad biking Dubai price</strong> list explained: why the riding area sets the price, what a child can ride and from what age, and which duration is worth paying for.',
   guideBlocks: [
     { h: 'The riding area sets the price', html: `<p class="lf-lead">Engine size follows the area, not the other way round.</p><p>The <span class="pill">fenced kids area</span> is flat, enclosed and away from the main dunes: 70–90cc machines, from age 6, AED 75 for 30 minutes. The <span class="pill">2 km boundary</span> is gentle marked sand on 150–250cc single seats from age 12, starting at AED 89, and 250–350cc double seats with a driver of 14 or over.</p><p>The <span class="pill">open desert</span> is the real red-dune route with a guide, on 250–450cc machines from age 14, starting at AED 200. That jump in price is the guide, the recovery gear and the terrain, not just a bigger engine.</p>` },
-    { h: 'Single seat or double seat', html: `<p class="lf-lead">A double-seat quad carries a passenger at no extra cost, which changes the per-person maths.</p><p>A double-seat boundary quad at AED 150 for 30 minutes works out at AED 75 each for two riders, cheaper per head than the single seat at AED 89. If two of you are riding and only one wants to drive, the double seat is always the better deal.</p>` },
-    { h: 'The Raptor 700 is a different thing', html: `<p class="lf-lead">At AED 500 for 30 minutes, the <a href="/quad-bike-dubai/yamaha-raptor-700cc/">Yamaha Raptor 700cc</a> is more than double any other quad.</p><p>It is a sport quad: light, fast and demanding, restricted to riders 14 and over with real experience. If you have never ridden a quad in sand, this is not where to start, whatever your budget.</p>` },
+    { h: '1 hour quad biking in Dubai: what it costs', html: `<p class="lf-lead">One hour costs AED ${adultHour} in the marked area and AED ${openHour} in the open red dunes, per quad.</p><table><thead><tr><th>Quad</th><th>Where it rides</th><th>1 hour</th></tr></thead><tbody>${quads.map(v => `<tr><td><a href="/quad-bike-dubai/${v.slug}/">${v.shortName}</a></td><td>${areaOf(v)}</td><td>AED ${priceOf(v.slug, '1 hour')}</td></tr>`).join('')}</tbody></table><p>On the single-seat boundary quad, the full hour is AED ${adultHour - adultHalf} more than 30 minutes. On the single-seat open desert quad it is AED ${openHour - priceOf('single-seat-open-desert', '30 minutes')} more. Every ride starts with a warm-up on flat sand, so the longer slot leaves you more time on the route.</p>` },
+    { h: 'Quad biking price per person for two', html: `<p class="lf-lead">Our prices are per quad, so two people on a double seat split one price. The last column is what each of you pays.</p><table><thead><tr><th>Ride</th><th>Two singles</th><th>One double</th><th>Each</th></tr></thead><tbody>${shareRows}</tbody></table><p>Sharing costs less, but only one of you drives. If you both want the handlebars, book two single quads.</p>` },
+    { h: 'Cheap quad biking in Dubai: what to ask first', html: `<p class="lf-lead">Our lowest adult price is AED ${adultHalf} for 30 minutes, and that ride stays in the marked area, not the open dunes.</p><p>Before you pay anyone for a cheap quad ride, ask three things:</p><ul><li><strong>Is the ride inside a fence, or in the open dunes?</strong> With us, only the <a href="/quad-bike-dubai/kids-quad-biking/">kids quad</a> is in a fenced area.</li><li><strong>How many minutes is the ride?</strong> Our slots run from 30 minutes to 4 hours.</li><li><strong>Are the guide, helmet and fuel in the price?</strong> With us they are. Pickup is the one extra, and it is optional.</li></ul>` },
+    { h: 'Yamaha Raptor 700 price', html: `<p class="lf-lead">The <a href="/quad-bike-dubai/yamaha-raptor-700cc/">Yamaha Raptor 700cc</a> is AED ${priceOf('yamaha-raptor-700cc', '30 minutes')} for 30 minutes and AED ${priceOf('yamaha-raptor-700cc', '1 hour')} for 1 hour, our highest quad prices.</p><p>It is a sport quad: light, fast and demanding, restricted to riders 14 and over with real experience. If you have never ridden a quad in sand, this is not where to start, whatever your budget.</p>` },
     { h: 'Which duration to pay for', html: `<p class="lf-lead">Quads run on five durations, more than the buggies.</p><p>Thirty minutes suits children and anyone testing whether they enjoy it. An hour is the sweet spot for most adults. Two hours and beyond are genuinely tiring on a quad, because you steer with your body far more than in a buggy, and they suit riders who already know that.</p>` },
     /* Moved here from /blogs/quad-biking-dubai-price/ when it was merged into this page, 28 Dec 2026. */
     { h: 'Which quad to book', html: `<p class="lf-lead">Pick the quad for the least confident rider in the group. The guide rides at that person's pace.</p><p><strong>Never ridden before:</strong> the <a href="/quad-bike-dubai/single-seat-boundary/">single-seat boundary quad</a>, AED ${adultHalf} for 30 minutes. It is enough to find out whether you want the open desert next.</p><p><strong>Two of you, one driving:</strong> the <a href="/quad-bike-dubai/double-seat-boundary/">double-seat boundary quad</a>, AED ${priceOf('double-seat-boundary', '30 minutes')} for 30 minutes, which is AED ${priceOf('double-seat-boundary', '30 minutes') / 2} each.</p><p><strong>Ridden before and want the dunes:</strong> the <a href="/quad-bike-dubai/single-seat-open-desert/">single-seat open desert quad</a>, AED ${priceOf('single-seat-open-desert', '30 minutes')} for 30 minutes or AED ${openHour} for the hour.</p>` },
     { h: 'What is included at every price', html: `<p class="lf-lead">Helmet, safety briefing, fuel, water and a lead guide, on the AED 75 kids slot and the AED 2,200 Raptor slot alike.</p><p>${transfers.vehicle} Sandboarding is free on safari packages, and the camel ride add-on is AED 100.</p><p>${payment.detail}</p>` },
-    { h: 'Combining a quad with a safari', html: `<p class="lf-lead">Two combo tiers pair an evening desert safari with a quad session.</p><p>AED 199 per person includes a 30-minute quad, AED 300 includes a full hour. Both include dune bashing in a 4x4, a sunset stop, camp dinner and entertainment, so the difference is purely quad time.</p><p>${policy.cancellation}</p>` }
+    { h: 'Combining a quad with a safari', html: `<p class="lf-lead">Two combo tiers pair an evening <a href="/desert-safari-dubai/quad-bike-desert-safari/">desert safari with a quad bike</a> session.</p><p>AED 199 per person includes a 30-minute quad, AED 300 includes a full hour. Both include dune bashing in a 4x4, a sunset stop, camp dinner and entertainment, so the difference is purely quad time.</p><p>${policy.cancellation}</p>` }
   ]
 };
 
@@ -340,11 +363,11 @@ export const dirtbikePrices: PriceGuideData = {
   tables: [
     vehicleTable(dirtbikes, '/ktm-dirt-bike-dubai/', 'KTM dirt bike prices', 'Price is per bike, one rider. You must be comfortable with clutch, gears and throttle before you ride.')
   ],
-  included: includedBase, checkBefore: checkBase, flow: flowFor(false),
+  included: includedFor('dirtbike'), checkBefore: checkBase, flow: flowFor(false),
   whyH2: 'What the dirt bike price actually buys.',
   whyLede: 'There is one machine and one variable, time. The price ladder is simply how long you are out in the dunes.',
   gallery: gal('dirtbike', dirtbikes.map(v => v.image)), gallerySubject: 'dirtbike',
-  safety: safetyFor(false),
+  safety: safetyFor(false, 'dirtbike'),
   faqs: [
     { q: 'What is the cheapest KTM dirt bike price in Dubai?', a: `AED ${fromPrice(dirtbikes[0])} for a 30-minute session on the KTM 450. That is the entry ride, enough to learn the controls and cross a few dune faces.` },
     { q: 'Is the price per person or per bike?', a: 'Per bike. A dirt bike carries one rider, so the price is for you and the machine, with a lead guide on the route.' },

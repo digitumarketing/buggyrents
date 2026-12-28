@@ -169,6 +169,7 @@
 .cl__ptable tbody th a { text-decoration: none; color: inherit; }
 .cl__ptable tbody th a:hover { color: var(--c-orange-text); }
 .cl__pspec { display: block; font-family: var(--font-body); font-weight: 400; font-size: 11px; color: var(--c-ink-soft); }
+.cl__pwhere { display: block; font-family: var(--font-body); font-weight: 600; font-size: 12px; color: var(--c-ink); }
 .cl__pnum { font-family: var(--font-display); font-weight: 800; color: var(--c-orange-text); }
 /* "not offered" is real information a price comparison depends on, so it has to be
    readable. It was set to the border token, which is near invisible on white. */

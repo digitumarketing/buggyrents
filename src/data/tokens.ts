@@ -30,7 +30,7 @@ const canamPrice = (slug: string, label: string) => {
   return String(p);
 };
 const canamTable = `<table><thead><tr><th>Can-Am</th><th>30 min</th><th>1 hour</th><th>2 hours</th></tr></thead><tbody>${canam.map(v =>
-  `<tr><td>${v.shortName}</td>${['30 minutes', '1 hour', '2 hours'].map(l => `<td>AED ${canamPrice(v.slug, l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  `<tr><td>${v.shortName.replace("Can-Am ", "")}</td>${['30 minutes', '1 hour', '2 hours'].map(l => `<td>AED ${canamPrice(v.slug, l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const canamCombo = String(Math.min(...bbqCombos.filter(c => /can-am/i.test(c.name)).map(c => c.price)));
 
 export const tokens: Record<string, string> = {

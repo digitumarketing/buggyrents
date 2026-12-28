@@ -116,6 +116,9 @@ const mid = Math.ceil(blocks.length / 2);
   .lf__sec :global(h4) { margin-top: 1rem; font-size: .95rem; color: var(--c-navy); }
   .lf__sec :global(ul) { margin-top: .7rem; padding-left: 1.1rem; font-size: var(--fs-sm); color: var(--c-ink-muted); }
   .lf__sec :global(li) { margin-top: .3rem; }
+  .lf__sec :global(table) { display: block; overflow-x: auto; margin-top: .9rem; border-collapse: collapse; font-size: var(--fs-sm); }
+  .lf__sec :global(th), .lf__sec :global(td) { padding: .5rem .7rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--c-line); }
+  .lf__sec :global(th) { color: var(--c-navy); }
   .lf__sec :global(.lf-lead) { border-left: 3px solid var(--c-orange); padding-left: .85rem;
     background: linear-gradient(90deg, var(--c-orange-soft), transparent); }
   .lf__sec :global(a) { color: var(--c-orange-dark); font-weight: 700; text-decoration: underline;

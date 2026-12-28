@@ -13,6 +13,8 @@ import { img, hero } from '@/data/images';
 import { site, waLink, bookMessage } from '@/data/site';
 
 export type PillarData = {
+  /* Set only on a pillar that sits under another one, e.g. the Can-Am page. */
+  parent?: { label: string; href: string };
   slug: string; crumb: string; eyebrow: string; h1: string; subhead: string; lede: string;
   heroImage: string; title: string; description: string;
   stats: { v: string; l: string }[];
@@ -32,7 +34,8 @@ const faqSchema = { '@context':'https://schema.org','@type':'FAQPage',
   mainEntity: d.faqs.map(f => ({'@type':'Question', name: f.q, acceptedAnswer:{'@type':'Answer', text: f.a}})) };
 const crumbSchema = { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[
   {'@type':'ListItem',position:1,name:'Home',item:site.domain},
-  {'@type':'ListItem',position:2,name:d.crumb,item:`${site.domain}/${d.slug}/`}]};
+  ...(d.parent ? [{'@type':'ListItem',position:2,name:d.parent.label,item:`${site.domain}${d.parent.href}`}] : []),
+  {'@type':'ListItem',position:d.parent ? 3 : 2,name:d.crumb,item:`${site.domain}/${d.slug}/`}]};
 ---
 <Base title={d.title} description={d.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbSchema)} />
@@ -45,7 +48,8 @@ const crumbSchema = { '@context':'https://schema.org','@type':'BreadcrumbList', 
     <div class="pl__hero-scrim"></div>
     <div class="pl__hero-inner">
       <nav class="pl__crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span><span>{d.crumb}</span>
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        {d.parent && <><a href={d.parent.href}>{d.parent.label}</a><span aria-hidden="true">/</span></>}<span>{d.crumb}</span>
       </nav>
       <div class="pl__hero-grid">
         <div class="pl__hero-copy">

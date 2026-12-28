@@ -34,6 +34,19 @@ const HERO: Record<Cat, string> = {
   dirtbike: 'ktm-dirt-bike-dubai-hero-sunrise-dunes'
 };
 
+/* A page for one brand inside a category, on the same template. It has its own file in
+   src/content/pillars, and only what the template needs to wire it up lives here.
+   Added 28 Dec 2026 for Can-Am: page one for "can am buggy dubai" is dedicated Can-Am
+   pages, and six single-model pages were competing for it. */
+const SUB: Record<string, { path: string; hero: string; parent: { label: string; href: string }; pick: (v: Vehicle) => boolean }> = {
+  'can-am-buggy-dubai': {
+    path: 'dune-buggy-dubai/can-am-buggy-dubai',
+    hero: 'desert-adventure-dubai-hero-canam-maverick',
+    parent: { label: 'Dune Buggy Dubai', href: '/dune-buggy-dubai/' },
+    pick: v => v.slug.startsWith('can-am-')
+  }
+};
+
 type Raw = Omit<PillarData, 'slug' | 'vehicles' | 'vehicleBase' | 'heroImage'> & { category: Cat };
 
 const files = import.meta.glob('/src/content/pillars/**/*.json', {
@@ -41,9 +54,19 @@ const files = import.meta.glob('/src/content/pillars/**/*.json', {
 }) as Record<string, Raw>;
 
 const built = new Map<Cat, PillarData>();
+const subs = new Map<string, PillarData>();
 for (const [path, raw] of Object.entries(files)) {
   const slug = path.replace(/\/index\.json$/, '').replace(/\.json$/, '').split('/').pop()!;
   const { category, ...copy } = fillDeep(raw);
+  const sub = SUB[slug];
+  if (sub) {
+    subs.set(slug, {
+      ...(copy as Omit<PillarData, 'slug' | 'vehicles' | 'vehicleBase' | 'heroImage'>),
+      slug: sub.path, parent: sub.parent, heroImage: sub.hero,
+      vehicles: byCategory[category].filter(sub.pick), vehicleBase: BASE[category]
+    });
+    continue;
+  }
   built.set(category, {
     ...(copy as Omit<PillarData, 'slug' | 'vehicles' | 'vehicleBase' | 'heroImage'>),
     slug,
@@ -62,3 +85,7 @@ function get(cat: Cat): PillarData {
 export const buggyPillar = get('buggy');
 export const quadPillar = get('quad');
 export const ktmPillar = get('dirtbike');
+
+const canAm = subs.get('can-am-buggy-dubai');
+if (!canAm) throw new Error('No can-am-buggy-dubai page found in src/content/pillars.');
+export const canAmPillar = canAm;

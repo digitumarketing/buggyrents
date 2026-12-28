@@ -1,0 +1,168 @@
+{
+  "category": "buggy",
+  "crumb": "Can-Am Buggy Dubai",
+  "title": "Can-Am Buggy Dubai | Maverick X3 and R from AED {canamFrom}",
+  "description": "Can-Am buggy rides in Dubai from AED {canamFrom} per buggy: Maverick X3, X3 Turbo RR and Maverick R, with 2 or 4 seats. You drive, our guide leads the way.",
+  "eyebrow": "Maverick X3, X3 Turbo RR and Maverick R",
+  "h1": "Can-Am Buggy Dubai: Drive a Maverick X3 or Maverick R",
+  "subhead": "Six turbocharged Can-Am buggies, with two seats or four, on the Lahbab red dunes.",
+  "lede": "A Can-Am costs from AED {canamFrom} for 30 minutes with us. That is the price of the whole buggy, with the helmet, fuel, briefing and a lead guide included. Take the X3 if you have driven a buggy before, and the Maverick R only if you are already confident on sand.",
+  "stats": [],
+  "fleetKicker": "01 / Can-Am fleet",
+  "fleetH2": "Can-Am buggy rental: choose your model.",
+  "fleetLede": "Three models, each with two seats or four. Every price is for the buggy, so filling the seats brings the cost per person down.",
+  "uspKicker": "02 / Which Can-Am",
+  "uspH2": "Which Can-Am dune buggy suits you?",
+  "uspLede": "Match the buggy to the person driving it, not to the fastest name on the list.",
+  "usps": [
+    {
+      "h": "Maverick X3: your second buggy ride",
+      "p": "You have driven a buggy once and want more pull up the dunes. This is the Can-Am most people should take, from AED {canamFrom}."
+    },
+    {
+      "h": "X3 Turbo RR: for experienced drivers",
+      "p": "The same X3 with more boost and firmer damping, from AED {canamRRFrom}. It asks for a clean line and a steady foot."
+    },
+    {
+      "h": "Maverick R: the fastest we run",
+      "p": "From AED {canamRFrom}, and wasted on a gentle drive. Book the hour, because half an hour is gone before you have the feel of it."
+    },
+    {
+      "h": "First time on sand? Take a Polaris",
+      "p": "One hour in our Polaris RZR 1000 costs AED {polarisHour}. For a new driver, that extra time is worth more than extra power."
+    }
+  ],
+  "flowKicker": "03 / How it runs",
+  "flowH2": "Your Can-Am ride, step by step.",
+  "flowLede": "The same order every time, whichever model you book.",
+  "steps": [
+    {
+      "label": "Arrive",
+      "h": "Meet us at Al Awir",
+      "p": "Be at the base 30 minutes before your slot. Driving yourself is free. Pickup in Dubai or Sharjah is {pickupPrice}."
+    },
+    {
+      "label": "Fit",
+      "h": "Helmet, goggles, harness",
+      "p": "We fit your gear and show you the controls and the guide's hand signals."
+    },
+    {
+      "label": "Warm up",
+      "h": "A loop on flat sand",
+      "p": "The guide watches your throttle and steering here. If the buggy is too much for you, we move you to one that suits you better."
+    },
+    {
+      "label": "Drive",
+      "h": "Into the red dunes",
+      "p": "The guide leads, you follow the same line, and a second rider stays behind the group."
+    },
+    {
+      "label": "Finish",
+      "h": "Photo stop, then pay",
+      "p": "There is a stop on the dunes for photos. You pay at the base, and nothing is due when you book."
+    }
+  ],
+  "faqKicker": "04 / FAQ",
+  "faqH2": "Can-Am buggy questions.",
+  "faqLede": "Prices, licence, passengers and what happens if the buggy turns out to be too much.",
+  "faqs": [
+    {
+      "q": "How much does a Can-Am buggy cost in Dubai?",
+      "a": "With us, from AED {canamFrom} for 30 minutes in the Maverick X3 with two seats. The X3 Turbo RR starts at AED {canamRRFrom} and the Maverick R at AED {canamRFrom}. Prices are per buggy, not per person."
+    },
+    {
+      "q": "Can I rent a Can-Am and drive it myself?",
+      "a": "Yes, you are the driver. A guide leads the group on every ride, because nobody should cross the dunes alone in a buggy they do not know."
+    },
+    {
+      "q": "Do you need a licence to drive a buggy in Dubai?",
+      "a": "No licence is required on our guided routes. Drivers must be 14 or over. Bring photo ID for the booking record."
+    },
+    {
+      "q": "Is a Can-Am suitable for beginners?",
+      "a": "It is not our first choice for one. We suggest a Polaris RZR 1000 for a first drive, and a Maverick X3 the next time. If you still want the Can-Am, the warm-up on flat sand shows us whether it suits you."
+    },
+    {
+      "q": "How many people fit in a Can-Am buggy?",
+      "a": "Two or four, driver included. All three models come in both sizes. Four people sharing the Maverick X3 with four seats for an hour pay AED {canamX4Hour} between them."
+    },
+    {
+      "q": "Can children ride in a Can-Am?",
+      "a": "Children can sit as passengers in a buggy with four seats when an adult is driving."
+    },
+    {
+      "q": "Which duration should I book?",
+      "a": "One hour. In 30 minutes the briefing and warm-up take a good part of the slot. Two hours is the longest buggy ride we run, and it suits people who have driven on sand before."
+    },
+    {
+      "q": "Is hotel pickup included?",
+      "a": "{pickupVehicle} {pickupOuter}"
+    },
+    {
+      "q": "Can I combine a Can-Am ride with dinner in the desert?",
+      "a": "Yes. Our Can-Am and BBQ packages start at AED {canamCombo} for the buggy, with a 30 minute drive and a camp dinner with entertainment."
+    },
+    {
+      "q": "Can I cancel?",
+      "a": "{cancellation}"
+    }
+  ],
+  "lfKicker": "05 / Can-Am guide",
+  "lfHeading": "Can-Am buggy prices in Dubai, and how to pick the right model",
+  "lfIntro": "All six prices side by side, what separates the three models, and when a <strong>Can-Am buggy in Dubai</strong> is not the one to book.",
+  "lfBlocks": [
+    {
+      "h": "Can-Am prices in Dubai",
+      "html": "<p class=\"lf-lead\">Every figure is for the whole buggy. Helmet, goggles, fuel, water and a lead guide are included.</p>{canamTable}<p>For one hour, the X3 costs the same with two seats or four, and so does the Maverick R. If three or four of you are riding together, take the bigger one. The <a href=\"/dune-buggy-dubai/price/\">full buggy price list</a> has the Polaris range beside these.</p>"
+    },
+    {
+      "h": "What a Can-Am dune buggy feels like to drive",
+      "html": "<p class=\"lf-lead\">You sit low, strapped into a harness, with a steering wheel and two pedals. There is no clutch to work.</p><p>The turbo is what you notice first. The buggy pulls hard up a slope where a smaller engine would be working, and the long suspension takes the landing on the other side. That is also the catch: it covers ground quickly, so you have to look further ahead than you would in a <a href=\"/dune-buggy-dubai/polaris-rzr-1000-2-seater/\">Polaris RZR 1000</a>.</p>"
+    },
+    {
+      "h": "Maverick X3, Turbo RR or Maverick R",
+      "html": "<p class=\"lf-lead\">Price and power rise together. The service does not change.</p><ul><li><strong><a href=\"/dune-buggy-dubai/can-am-maverick-x3-2-seater/\">Maverick X3</a>:</strong> the step up from a Polaris. There is a <a href=\"/dune-buggy-dubai/can-am-maverick-x3-4-seater/\">version with four seats</a> for families and friends.</li><li><strong><a href=\"/dune-buggy-dubai/can-am-x3-turbo-rr-2-seater/\">X3 Turbo RR</a>:</strong> for people who have already driven an X3 and want more. Also with <a href=\"/dune-buggy-dubai/can-am-x3-turbo-rr-4-seater/\">four seats</a>.</li><li><strong><a href=\"/dune-buggy-dubai/can-am-maverick-r-turbo/\">Maverick R</a>:</strong> the quickest buggy we own. The <a href=\"/dune-buggy-dubai/can-am-maverick-r-4-seater/\">one with four seats</a> is our most expensive.</li></ul><p>Still between two of them? Read <a href=\"/blogs/can-am-x3-vs-maverick-r-dubai/\">how the X3 and the Maverick R compare</a>.</p>"
+    },
+    {
+      "h": "When we would talk you out of a Can-Am",
+      "html": "<p class=\"lf-lead\">If nobody in your group has driven on sand, a Can-Am is usually the wrong first booking.</p><p>Half an hour in the cheapest Can-Am costs AED {canamFrom}. A full hour in a Polaris RZR 1000 costs AED {polarisHour}. The hour gives you time to learn, and then time to enjoy it. We wrote more on this in <a href=\"/blogs/polaris-rzr-vs-can-am-dubai/\">Polaris RZR or Can-Am</a>.</p><p>No buggy ride is suitable during pregnancy, with a recent back or neck injury, or with a heart condition.</p>"
+    },
+    {
+      "h": "Can-Am rental in Dubai: how to book",
+      "html": "<p class=\"lf-lead\">Send us your date, how many are riding, and what the driver has driven before.</p><p>We reply on WhatsApp with the buggy we would pick and the total in AED. A standard slot needs no deposit. Several buggies or a company booking are confirmed with a 30% advance.</p><p>You can ride any day between 7am and 11pm. If the wind or heat makes the route unsafe, we move your slot at no cost or refund you.</p>"
+    }
+  ],
+  "relKicker": "06 / Also at the base",
+  "relH2": "Not sure about a Can-Am? Try one of these.",
+  "relLede": "All of them leave from the same base in Al Awir.",
+  "related": [
+    {
+      "tag": "From AED {buggyFrom}",
+      "title": "Polaris RZR 1000",
+      "desc": "The easier buggy to learn on, and the cheapest.",
+      "href": "/dune-buggy-dubai/polaris-rzr-1000-2-seater/",
+      "img": "polaris-rzr-1000-2-seater-dune-buggy-dubai"
+    },
+    {
+      "tag": "All buggies",
+      "title": "Dune Buggy Dubai",
+      "desc": "All eleven buggies we run, Polaris and Can-Am.",
+      "href": "/dune-buggy-dubai/",
+      "img": "dune-buggy-convoy-crossing-dubai-red-dunes"
+    },
+    {
+      "tag": "From AED {quadFrom}",
+      "title": "Quad Biking Dubai",
+      "desc": "Handlebars, one machine each, and more of a workout.",
+      "href": "/quad-bike-dubai/",
+      "img": "quad-biking-dubai-open-desert-three-riders"
+    },
+    {
+      "tag": "From AED {dirtbikeFrom}",
+      "title": "KTM Dirt Bike Dubai",
+      "desc": "Two wheels and a clutch, for people who already ride.",
+      "href": "/ktm-dirt-bike-dubai/",
+      "img": "ktm-dirt-bike-fleet-lined-up-dubai-desert"
+    }
+  ]
+}

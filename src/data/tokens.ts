@@ -15,10 +15,23 @@
  * scripts/audit-contrast.mjs fails on any {word} that is not on this list.
  */
 import { buggies, quads, dirtbikes, fromPrice } from '@/data/vehicles';
+import { bbqCombos } from '@/data/extras';
 import { safariFromPrice } from '@/data/safari';
 import { policy, payment, transfers } from '@/data/extras';
 import { site } from '@/data/site';
 import { googleMeta } from '@/data/reviews';
+
+/* The Can-Am page, added 28 Dec 2026. Its price table is a token so that all eighteen
+   figures come from the buggy entries: a price edited there changes the table too. */
+const canam = buggies.filter(v => v.slug.startsWith('can-am-'));
+const canamPrice = (slug: string, label: string) => {
+  const p = canam.find(v => v.slug === slug)?.durations.find(d => d.label === label)?.price;
+  if (p == null) throw new Error(`tokens.ts: no ${label} price for ${slug}`);
+  return String(p);
+};
+const canamTable = `<table><thead><tr><th>Can-Am</th><th>30 min</th><th>1 hour</th><th>2 hours</th></tr></thead><tbody>${canam.map(v =>
+  `<tr><td>${v.shortName}</td>${['30 minutes', '1 hour', '2 hours'].map(l => `<td>AED ${canamPrice(v.slug, l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const canamCombo = String(Math.min(...bbqCombos.filter(c => /can-am/i.test(c.name)).map(c => c.price)));
 
 export const tokens: Record<string, string> = {
   /* Entry prices. These are the numbers that appear in headlines, stats and cards,
@@ -27,6 +40,14 @@ export const tokens: Record<string, string> = {
   quadFrom:     String(fromPrice(quads[0])),
   dirtbikeFrom: String(fromPrice(dirtbikes[0])),
   safariFrom:   String(safariFromPrice),
+
+  canamFrom:     String(Math.min(...canam.map(fromPrice))),
+  canamX4Hour:   canamPrice('can-am-maverick-x3-4-seater', '1 hour'),
+  canamRFrom:    canamPrice('can-am-maverick-r-turbo', '30 minutes'),
+  canamRRFrom:   canamPrice('can-am-x3-turbo-rr-2-seater', '30 minutes'),
+  canamCombo,
+  canamTable,
+  polarisHour:   String(buggies.find(v => v.slug === 'polaris-rzr-1000-2-seater')!.durations.find(d => d.label === '1 hour')!.price),
 
   /* Counts, so "eleven buggies" cannot survive a twelfth being added. */
   buggyCount:    String(buggies.length),

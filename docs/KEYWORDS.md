@@ -64,6 +64,7 @@ Volume is monthly, UAE. KD is the median across the group's variants.
 | dune buggy ride dubai | 880 | 36 | 11 | `/dune-buggy-dubai/` | on-page gap |
 | dune buggy rental dubai | 590 | 35 | — | homepage `/` | owned since 4 Nov |
 | dune buggy dubai price | 260 | 32 | 3 | `/dune-buggy-dubai/price/` | owned |
+| can am buggy dubai | 260 |  |  | `/dune-buggy-dubai/can-am-buggy-dubai/` | owned |
 | self-drive dune buggy dubai | 110 | — | 5 | homepage h1 | owned since 8 Sep |
 | best dune buggy dubai | 110 | — | 1 | — | thin, skip |
 | abu dhabi / sharjah dune buggy | 90 | 29 | 3 | `/locations/dune-buggy-from-*` | owned |

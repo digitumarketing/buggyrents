@@ -752,6 +752,15 @@ reviews and rating · desert safari prices · GA4/GSC access.
   read at `/leads/` with the CMS login. Never move them into Keystatic or `src/content`.
 - Everything to switch on, and the GHL flow: `docs/LEADS-SETUP.md`.
 
+## 7c. Can-Am page, built 28 Dec 2026
+
+`/dune-buggy-dubai/can-am-buggy-dubai/` runs on the pillar template from its own file,
+`src/content/pillars/can-am-buggy-dubai.json`. A one-brand page inside a category is wired in
+the `SUB` map in `src/data/pillars.ts` (URL, hero, parent, which vehicles). Its prices come from
+the `canam*` tokens, including the whole table (`{canamTable}`). It owns "can am buggy dubai";
+the dune buggy pillar only points to it, so do not grow a second Can-Am section there.
+Do not rename its slug in Keystatic: `SUB` is keyed on the file name and the build fails.
+
 ## 8. Live as of 10 Aug 2026
 
 buggyrents.com now serves this site. The old WordPress install is gone from the domain.

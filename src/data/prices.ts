@@ -132,7 +132,7 @@ export const buggyPrices: PriceGuideData = {
     { q: 'Can I cancel and get a refund?', a: policy.cancellation },
     { q: 'What if the weather is bad?', a: policy.weather },
     { q: 'What does the BBQ combo include?', a: 'A 30-minute buggy session followed by a Bedouin camp dinner with entertainment. Combos run from AED 450 for a 2-seater Polaris to AED 1,000 for the Can-Am Maverick R.' },
-    { q: 'Are there any hidden charges?', a: 'No fuel surcharge, no gear rental fee and no per-head add-on at the base. The only extra is a transfer from outside Dubai, which is quoted before you book.' }
+    { q: 'Are there any hidden charges?', a: `No fuel surcharge, no gear rental fee and no per-head add-on at the base. The only extra is transport, if you want it: pickup and drop-off in Dubai or Sharjah is AED ${transfers.vehiclePrice}, and transfers from Ajman, Abu Dhabi or Ras Al Khaimah are quoted before you book.` }
   ],
   related: [
     { tag: 'Quad prices', title: 'Quad Biking Dubai Price', desc: 'Six quads from a fenced kids area to the Raptor 700.', from: `From AED ${fromPrice(quads[0])}`, href: '/quad-bike-dubai/price/', img: quads[0].image },

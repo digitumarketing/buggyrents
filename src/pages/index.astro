@@ -15,6 +15,7 @@ import LinkClusters from '@/components/home/LinkClusters.astro';
 import Faq from '@/components/home/Faq.astro';
 import Reviews from '@/components/home/Reviews.astro';
 import HowToBook from '@/components/home/HowToBook.astro';
+import QuickAnswer from '@/components/home/QuickAnswer.astro';
 import Included from '@/components/home/Included.astro';
 import GettingHere from '@/components/home/GettingHere.astro';
 import YourGroup from '@/components/home/YourGroup.astro';
@@ -76,6 +77,9 @@ const homeDescription = `Dune buggy rental in Dubai from AED ${buggyFrom} per bu
   <!-- Reviews moved here from the bottom of the page, 10 Dec 2026, client direction:
        the Google rating and reviews are shown straight under the hero on every page. -->
   <Reviews />
+
+  <!-- Added Dec 2026: answers the main query before the fleet -->
+  <QuickAnswer />
 
   <!-- 3 -->
   <section class="section" id="fleet-buggy">

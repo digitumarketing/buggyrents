@@ -1045,6 +1045,19 @@ export default config({
           quad:    fields.array(fields.text({ label: 'Item' }), { label: 'Every quad ride includes', itemLabel: p => p.value })
         }, { label: "What's included section", description: 'The safari column is read from the Evening Desert Safari package, so edit it there.' }),
 
+        quickAnswer: fields.object({
+          eyebrow: fields.text({ label: 'Eyebrow' }),
+          heading: fields.text({ label: 'Heading' }),
+          lede:    fields.text({ label: 'Answer', multiline: true }),
+          facts:   fields.array(
+            fields.object({
+              label: fields.text({ label: 'Label' }),
+              value: fields.text({ label: 'Value' })
+            }),
+            { label: 'Fact boxes', itemLabel: p => `${p.fields.label.value}: ${p.fields.value.value}` }
+          )
+        }, { label: 'Quick answer section (under the reviews)' }),
+
         gettingHere: fields.object({
           eyebrow: fields.text({ label: 'Eyebrow' }),
           heading: fields.text({ label: 'Heading' }),

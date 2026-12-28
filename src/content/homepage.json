@@ -37,6 +37,37 @@
       "verified": true
     }
   ],
+  "quickAnswer": {
+    "eyebrow": "Quick answer",
+    "heading": "How much does buggy rental in Dubai cost?",
+    "lede": "Buggy rental in Dubai starts at AED {buggyFrom} for 30 minutes with Buggy Rents. That covers the whole 2-seater Polaris RZR, so two people share one price. You drive it yourself through the Lahbab red dunes with a guide leading the way. Helmet, safety briefing, fuel and water are included.",
+    "facts": [
+      {
+        "label": "Choice",
+        "value": "{buggyCount} Polaris and Can-Am buggies"
+      },
+      {
+        "label": "Seats",
+        "value": "2 or 4, priced per buggy"
+      },
+      {
+        "label": "Ride time",
+        "value": "30 minutes, 1 hour or 2 hours"
+      },
+      {
+        "label": "Deposit",
+        "value": "None on a standard slot"
+      },
+      {
+        "label": "Hotel pickup",
+        "value": "Optional, {pickupPrice} in Dubai and Sharjah"
+      },
+      {
+        "label": "Cancellation",
+        "value": "Free up to 24 hours before"
+      }
+    ]
+  },
   "buggyIntro": {
     "eyebrow": "Self-drive",
     "heading": "You drive. We ride alongside.",

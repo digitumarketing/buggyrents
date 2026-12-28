@@ -1,0 +1,32 @@
+---
+/* Answers "buggy rental dubai" in one block, straight under the reviews. Same layout as
+   GettingHere, on a light background. Prices come from tokens, never typed. */
+import { quickAnswer as d } from '@/data/home';
+import { buggies } from '@/data/vehicles';
+---
+<section class="section qa" id="quick-answer" aria-labelledby="qa-h">
+  <div class="shell qa__grid">
+    <div class="qa__copy">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="qa-h">{d.heading}</h2>
+      <p class="qa__lede">{d.lede}</p>
+      <a class="btn btn--primary btn--lg" href="#fleet-buggy">Compare all {buggies.length} buggies</a>
+    </div>
+    <ul role="list" class="qa__facts">
+      {d.facts.map(f => (
+        <li><span>{f.label}</span><strong>{f.value}</strong></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .qa { background: var(--c-sand-light, #FDF6E9); }
+  .qa__grid { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center; }
+  .qa__copy { display: grid; gap: 1rem; justify-items: start; }
+  .qa__lede { font-size: clamp(1.05rem, 1rem + .35vw, 1.2rem); max-width: 56ch; }
+  .qa__facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); padding: 0; margin: 0; list-style: none; }
+  .qa__facts li { display: grid; gap: .2rem; padding: 1rem 1.1rem; background: #fff; border-radius: var(--radius); }
+  .qa__facts span { font-size: var(--fs-xs); color: var(--c-navy); }
+  .qa__facts strong { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--c-navy); }
+</style>

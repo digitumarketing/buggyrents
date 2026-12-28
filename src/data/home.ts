@@ -28,6 +28,11 @@ type Intro = {
   paragraphs: string[]; checklist: string[]; image: string;
 };
 
+/* Answer-first block under the reviews, added Dec 2026 for "buggy rental dubai". The title and h1 carry the longer "dune buggy rental dubai". */
+export const quickAnswer = raw.quickAnswer as {
+  eyebrow: string; heading: string; lede: string; facts: { label: string; value: string }[];
+};
+
 export const buggyIntro = raw.buggyIntro as Intro;
 export const quadIntro = raw.quadIntro as Intro;
 

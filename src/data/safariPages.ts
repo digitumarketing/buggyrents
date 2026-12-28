@@ -36,7 +36,7 @@
  */
 
 import { allSafaris, type SafariPackage } from '@/data/safari';
-import { transfers, payment, policy } from '@/data/extras';
+import { transfers, payment, policy, quadSafariCombos } from '@/data/extras';
 import { buggies, quads, fromPrice } from '@/data/vehicles';
 import type { LfBlock } from '@/components/LongFormReader.astro';
 
@@ -63,6 +63,26 @@ function packagesFor(pageSlug: string, slugs: string[]): SafariPackage[] {
 }
 
 const money = (n: number) => n.toLocaleString('en-US');
+
+/* Quad and safari prices for the quad safari page, all read from the CMS. */
+const priceOfPackage = (slug: string) => {
+  const p = allSafaris.find(x => x.slug === slug)?.price;
+  if (p == null) throw new Error(`safariPages.ts: no price for safari package ${slug}`);
+  return p;
+};
+const comboPrice = (slug: string) => {
+  const p = quadSafariCombos.find(c => c.slug === slug)?.price;
+  if (p == null) throw new Error(`safariPages.ts: no price for quad safari combo ${slug}`);
+  return p;
+};
+const quadOpenPrice = (label: string) => {
+  const p = quads.find(q => q.slug === 'single-seat-open-desert')?.durations.find(d => d.label === label)?.price;
+  if (p == null) throw new Error(`safariPages.ts: no ${label} price for the open desert quad`);
+  return p;
+};
+const quadSafari = priceOfPackage('evening-desert-safari-with-atv');
+const quadSafariVip = priceOfPackage('vip-evening-desert-safari-with-atv');
+const quadSafariHour = comboPrice('safari-quad-1hour');
 
 export type SafariPageDef = {
   slug: string;
@@ -376,31 +396,30 @@ export const safariPages: SafariPageDef[] = [
     slug: 'quad-bike-desert-safari',
     shortName: 'Quad Safari',
     eyebrow: 'Quad bike and ATV safari',
-    h1Lead: 'Quad bike desert safari in Dubai,', h1Em: 'ride it', h1Tail: 'and be driven',
-    title: 'Quad Bike Desert Safari Dubai | ATV Safari with BBQ',
+    h1Lead: 'Quad Bike Desert Safari in Dubai', h1Em: 'with BBQ', h1Tail: 'Dinner',
+    title: `Quad Bike Desert Safari Dubai | With BBQ from AED ${quadSafari}`,
     description:
-      'Quad bike and ATV desert safari in Dubai. Dune bashing in a 4x4, your own quad ride at the camp, ' +
-      'camel ride, sandboarding and halal BBQ dinner.',
+      `Quad bike desert safari in Dubai from AED ${quadSafari} per person: 30-minute quad (ATV) ride, dune bashing, camel ride, BBQ dinner and free hotel pickup.`,
     lede:
-      'The safari with a quad built into it. Someone else drives the 4x4 across the dunes, then you get on ' +
-      'a quad yourself at the camp before dinner.',
+      `A quad bike desert safari in Dubai costs AED ${quadSafari} per person with us. You get a 30-minute quad ride, dune bashing in a 4x4, a camel ride and a BBQ dinner, with free pickup in Dubai and Sharjah. ` +
+      'The quad ride is in the marked area beside the camp.',
     packageSlugs: ['evening-desert-safari-with-atv', 'vip-evening-desert-safari-with-atv'],
-    chips: ['7 to 8 hours', 'Quad ride included', 'Shared 4x4', 'Free Dubai pickup'],
+    chips: ['7 to 8 hours', '30-minute quad ride', 'Shared 4x4', 'Free Dubai pickup'],
     specs: [
-      { label: 'Quad ride', value: 'Included' },
+      { label: 'Quad ride', value: '30 minutes' },
       { label: 'Duration', value: '7 to 8 hours' },
       { label: 'Minimum age', value: 'Quads from 6' },
       { label: 'Price basis', value: 'Per person' }
     ],
     packagesKicker: '01 / Two quad safaris',
-    packagesH2: 'Both include a quad. The difference is the camp.',
+    packagesH2: 'Quad bike desert safari packages and prices.',
     packagesLede:
       'ATV and quad bike mean the same machine, and both packages below bundle a ride into the safari. ' +
       'The more expensive one upgrades the seating and the buffet, not the quad.',
     included: [
       'Hotel pickup and drop-off, free anywhere in Dubai and Sharjah',
       'Dune bashing in a 4x4 with a trained driver',
-      'Quad bike ride at the camp with a helmet and a briefing',
+      '30-minute quad bike ride beside the camp, with a helmet and a briefing',
       'Camel ride and sandboarding',
       'Halal BBQ dinner with vegetarian options',
       'Camp entertainment through the evening',
@@ -411,20 +430,20 @@ export const safariPages: SafariPageDef[] = [
       'Tell us the ages. Quads start at six on the kids machines and the camp matches the bike to the rider.',
       ...commonCheck.slice(1, 4)
     ],
-    flowH2: 'Pickup, dune drive, then your turn.',
+    flowH2: 'How your quad bike safari runs.',
     flowLede: 'The safari runs as normal and the quad session sits inside it, at the camp.',
     flow: [
       { h: 'Pickup around 3pm', p: 'Collection from your hotel or address, free anywhere in Dubai and Sharjah.' },
       { h: 'Dune bashing at Lahbab', p: 'Forty minutes across the red dunes with the driver working. You are a passenger for this part.' },
       { h: 'Briefing at the camp', p: 'Helmet on, controls explained, and a short flat run before anyone opens the throttle. Nobody rides untrained.' },
-      { h: 'Your quad session', p: 'Your ride on the marked area beside the camp. A guide rides with the group rather than watching from the side.' },
+      { h: 'Your quad session', p: '30 minutes on the marked area beside the camp. A guide rides with the group rather than watching from the side.' },
       { h: 'Camel ride and sandboarding', p: 'Both included, both after the quads while dinner is being set.' },
       { h: 'Dinner and the shows', p: 'Halal BBQ buffet then the show programme, and back to the hotel between 9 and 10pm.' }
     ],
     whyH2: 'Quad bike safari or ATV safari, one booking.',
     whyLede:
       'ATV stands for all terrain vehicle, which is the same four wheeled machine people call a quad. ' +
-      'Both phrases return this page and both describe the two packages above.',
+      'Whichever word you use, these are the two packages to choose from.',
     gallery: [
       { image: 'quad-bike-sunset-desert-safari-dubai', kicker: 'Your session', title: 'Quads at the camp', body: 'Helmet, briefing and a guide riding with the group rather than watching it.' },
       { image: 'desert-safari-dubai-dune-bashing-land-cruiser', kicker: 'The drive out', title: 'Dune bashing in the 4x4' },
@@ -437,12 +456,13 @@ export const safariPages: SafariPageDef[] = [
       { label: 'Your own cover', h: 'Check your travel policy', p: 'Check that your travel insurance includes desert sports and off road activities before you travel. Many standard policies exclude them.' }
     ],
     faqs: [
+      { q: 'How much is a desert safari with a quad bike in Dubai?', a: `With us, AED ${quadSafari} per person with a 30-minute quad ride, dune bashing, camel ride and BBQ dinner. The VIP camp version is AED ${quadSafariVip}, and an evening safari with a full hour on the quad is AED ${quadSafariHour}. Pickup in Dubai and Sharjah is free.` },
       { q: 'Is an ATV safari the same as a quad bike safari?', a: 'Yes. ATV stands for all terrain vehicle and it is the same four wheeled machine that everyone in Dubai calls a quad. The two packages on this page are what both phrases mean, and you do not need to choose between the terms when you book.' },
-      { q: 'How long do I actually get on the quad?', a: 'It is a session at the camp rather than a tour, so think of it as a ride rather than an hour of riding. If time on the machine is the point of your trip, book a quad tour on its own, where the routes run from 30 minutes to 4 hours and you are in open desert rather than beside the camp.' },
+      { q: 'How long do I actually get on the quad?', a: `30 minutes, in the marked area beside the camp. If you want longer, the safari with a full hour on the quad is AED ${quadSafariHour} per person. If you want the open red dunes, book a quad ride on its own, from 30 minutes to 4 hours.` },
       { q: 'Do I need experience to ride the quad?', a: 'No. Every rider gets a helmet, a controls briefing and a short flat run before the riding area opens, and a guide rides with the group. Most guests on this package have never been on a quad before.' },
       { q: 'Can children ride the quad?', a: 'Yes. The kids machines start at age six and the camp matches the bike to the rider rather than going by the birthday alone. Tell us the ages when you book so the right machines are ready.' },
       { q: 'Which of the two quad safaris should I book?', a: 'The quad ride is the same on both. The more expensive package upgrades the camp seating and the buffet, so pay the difference if you want to eat away from the main majlis, and do not pay it expecting more time on the quad.' },
-      { q: 'Can I book a quad tour and a safari separately instead?', a: 'Yes, and for anyone who mainly wants to ride, that is the better answer. A quad and safari combination starts at AED 199 for a 30 minute ride and AED 300 for an hour, which buys far more saddle time than the camp session does.' },
+      { q: 'Can I book a quad tour and a safari separately instead?', a: `Yes, and if you mainly want to ride, that is the better answer. Our single-seat open desert quad is AED ${quadOpenPrice('30 minutes')} for 30 minutes or AED ${quadOpenPrice('1 hour')} for 1 hour, per quad, and it goes into the open red dunes with a guide.` },
       { q: 'Do you pick up from the hotel?', a: `${pickupLine} We confirm the pickup point and window the day before.` }
     ],
     related: [
@@ -451,13 +471,15 @@ export const safariPages: SafariPageDef[] = [
       { tag: 'No riding', title: 'Evening Desert Safari', desc: 'The standard evening safari without a machine attached.', from: 'See evening safaris', href: `${SAFARI_BASE}evening-desert-safari/`, img: 'belly-dance-show-desert-safari-camp-dubai' }
     ],
     guideKicker: 'Quad plus safari',
-    guideH2: 'Whether to bundle the quad or book it properly',
+    guideH2: 'Desert safari with quad biking, or a quad ride on its own?',
     guideIntro:
-      'This is the single most common mistake on this part of the site, and it is worth two minutes before you book.',
+      'They are different rides, and the right one depends on how much you want to drive. Here is what each one costs, how long you ride and where.',
     guideBlocks: [
-      { h: 'What the bundled quad ride actually is', html: `<p>The quad on these packages is a session at the camp. You get a helmet, a briefing and a ride on the marked area beside the Bedouin camp, with a guide riding along. It is real riding and beginners enjoy it, and it is not an open desert route.</p><p>Booked with the right expectation it is excellent value, because you are getting a safari, a dinner, the shows and a first go on a quad in one evening for one price. Booked expecting an hour in open sand it disappoints, every time.</p>` },
-      { h: 'When to book the quad separately instead', html: `<p>If the riding is the reason you are going to the desert, book <a href="/quad-bike-dubai/">quad bike rental Dubai</a> on its own and treat the safari as the add-on rather than the other way round. Routes run from 30 minutes to 4 hours, the open desert tiers leave the fenced area entirely, and the machines go up to a Yamaha Raptor 700cc.</p><p>The combination pricing makes this easy: a quad with a safari starts at AED 199 for a 30 minute ride and AED 300 for an hour. That is a small step up from the bundled packages and it buys a completely different amount of time on the machine.</p>` },
-      { h: 'Mixed groups are the real use case', html: `<p>Where these packages genuinely earn their place is a group that does not agree. One person wants to ride, three want to be driven, and nobody wants to split the evening in two.</p><p>These bundles solve that. Everyone shares the 4x4, everyone eats together, and the person who wanted to ride gets to ride, without anyone booking two trips or waiting around. Tell us the split in your group and we will price it both ways.</p>` },
+      { h: 'Quad bike safari prices, ride time and place', html: `<p class="lf-lead">The price depends on two things: how long you ride, and whether you want the open dunes.</p><table><thead><tr><th>Booking</th><th>Quad ride</th><th>Price</th></tr></thead><tbody><tr><td>Safari with quad</td><td>30 min, camp area</td><td>AED ${quadSafari}</td></tr><tr><td>VIP safari with quad</td><td>30 min, camp area</td><td>AED ${quadSafariVip}</td></tr><tr><td>Safari, longer quad ride</td><td>1 hour</td><td>AED ${quadSafariHour}</td></tr><tr><td><a href="/quad-bike-dubai/single-seat-open-desert/">Open desert quad</a> only</td><td>30 min, red dunes</td><td>AED ${quadOpenPrice('30 minutes')}</td></tr><tr><td>Open desert quad only</td><td>1 hour, red dunes</td><td>AED ${quadOpenPrice('1 hour')}</td></tr></tbody></table><p>Safari prices are per person and include pickup and dinner. Open desert quad prices are per quad, for the ride alone. The camp area is a marked area beside the camp, on gentle sand.</p><p>Every quad, riding area and duration is on the <a href="/quad-bike-dubai/price/">quad biking Dubai price</a> page.</p>` },
+      { h: 'What the 30-minute quad ride is like', html: `<p class="lf-lead">It is a first ride, not a desert expedition.</p><p>You get a helmet, a briefing and a short flat run. Then you ride the marked area beside the camp, with a guide in the group. Beginners enjoy it, because the ground is gentle and nobody is rushed.</p><p>It does not go into the big red dunes. You cross those in the 4x4, with our driver at the wheel.</p>` },
+      { h: 'When to book the quad on its own', html: `<p class="lf-lead">If riding is the reason you are going to the desert, book the quad first and think about the safari second.</p><p>With <a href="/quad-bike-dubai/">quad biking in Dubai</a> on its own, you choose the machine and the time, from 30 minutes to 4 hours. The open desert quads follow a guide into the red dunes. The Yamaha Raptor 700cc is there for riders with real experience.</p><p>There is no dinner, show or free pickup with it. You drive to our Al Awir base, or add pickup for AED ${transfers.vehiclePrice}.</p>` },
+      { h: 'Three questions to ask before you book any quad safari', html: `<p class="lf-lead">"Quad bike included" can mean very different rides. Ask before you pay.</p><ul><li><strong>How many minutes will I ride?</strong> Ours is 30 minutes in the AED ${quadSafari} safari.</li><li><strong>Is the ride in a marked area or in the open dunes?</strong> Ours is in the marked area beside the camp.</li><li><strong>Is the price per person, with pickup and dinner?</strong> Ours is, and pickup is free in Dubai and Sharjah.</li></ul>` },
+      { h: 'Mixed groups are the real use case', html: `<p>These packages work best for a group that does not agree. One person wants to ride, three want to be driven, and nobody wants to split the evening in two.</p><p>These bundles solve that. Everyone shares the 4x4, everyone eats together, and the person who wanted to ride gets to ride, without anyone booking two trips or waiting around. Tell us the split in your group and we will price it both ways.</p>` },
       { h: 'Or take the buggy version', html: `<p>The same idea exists with a dune buggy instead of a quad, and it is covered on the <a href="${SAFARI_BASE}dune-buggy-desert-safari/">buggy desert safari page</a>. A buggy seats two or four with a roll cage and a steering wheel, so it suits couples and families who want to be in the same machine rather than on separate quads.</p><p>The quad is more physical and more exposed, which some people want and some people find out the hard way. If you are unsure which suits your group, send us the ages and who wants to drive, and we will tell you which of the two we would put you in.</p>` }
     ]
   },

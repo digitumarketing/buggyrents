@@ -86,6 +86,13 @@ head term and the tour intent, and links to the homepage with a `buggy rental in
 anchor. **Do not put "rental" back into the pillar's title or h1.** Body copy may still
 use the word; the pillar FAQ "Is this a dune buggy tour or a buggy rental?" is meant to.
 
+**Checked again 28 Dec 2026, on Roshaan's question whether two pages for one intent is safe.**
+"dune buggy rental dubai" on the homepage went from 12.2 in October to 6.5 (28 days to 28 Dec),
+and the pillar was shown for it on 2 days after 4 Nov, against 22 in the four weeks before.
+Other homepage work ran in the same weeks, so the split is not the only possible cause. The pillar
+still does not appear for "dune buggy dubai". Decision: leave both titles and h1s alone, do not grow
+the pillar into a second ride guide, and do not aim it at 2 or 4 seater searches: the model pages own those.
+
 ### Quad bike and ATV
 
 | Intent | Vol | KD | Variants | Owner today | State |

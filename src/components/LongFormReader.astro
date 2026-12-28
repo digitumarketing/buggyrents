@@ -97,7 +97,7 @@ const mid = Math.ceil(blocks.length / 2);
     overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable;
     padding: clamp(1rem, 2vw, 1.5rem);
     background: #fff; border: 1px solid var(--c-sand); border-radius: var(--radius-lg);
-    display: grid; gap: 1rem; box-shadow: var(--shadow-tile);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; box-shadow: var(--shadow-tile);
   }
   .lf__reader:focus-visible { outline: 3px solid var(--c-orange); outline-offset: 2px; }
   .lf__reader::-webkit-scrollbar { width: 10px; }
@@ -117,8 +117,10 @@ const mid = Math.ceil(blocks.length / 2);
   .lf__sec :global(ul) { margin-top: .7rem; padding-left: 1.1rem; font-size: var(--fs-sm); color: var(--c-ink-muted); }
   .lf__sec :global(li) { margin-top: .3rem; }
   .lf__sec :global(table) { display: block; overflow-x: auto; margin-top: .9rem; border-collapse: collapse; font-size: var(--fs-sm); }
-  .lf__sec :global(th), .lf__sec :global(td) { padding: .5rem .7rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--c-line); }
+  .lf__sec :global(th), .lf__sec :global(td) { padding: .5rem .7rem; text-align: left; border-bottom: 1px solid var(--c-line); }
   .lf__sec :global(th) { color: var(--c-navy); }
+  .lf__sec :global(td:not(:first-child)), .lf__sec :global(th) { white-space: nowrap; }
+  @media (max-width: 480px) { .lf__sec :global(th), .lf__sec :global(td) { padding: .5rem .35rem; font-size: .82rem; } }
   .lf__sec :global(.lf-lead) { border-left: 3px solid var(--c-orange); padding-left: .85rem;
     background: linear-gradient(90deg, var(--c-orange-soft), transparent); }
   .lf__sec :global(a) { color: var(--c-orange-dark); font-weight: 700; text-decoration: underline;

@@ -33,6 +33,16 @@ const canamTable = `<table><thead><tr><th>Can-Am</th><th>30 min</th><th>1 hour</
   `<tr><td>${v.shortName.replace("Can-Am ", "")}</td>${['30 minutes', '1 hour', '2 hours'].map(l => `<td>AED ${canamPrice(v.slug, l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const canamCombo = String(Math.min(...bbqCombos.filter(c => /can-am/i.test(c.name)).map(c => c.price)));
 
+/* Quad price table for the quad pillar, and the entry price of each riding area. */
+const DURS = ['30 minutes', '1 hour', '2 hours', '3 hours', '4 hours'];
+const quadPrice = (slug: string, label: string) => {
+  const p = quads.find(v => v.slug === slug)?.durations.find(d => d.label === label)?.price;
+  if (p == null) throw new Error(`tokens.ts: no ${label} price for quad ${slug}`);
+  return p;
+};
+const quadTable = `<table><thead><tr><th>Quad</th>${DURS.map(l => `<th>${l.replace(' minutes', ' min').replace(' hours', ' hr').replace(' hour', ' hr')}</th>`).join('')}</tr></thead><tbody>${quads.map(v =>
+  `<tr><td>${v.shortName}</td>${DURS.map(l => `<td>AED ${quadPrice(v.slug, l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
 /* Cost per person for one hour with every seat filled, rounded to the nearest dirham. */
 const canamShare = `<table><thead><tr><th>Can-Am, 1 hour</th><th>Buggy</th><th>Per person, full</th></tr></thead><tbody>${canam.map(v => {
   const p = Number(canamPrice(v.slug, '1 hour'));
@@ -47,6 +57,15 @@ export const tokens: Record<string, string> = {
   buggyFrom:    String(fromPrice(buggies[0])),
   quadFrom:     String(fromPrice(quads[0])),
   dirtbikeFrom: String(fromPrice(dirtbikes[0])),
+  quadAdult:    String(quadPrice('single-seat-boundary', '30 minutes')),
+  quadDouble:   String(quadPrice('double-seat-boundary', '30 minutes')),
+  quadDoubleEach: String(quadPrice('double-seat-boundary', '30 minutes') / 2),
+  quadOpen:     String(quadPrice('single-seat-open-desert', '30 minutes')),
+  quadOpenHour: String(quadPrice('single-seat-open-desert', '1 hour')),
+  quadOpenTwo:  String(quadPrice('double-seat-open-desert', '1 hour')),
+  quadOpenTwoEach: String(quadPrice('double-seat-open-desert', '1 hour') / 2),
+  quadRaptor:   String(quadPrice('yamaha-raptor-700cc', '30 minutes')),
+  quadTable,
   safariFrom:   String(safariFromPrice),
 
   canamFrom:     String(Math.min(...canam.map(fromPrice))),

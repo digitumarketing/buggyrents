@@ -1,12 +1,12 @@
 {
   "category": "quad",
   "crumb": "Quad Bike Dubai",
-  "title": "Quad Bike Rental Dubai | ATV Hire from AED {quadFrom}",
-  "description": "Quad bike rental Dubai from AED {quadFrom} per quad: six ATVs from a fenced kids area to the Yamaha Raptor 700cc. Helmet, goggles and guide included, no deposit.",
+  "title": "Quad Biking Dubai | Quad Bike Rental from AED {quadFrom}",
+  "description": "Quad biking in Dubai from AED {quadFrom} per quad: a fenced kids area, a marked first-timer area and open red dunes. Helmet and guide included, no deposit.",
   "eyebrow": "Quad bike and ATV hire in Dubai",
-  "h1": "Quad Bike Rental Dubai, Quad Biking in the Lahbab Red Dunes",
-  "subhead": "Guided quad bike rental in the Lahbab red dunes, from a fenced kids area to open-desert Raptor runs.",
-  "lede": "Six quad bike Dubai options split by riding area rather than model, so nobody ends up on the wrong terrain. Helmets, safety briefing, fuel and a lead guide are included on every ATV session, and prices are per quad rather than per person.",
+  "h1": "Quad Biking in Dubai: Quad Bike Rental in the Lahbab Red Dunes",
+  "subhead": "Three riding areas, six quads and a guide on every ride.",
+  "lede": "Quad biking in Dubai costs from AED {quadFrom} on a kids quad and AED {quadAdult} on an adult quad, both for 30 minutes. Those two run in a fenced or marked area. Rides in the open red dunes start at AED {quadOpen}. Every price is per quad, with the helmet, briefing, fuel and a lead guide included.",
   "stats": [
     {
       "v": "AED {quadFrom}",
@@ -26,10 +26,10 @@
     }
   ],
   "fleetKicker": "01 / Quad fleet",
-  "fleetH2": "Choose your quad bike.",
+  "fleetH2": "Quad bike rental: choose your quad.",
   "fleetLede": "Quad bike rental Dubai sorted by riding area and seat count. Kids area, marked 2 km boundary, or open red dunes, with five durations on every machine.",
   "uspKicker": "02 / Why book this quad tour",
-  "uspH2": "Pick the right quad before you book.",
+  "uspH2": "Which quad bike suits you?",
   "uspLede": "The engine matters less than the riding area. Get that choice right and everything else follows.",
   "usps": [
     {
@@ -50,13 +50,13 @@
     }
   ],
   "flowKicker": "03 / Tour flow",
-  "flowH2": "From hotel pickup to red dune riding.",
-  "flowLede": "A simple flow from pickup through safety briefing, guided ATV tours in the Lahbab red dunes, and return.",
+  "flowH2": "How your quad bike tour runs.",
+  "flowLede": "The same order for every ride, from arriving at the base to the photo stop.",
   "steps": [
     {
-      "label": "Pickup",
-      "h": "Dubai hotel pickup",
-      "p": "Self-drive directions to the Al Awir base after confirmation, or optional pickup and drop-off for AED 300."
+      "label": "Arrive",
+      "h": "Meet us at Al Awir",
+      "p": "Drive yourself to the base for free, or add pickup and drop-off within Dubai and Sharjah for {pickupPrice}."
     },
     {
       "label": "Briefing",
@@ -80,7 +80,7 @@
     }
   ],
   "faqKicker": "04 / Quad bike FAQ",
-  "faqH2": "Answers before you book.",
+  "faqH2": "Quad biking questions.",
   "faqLede": "Clear answers on quad biking Dubai price, age limits, safety, riding areas and booking support.",
   "faqs": [
     {
@@ -94,6 +94,10 @@
     {
       "q": "Can I go quad biking in the evening in Dubai?",
       "a": "Yes. The base runs from 7am to 11pm every day, and late afternoon into the hour before sunset is the slot most guests ask for, because the sand has cooled and the Lahbab dunes turn red in that light. If you want dinner afterwards, the quad and desert safari combo runs the ride first and then the evening camp, from AED 199 per person for 30 minutes on the quad or AED 300 with a full hour."
+    },
+    {
+      "q": "Is your open desert ride really in the open desert?",
+      "a": "Yes. Our open desert quads go into the open red dunes at Lahbab with a guide. Our kids quads stay in a fenced area and our boundary quads stay inside a marked 2 km square, and the price list says which is which. When you compare prices elsewhere, ask whether the ride takes place inside a fence."
     },
     {
       "q": "Is ATV rental Dubai the same as quad bike hire?",
@@ -145,36 +149,72 @@
     }
   ],
   "lfKicker": "05 / Quad bike guide",
-  "lfHeading": "Quad Biking Dubai: ATV routes, prices and rider levels in the Lahbab red dunes",
-  "lfIntro": "Everything you need before booking <strong>quad biking Dubai</strong>, the six ATV options, what each riding area actually means, current <strong>quad bike rental Dubai</strong> prices, age limits, and how to pick the machine that matches your experience.",
+  "lfHeading": "Quad biking prices in Dubai, riding areas and levels",
+  "lfIntro": "What each quad costs, where each one is ridden, and how to choose. Read the part on riding areas first, because it explains most price differences in <strong>quad biking Dubai</strong>.",
   "lfBlocks": [
+    {
+      "h": "Quad biking prices in Dubai",
+      "html": "<p class=\"lf-lead\">One table, all six quads. Prices are per quad and include the helmet, fuel, water and a lead guide.</p>{quadTable}<p>The <a href=\"/quad-bike-dubai/price/\">quad biking Dubai price page</a> also covers what costs extra and how payment works.</p>"
+    },
+    {
+      "h": "Where you ride: fenced area, marked boundary or open red dunes",
+      "html": "<p class=\"lf-lead\">We sort the fleet by area rather than model, because putting a first-timer on an open-desert Raptor is how people get hurt.</p>\n<h4>Fenced kids area, from age 6</h4><p>Flat, enclosed, away from the main dunes. 70–90cc machines. From <span class=\"pill\">AED {quadFrom}</span> for 30 minutes.</p>\n<h4>Boundary area, from age 12</h4><p>A marked 2 km square with gentle sand. 150–250cc single seats from 12, 250–350cc double seats with a driver of 14 or over. From AED {quadAdult}.</p>\n<h4>Open desert, from age 14</h4><p>The real red dunes with a guide. 250–450cc, plus the Raptor 700cc for experienced riders only. From AED {quadOpen}.</p>"
+    },
+    {
+      "h": "Why some open desert rides in Dubai are so cheap",
+      "html": "<p class=\"lf-lead\">Because many of them never leave a fence.</p><p>You will see rides sold as open desert for AED 50 to 100. In a lot of cases that means a small fenced patch beside a camp. You go round the same flat sand for a few minutes, close to the other riders, and the dunes stay in the background.</p><p>Our open desert rides are in a different place: the red dunes around Lahbab, with a guide who picks the route. That needs a stronger quad, more ground and more of the guide's time, which is what the price pays for.</p><p>Ask any seller two questions before you pay. Is the ride inside a fence? How many minutes will I be riding? Ask us too. Our kids quad and boundary quads do run in marked areas, and we will tell you so.</p>"
+    },
+    {
+      "h": "What two people pay on one quad",
+      "html": "<p class=\"lf-lead\">Two seats make a quad cheaper for each of you.</p><p>The <a href=\"/quad-bike-dubai/double-seat-boundary/\">double seat in the boundary area</a> is AED {quadDouble} for 30 minutes, so AED {quadDoubleEach} each. The <a href=\"/quad-bike-dubai/double-seat-open-desert/\">double seat in the open desert</a> is AED {quadOpenTwo} for an hour, so AED {quadOpenTwoEach} each.</p><p>The catch is that only one of you steers. If you both want to ride, book two single seats.</p>"
+    },
     {
       "h": "What quad biking in Dubai actually involves",
       "html": "<p class=\"lf-lead\">A quad, or ATV, is a four-wheel machine you steer with your body as much as the bars. It is more physical than a <a href=\"/dune-buggy-dubai/\">dune buggy</a> and far more direct, which is why most riders describe it as the fastest way to learn how sand behaves.</p>\n<p>All <strong>quad biking Dubai</strong> sessions run from our Al Awir base at the edge of the <span class=\"pill\">Lahbab red dunes</span>, about 45 minutes from Downtown. Every session includes a helmet, a safety briefing, fuel, water and a lead guide.</p>"
     },
     {
-      "h": "The three riding areas, and why they matter more than engine size",
-      "html": "<p class=\"lf-lead\">We sort the fleet by area rather than model, because putting a first-timer on an open-desert Raptor is how people get hurt.</p>\n<h4>Fenced kids area, from age 6</h4><p>Flat, enclosed, away from the main dunes. 70–90cc machines. From <span class=\"pill\">AED {quadFrom}</span> for 30 minutes.</p>\n<h4>Boundary area, from age 12</h4><p>A marked 2 km square with gentle sand. 150–250cc single seats from 12, 250–350cc double seats with a driver of 14 or over. From AED 89.</p>\n<h4>Open desert, from age 14</h4><p>The real red dunes with a guide. 250–450cc, plus the Raptor 700cc for experienced riders only. From AED 200.</p>"
+      "h": "Your first time on a quad",
+      "html": "<p class=\"lf-lead\">Everyone starts slowly, and most people hold on too tightly.</p><p>Sand does not feel like a road. The front moves around under you, and the natural reaction is to grip harder. Do the opposite. Loosen your hands, look where you want to go, and lean into the turn. Riding gets easier within minutes once you do.</p><p>Expect tired forearms the next day. A quad is real exercise, and that surprises people more than the speed does.</p><p>For a first ride, take the <a href=\"/quad-bike-dubai/single-seat-boundary/\">single seat in the boundary area</a>. Our <a href=\"/blogs/quad-biking-dubai-first-time/\">first time quad biking guide</a> goes through it step by step.</p>"
     },
     {
-      "h": "Quad biking Dubai price: the full ladder",
-      "html": "<p class=\"lf-lead\">Every <a href=\"/quad-bike-dubai/price/\">quad biking Dubai price</a> is per quad, and double-seat machines carry a passenger free.</p>\n<ul><li>Kids 70–90cc: AED {quadFrom} / 140 / 250 / 350 / 450</li><li>Single seat boundary 150–250cc: AED 89 / 150 / 300 / 400 / 500</li><li>Double seat boundary 250–350cc: AED 150 / 250 / 400 / 500 / 600</li><li>Single seat open desert 250–350cc: AED 200 / 350 / 500 / 700 / 900</li><li>Double seat open desert 350–450cc: AED {buggyFrom} / 450 / 600 / 900 / 1,100</li><li>Yamaha Raptor 700cc: AED 500 / 700 / 1,200 / 1,700 / 2,200</li></ul>\n<p>Durations run 30 minutes, 1, 2, 3 and 4 hours in that order.</p>"
+      "h": "Quad biking in the open desert",
+      "html": "<p class=\"lf-lead\">This is the ride in the photos: red dunes, soft sand and no fence.</p><p>The <a href=\"/quad-bike-dubai/single-seat-open-desert/\">single seat open desert quad</a> costs AED {quadOpen} for 30 minutes and AED {quadOpenHour} for an hour. Take the hour. You need part of the ride to read the sand, and the good part comes after that.</p><p>The guide rides ahead and you follow the same line. It is not a place to go off alone, because the back of a dune can drop away without warning.</p>"
+    },
+    {
+      "h": "Yamaha Raptor 700cc: who it is for",
+      "html": "<p class=\"lf-lead\">The Raptor is a sport quad for people who already ride.</p><p>It is light, quick and tiring, and it does not forgive a careless thumb on the throttle. The <a href=\"/quad-bike-dubai/yamaha-raptor-700cc/\">Yamaha Raptor 700cc</a> starts at AED {quadRaptor} for 30 minutes.</p><p>If you have never ridden in sand, you would pay the most money for the ride you enjoy least. Start on a smaller quad and come back for this one.</p>"
+    },
+    {
+      "h": "ATV or quad bike: is there a difference?",
+      "html": "<p class=\"lf-lead\">No. ATV is short for all-terrain vehicle, and here it means the same four-wheel machine.</p><p>Some sellers call it ATV rental, others say quad hire. Compare the riding area, the engine size and the minutes instead of the name.</p>"
     },
     {
       "h": "How long should you book?",
-      "html": "<p class=\"lf-lead\">Thirty minutes is a taster. An hour is the sweet spot for most first-time riders.</p>\n<p>Two hours and beyond suits riders who already know what they are doing, or groups pairing the ride with a camp stop. If you are travelling in from <a href=\"/locations/dune-buggy-from-sharjah/\">Sharjah</a> or <a href=\"/locations/dune-buggy-from-abu-dhabi/\">Abu Dhabi</a>, book at least an hour, a 30-minute session rarely justifies the drive.</p>"
+      "html": "<p class=\"lf-lead\">Thirty minutes is a taster. An hour is the sweet spot for most first-time riders.</p>\n<p>Two hours and beyond suits riders who already know what they are doing, or groups pairing the ride with a camp stop. If you are travelling in from Sharjah or <a href=\"/locations/dune-buggy-from-abu-dhabi/\">Abu Dhabi</a>, book at least an hour, a 30-minute session rarely justifies the drive.</p>"
     },
     {
       "h": "Quad bike or dune buggy?",
       "html": "<p class=\"lf-lead\">A quad is lighter, more physical and more direct. A <a href=\"/dune-buggy-dubai/\">dune buggy</a> is a seated side-by-side with a roll cage, harness and steering wheel.</p>\n<p>Take the quad if you want your own machine and the most contact with the terrain. Take the buggy if it is your first time off-road, if you are carrying passengers, or if you want to talk to the person beside you while driving.</p>"
     },
     {
-      "h": "Best time of year for quad biking Dubai",
-      "html": "<p class=\"lf-lead\">October to April is the most comfortable window, with daytime highs of 24–30°C.</p>\n<p>May to September still works well, but sessions move to early morning shortly after sunrise or late afternoon once the sand has cooled. Wind matters more than heat. On a high-wind day we move your slot rather than run it.</p>"
+      "h": "Quad biking with a desert safari",
+      "html": "<p class=\"lf-lead\">You can ride first and stay for the camp dinner.</p><p>The quad and safari package is AED 199 per person with 30 minutes on the quad, or AED 300 with a full hour. It includes dune bashing in a 4x4, the camp and dinner. This price is per person, unlike our other quad prices.</p><p>See what the evening includes on the <a href=\"/desert-safari-dubai/quad-bike-desert-safari/\">quad bike desert safari</a> page.</p>"
+    },
+    {
+      "h": "Best time of year and day for quad biking in Dubai",
+      "html": "<p class=\"lf-lead\">November to March is the most comfortable season.</p><p>From May to September, ride soon after we open at 7am, or late in the afternoon once the sand has cooled. The sun is stronger than it feels, because the wind dries your sweat before you notice it. Drink water before you start.</p><p>The hour before sunset is the slot most guests ask for. Wind matters more than heat: on a very windy day we move your ride.</p>"
+    },
+    {
+      "h": "What to wear for quad biking",
+      "html": "<p class=\"lf-lead\">Closed shoes and long trousers. A quad throws up more sand than a buggy does.</p><p>We give you a helmet and goggles. Leave loose scarves behind, and put your phone in a pocket that closes. You will finish dusty, so do not plan a smart dinner straight after. There is a full list in <a href=\"/blogs/what-to-wear-quad-biking-dune-buggy-dubai/\">what to wear for a quad or buggy ride</a>.</p>"
     },
     {
       "h": "Safety, gear and what is included",
       "html": "<p class=\"lf-lead\">Helmets are mandatory and included. Briefings are not optional.</p>\n<p>Guides carry recovery gear and stay with the group throughout. We do not send unaccompanied quads into the dunes, and we do not run when visibility or heat make it unsafe. See <a href=\"/about-us/safety-standards/\">safety standards</a> for the full procedure.</p>"
+    },
+    {
+      "h": "Getting to the quad biking base",
+      "html": "<p class=\"lf-lead\">We ride from Al Awir on the Dubai to Hatta road, about 45 minutes from Downtown Dubai.</p><p>Be there 30 minutes before your slot, so there is time for the gear and the briefing. We send the location when you book, and parking is free. If you would rather not drive, pickup and drop-off in Dubai or Sharjah is {pickupPrice}.</p><p>Coming from further away? See the pages for <a href=\"/locations/dune-buggy-from-sharjah/\">Sharjah</a> and <a href=\"/locations/dune-buggy-from-ajman/\">Ajman</a>.</p>"
     },
     {
       "h": "How to book quad biking in Dubai",

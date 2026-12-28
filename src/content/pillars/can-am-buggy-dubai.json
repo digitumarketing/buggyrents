@@ -165,7 +165,7 @@
     },
     {
       "h": "How to reach our base",
-      "html": "<p class=\"lf-lead\">The base is at Al Awir on the Dubai to Hatta road (E44), about 45 minutes from Downtown Dubai.</p><p>Coming from the city, you pass the Al Awir immigration centre and carry on for about 12 km towards Hatta. We send the exact location once you book, and there is parking on site. Driving yourself is free. {pickupVehicle}</p>"
+      "html": "<p class=\"lf-lead\">The base is at Al Awir on the Dubai to Hatta road (E44), about 45 minutes from Downtown Dubai.</p><p>Coming from the city, you pass the Al Awir immigration centre and carry on for about 12 km towards Hatta. We send the exact location once you book, and there is parking on site. {pickupVehicle}</p>"
     },
     {
       "h": "Can-Am rental in Dubai: how to book",

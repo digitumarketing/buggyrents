@@ -254,7 +254,7 @@ export const quadPrices: PriceGuideData = {
     { q: 'Is hotel pickup included?', a: transfers.vehicle + ' ' + transfers.outsideDubai },
     { q: 'How do I pay?', a: payment.detail },
     { q: 'Can I cancel and get a refund?', a: policy.cancellation },
-    { q: 'What does the safari combo include?', a: 'An evening desert safari with dune bashing and a camp dinner, plus a quad session. AED 199 with a 30-minute quad, AED 300 with a full hour.' },
+    { q: 'What does the safari combo include?', a: 'An evening desert safari with dune bashing and a camp dinner, plus a quad session. AED 199 with a 30-minute quad, AED 300 with a full hour. Both quad rides are in the camp area in the Lahbab desert, not out in the open dunes.' },
     { q: 'Are there hidden charges?', a: 'No. Helmet, briefing, fuel and a guide are in the price. Pickup and drop-off is the one genuine option: it costs AED 300 if you want it, and nothing if you drive to the base yourself. Outer-emirate transfers are quoted separately.' }
   ],
   related: [
@@ -276,7 +276,7 @@ export const quadPrices: PriceGuideData = {
     /* Moved here from /blogs/quad-biking-dubai-price/ when it was merged into this page, 28 Dec 2026. */
     { h: 'Which quad to book', html: `<p class="lf-lead">Pick the quad for the least confident rider in the group. The guide rides at that person's pace.</p><p><strong>Never ridden before:</strong> the <a href="/quad-bike-dubai/single-seat-boundary/">single-seat boundary quad</a>, AED ${adultHalf} for 30 minutes. It is enough to find out whether you want the open desert next.</p><p><strong>Two of you, one driving:</strong> the <a href="/quad-bike-dubai/double-seat-boundary/">double-seat boundary quad</a>, AED ${priceOf('double-seat-boundary', '30 minutes')} for 30 minutes, which is AED ${priceOf('double-seat-boundary', '30 minutes') / 2} each.</p><p><strong>Ridden before and want the dunes:</strong> the <a href="/quad-bike-dubai/single-seat-open-desert/">single-seat open desert quad</a>, AED ${priceOf('single-seat-open-desert', '30 minutes')} for 30 minutes or AED ${openHour} for the hour.</p>` },
     { h: 'What is included at every price', html: `<p class="lf-lead">Helmet, safety briefing, fuel, water and a lead guide, on the AED 75 kids slot and the AED 2,200 Raptor slot alike.</p><p>${transfers.vehicle} Sandboarding is free on safari packages, and the camel ride add-on is AED 100.</p><p>${payment.detail}</p>` },
-    { h: 'Combining a quad with a safari', html: `<p class="lf-lead">Two combo tiers pair an evening <a href="/desert-safari-dubai/quad-bike-desert-safari/">desert safari with a quad bike</a> session.</p><p>AED 199 per person includes a 30-minute quad, AED 300 includes a full hour. Both include dune bashing in a 4x4, a sunset stop, camp dinner and entertainment, so the difference is purely quad time.</p><p>${policy.cancellation}</p>` }
+    { h: 'Combining a quad with a safari', html: `<p class="lf-lead">Two combo tiers pair an evening <a href="/desert-safari-dubai/quad-bike-desert-safari/">desert safari with a quad bike</a> session.</p><p>AED 199 per person includes a 30-minute quad, AED 300 includes a full hour. Both include dune bashing in a 4x4, a sunset stop, camp dinner and entertainment, so the difference is purely quad time. Both quad rides are in the camp area in the Lahbab desert. For the open red dunes, book an open desert quad on its own.</p><p>${policy.cancellation}</p>` }
   ]
 };
 

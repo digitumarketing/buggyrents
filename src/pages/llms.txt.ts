@@ -76,7 +76,7 @@ Read this before quoting any figure from this file.
 
 ## Age and eligibility
 
-- Minimum age is 14 on every dune buggy, the Yamaha Raptor 700 and the KTM 450.
+- Minimum age is 14 on every dune buggy and the KTM 450, and 16 on the Yamaha Raptor 700.
 - Quad bikes have tiers: 6 in the fenced kids area, 12 on boundary tracks, 14 in the open desert, 16 for a double seat in the open desert.
 - Age is a floor and not the whole test. Guides screen riders at the base before a session.
 

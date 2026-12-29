@@ -250,12 +250,13 @@ prints every ladder from the same data.** Do not retype them into this file.
 **Quad** (30 min / 1 / 2 / 3 / 4 hr): Kids 70–90cc age 6+ 75/140/250/350/450 · Single seat boundary
 150–250cc age 12+ 89/150/300/400/500 · Double seat boundary 250–350cc age 14+ 150/250/400/500/600 ·
 Single seat open desert 250–350cc age 14+ 200/350/500/700/900 · Double seat open desert 350–450cc
-age 16+ 300/450/600/900/1100 · Yamaha Raptor 700cc age 14+ 500/700/1200/1700/2200
+age 16+ 300/450/600/900/1100 · Yamaha Raptor 700cc age 16+ 500/700/1200/1700/2200
 
-**OPEN, 3 Dec 2026: the ages above may not match Dubai law.** Administrative Resolution No. 478 of 2018 (dlp.dubai.gov.ae), the bylaw on recreational motorcycles ("two- or more-wheeled", rough terrain), sets: over 5 to under 8 on 50cc or less; 8 to 16 on over 50cc and under 90cc; over 16 on 90cc and more. The site lets 12+ ride 150-250cc, 14+ ride up to the Raptor 700 and KTM 450, and 6+ ride the 70-90cc kids quad. Buggies (UTVs) are not named in the resolution. The client says the business follows the rule, so the site figures and the rule need reconciling before the law is quoted on any page. Do not publish the table next to ages that contradict it.
+**OPEN, 3 Dec 2026: the ages above may not match Dubai law.** Administrative Resolution No. 478 of 2018 (dlp.dubai.gov.ae), the bylaw on recreational motorcycles ("two- or more-wheeled", rough terrain), sets: over 5 to under 8 on 50cc or less; 8 to 16 on over 50cc and under 90cc; over 16 on 90cc and more. The site lets 12+ ride 150-250cc, 14+ ride up to the 250-350cc open desert quad and the KTM 450 (the Raptor 700 went to 16+ on 30 Dec 2026, Roshaan), and 6+ ride the 70-90cc kids quad. Buggies (UTVs) are not named in the resolution. The client says the business follows the rule, so the site figures and the rule need reconciling before the law is quoted on any page. Do not publish the table next to ages that contradict it.
 
 **MINIMUM AGE CHANGED 12 Aug 2026 — client instruction.** Every vehicle that was 18+
-is now **14+**: all eleven dune buggies, the Yamaha Raptor 700cc and the KTM 450.
+is now **14+**: all eleven dune buggies and the KTM 450. The Yamaha Raptor 700cc went to 14+ too, then to
+**16+ on 30 Dec 2026** (Roshaan).
 The quad tiers that were already 6, 12, 14 and 16 are unchanged and must stay that way.
 
 This was not a data-only edit. Roughly a dozen hand-written sentences hardcoded 18,

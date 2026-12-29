@@ -3,7 +3,7 @@
   "shortName": "Yamaha Raptor 700",
   "engine": "700cc",
   "seats": 1,
-  "minAge": 14,
+  "minAge": 16,
   "area": "Open desert, red dunes",
   "cardPhoto": "/assets/images/tours/yamaha-raptor-700cc/yamaha-raptor-700cc-quad-bike-lahbab-red-dunes.webp",
   "cardPhotoAlt": "Rider on a Yamaha Raptor 700cc sport quad in the Lahbab red dunes, Dubai",
@@ -17,7 +17,7 @@
       "minutes": 30,
       "price": 500,
       "badge": "Entry ride",
-      "blurb": "The lowest commitment. Enough to learn the controls and cross a few dune faces on the Yamaha Raptor 700."
+      "blurb": "A short run for riders who already use a clutch. Enough to feel the power and cross a few dune faces."
     },
     {
       "label": "1 hour",

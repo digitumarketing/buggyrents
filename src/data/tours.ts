@@ -263,7 +263,56 @@ ${v.durations.length > 2 ? `<p>Longer routes suit riders who already know what t
   ];
 };
 
-export function tourData(v: Vehicle): ClusterData {
+/* The Raptor is the one quad with gears and a clutch, and the one people search for by
+   price to BUY. The shared copy speaks to first-timers, which is wrong for it, so this page
+   has its own opening, answers and guide sections. Approved by Roshaan, 30 Dec 2026. */
+const RAPTOR = 'yamaha-raptor-700cc';
+const aed = (n: number) => `AED ${n.toLocaleString('en-US')}`;
+const quadPrice = (slug: string, minutes: number) => {
+  const p = byCategory.quad.find(q => q.slug === slug)?.durations.find(d => d.minutes === minutes)?.price;
+  if (p == null) throw new Error(`tours.ts: no ${minutes} minute price for ${slug}, used on the Raptor page`);
+  return aed(p);
+};
+
+function raptorCopy(v: Vehicle, d: ClusterData): ClusterData {
+  const half = quadPrice(RAPTOR, 30), hour = quadPrice(RAPTOR, 60);
+  const open = 'single-seat-open-desert', boundary = 'single-seat-boundary';
+  const rows = v.durations.map(x => `<tr><td>${x.label}</td><td>${aed(x.price)}</td></tr>`).join('');
+  const faqs = d.faqs.flatMap(f => {
+    if (f.q.includes('first-time riders')) return [
+      { q: 'Is the Yamaha Raptor 700 manual or automatic?', a: 'Manual. It has five gears, reverse and a hand clutch, and you change gear yourself for the whole ride.' },
+      { q: f.q, a: `No. You need to have used a clutch and gears before, on a quad or a motorbike. For a first ride, take the single seat boundary quad from ${quadPrice(boundary, 30)}, or the open desert quad from ${quadPrice(open, 30)} if you have ridden a quad before. If you arrive without the experience, the guide will move you to a more suitable machine.` },
+      { q: 'What is the top speed of the Raptor 700?', a: 'Yamaha does not give an official top speed, so we do not quote one. On our rides the guide sets the pace for the group and the dunes that day.' }
+    ];
+    if (f.q === 'How long should I book?') return [{ q: f.q, a: 'Book the hour if you can. In 30 minutes the briefing and warm-up take part of your slot, and the hour leaves you a proper run in the dunes.' }];
+    return [f];
+  });
+  const guideBlocks = [
+    { h: 'Yamaha Raptor 700 price in the UAE: to ride or to buy',
+      html: `<p class="lf-lead">Riding one with us costs ${half} for 30 minutes or ${hour} for 1 hour. We rent the Raptor with a guide. We do not sell it.</p><table><thead><tr><th>Ride time</th><th>Price per quad</th></tr></thead><tbody>${rows}</tbody></table><p>If you want to buy one, adverts on UAE classified sites in December 2026 asked from about AED 16,500 for an older Raptor 700 to about AED 41,000 for a 2026 model. Those are asking prices, so check the current adverts. An hour in soft sand will tell you more about the machine than an advert can.</p>` },
+    { h: 'Is the Raptor 700 manual or automatic?',
+      html: `<p class="lf-lead">It is manual, with five gears, reverse and a hand clutch.</p><p>Yamaha lists the <a href="https://www.yamahamotorsports.com/models/26-raptor-700-r/specs" rel="noopener">Raptor 700R</a> with a 686cc engine, which everyone rounds up to 700. The power goes to the rear wheels only.</p><p>You work the clutch with your left hand, change gear with your left foot and use a thumb throttle. In soft sand you do all of that while the quad moves under you. That is why we ask about your riding before we confirm the Raptor.</p>` },
+    { h: 'Raptor 700 or a standard open desert quad?',
+      html: `<p class="lf-lead">Take the Raptor if you already ride with gears. Take the open desert quad if you want the same red dunes with less to manage.</p><table><thead><tr><th></th><th>Raptor 700</th><th>Open desert quad</th></tr></thead><tbody><tr><td>30 minutes</td><td>${half}</td><td>${quadPrice(open, 30)}</td></tr><tr><td>1 hour</td><td>${hour}</td><td>${quadPrice(open, 60)}</td></tr><tr><td>Engine</td><td>700cc</td><td>250–350cc</td></tr><tr><td>Who it suits</td><td>Riders used to a clutch</td><td>Riders with some quad experience</td></tr></tbody></table><p>Both follow a guide into the open red dunes, not a fenced track. See the <a href="/quad-bike-dubai/single-seat-open-desert/">single seat open desert quad</a>, or every quad on the <a href="/quad-bike-dubai/price/">quad biking price</a> page.</p>` },
+    ...d.guideBlocks.map(b => {
+      if (b.h.startsWith('Who the')) return { ...b, html: b.html.replace(/<p>If you have never been off-road before[\s\S]*?<\/p>/, '<p>Tell us what you have ridden when you book: which quad or motorbike, and whether it had a clutch. The guide checks your control on flat sand before the route opens.</p>') };
+      if (b.h === 'Which duration to book') return { ...b, html: `<p class="lf-lead">Book the hour. It costs ${hour}, against ${half} for 30 minutes, and gives you twice the time.</p><p>Thirty minutes is short on this machine. The briefing and the warm-up take part of it, and it takes a few dunes to settle into the power.</p><p>Two hours and more suit riders who are used to a sport quad. It is physical: you steer with your body and work the clutch the whole way, so be honest about how long you can ride well.</p>` };
+      if (b.h === 'What actually happens at Lahbab') return { ...b, html: b.html.replace(', which is what makes the area workable for beginners and experienced riders on the same route', '') };
+      return b;
+    })
+  ];
+  return {
+    ...d,
+    title: pageTitle(`Yamaha Raptor 700 Rental Dubai | Price from ${half}`),
+    description: `Ride a Yamaha Raptor 700 in Dubai from ${half} for 30 minutes or ${hour} for 1 hour. Manual gears, open red dunes, guide, helmet and fuel included.`,
+    h1Lead: 'Yamaha', h1Em: 'Raptor 700', h1Tail: 'Quad Bike Rides in Dubai',
+    lede: `Riding a Yamaha Raptor 700 in Dubai costs ${half} for 30 minutes or ${hour} for 1 hour, per quad. It is a manual sport quad with a clutch and five gears, for riders who have used them before. You follow a guide into the open red dunes, with helmet, briefing and fuel included.`,
+    guideIntro: 'What the <strong>Yamaha Raptor 700</strong> costs to ride, how its gears work, who should take a smaller quad instead, and how the red-dune route runs.',
+    faqs, guideBlocks
+  };
+}
+
+function baseTourData(v: Vehicle): ClusterData {
   const n = NOUN[v.category];
   const durationCopy: ClusterData['durationCopy'] = {};
   v.durations.forEach(d => {
@@ -310,6 +359,11 @@ export function tourData(v: Vehicle): ClusterData {
     guideBlocks: guideBlocksFor(v)
   };
 }
+
+export const tourData = (v: Vehicle): ClusterData => {
+  const d = baseTourData(v);
+  return v.slug === RAPTOR ? raptorCopy(v, d) : d;
+};
 
 export const allTours = allVehicles.map(v => ({ v, data: tourData(v) }));
 export { byCategory };

@@ -118,7 +118,9 @@ const fin = img(d.finalImage, d.heroSubject);
         <p>{d.introLede}</p>
       </header>
       <div class="ab__split">
-        <div class="ab__prose-card">{d.introBody.map(p => <p set:html={p} />)}</div>
+        <div class="ab__prose-card">{d.introBody.map(p => <p set:html={p} />)}
+          {d.slug === 'about-us' && site.tradeLicence && <p>Buggy Rents rides run under Dubai trade licence no. {site.tradeLicence}, issued by the Department of Economy and Tourism.</p>}
+        </div>
         <div class="ab__mini-grid">
           {d.minis.map(m => (
             <article class="ab__mini-card"><span>{m.n}</span><h3>{m.h}</h3><p>{m.p}</p></article>

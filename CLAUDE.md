@@ -132,17 +132,16 @@ inside the Worker. Remove that line and the CMS and the contact form both start 
 
 **Never** reintroduce: `desertbuggyrental`, `+971 52 440 9525`, their tawk.to ID, their social handles, `#E8762D`, `rgba(20,184,200,…)`.
 
-**No trade licence number.** Client confirmed 8 Aug 2026 the number is not available yet — "wo abi
-ne ha, to us ko abi kahen na likho". Do not write a licence number, and do not write a placeholder
-that looks like one, on Terms, About, footer or in schema. Leave the claim out entirely until the
-client supplies a real number.
+**Trade licence number: 1293072** (client, 2 Jan 2027). Shown only in the footer and one line in the
+About us intro, both read from Site settings > tradeLicence. Do not add a widget or section for it.
+**Never write the company name printed on the licence** anywhere on the site, schema or this public repo.
 
 **Contact form submits to both** — POST to the Cloudflare Worker which emails Buggyrents@gmail.com,
 and open WhatsApp with the same body. Decided 8 Aug 2026.
 
 **Never write "DTCM"** anywhere in page content, copy, meta or schema — client instruction, 7 Aug 2026.
 The file `templates/BuggyRents-about-dtcm-trust-page.html` keeps its name on disk but its
-DTCM trust claims must not be reproduced. No trade licence number until the client supplies one.
+DTCM trust claims must not be reproduced.
 
 ---
 

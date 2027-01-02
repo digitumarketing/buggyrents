@@ -42,7 +42,8 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="shell ftr__bottom">
-    <p>© {year} {site.legalName}. All rights reserved.</p>
+    <p>© <span data-year>{year}</span> {site.legalName}. All rights reserved.</p>
+    {site.tradeLicence && <p class="ftr__note">Trade licence no. {site.tradeLicence}, Department of Economy and Tourism, Dubai</p>}
     <p class="ftr__note">Prices in AED and include VAT where applicable.</p>
     <p class="ftr__credit">
       Designed &amp; Marketing By
@@ -50,6 +51,13 @@ const year = new Date().getFullYear();
     </p>
   </div>
 </footer>
+
+<!-- The build stamps the year; this moves it on in the browser so a new year needs no deploy. -->
+<script>
+  document.querySelectorAll('[data-year]').forEach(el => {
+    el.textContent = String(Math.max(Number(el.textContent), new Date().getFullYear()));
+  });
+</script>
 
 <style>
   /* rel="me" alongside schema sameAs: both tell a crawler these accounts and this
